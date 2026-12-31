@@ -1,4 +1,17 @@
 (() => {
+  // Material 9.8 reads the query on keyup, focus changes and index startup.
+  // A paste or virtual keyboard can change the value without a keyup.
+  const search = document.querySelector('[data-md-component="search-query"]');
+  if (search) {
+    const refresh = () => search.dispatchEvent(new Event("keyup"));
+    search.addEventListener("input", event => {
+      if (!event.isComposing) refresh();
+    });
+    search.addEventListener("compositionend", refresh);
+    // The Clear button resets the form after the reset event, without input.
+    search.form?.addEventListener("reset", () => requestAnimationFrame(refresh));
+  }
+
   function button(label, action) {
     const element = document.createElement("button");
     element.type = "button";
