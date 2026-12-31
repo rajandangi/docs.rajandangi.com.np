@@ -31,7 +31,22 @@ There are two types of dependencies in the packages we install:
 
 ## Caret (^) and Tilde (~) in `package.json`
 
-![Semantic Versioning Cheatsheet](assets/semantic-versioning-cheatsheet.jpg){ loading=lazy }
+--8<-- "includes/react/semver.svg"
+
+| In `package.json` | Versions npm can install |
+|:------------------|:-------------------------|
+| `^3.9.2`          | 3.9.2 and later, below 4.0.0 |
+| `~3.9.2`          | 3.9.2 and later, below 3.10.0 |
+| `3.9.2`           | 3.9.2 only |
+
+| Command | What it does |
+|:--------|:-------------|
+| `npm install <lib> --save-exact` | Saves the exact version, with no caret or tilde |
+| `npm config set save-exact true` | Makes saving the exact version the default |
+| `npm config set save-prefix '~'` | Makes the tilde the default, not the caret |
+| `npm update` | Updates to the latest versions the ranges allow |
+| `npm outdated` | Lists packages that have newer versions |
+| `npm install <lib>@latest` | Installs the latest version, which may have breaking changes |
 
 
 ## What is the role of the *package-lock.json* file?

@@ -1,0 +1,20 @@
+<figure class="toon"><svg viewBox="0 0 360 248" role="img" aria-label="setTimeout hands cb to the browser, which starts a 5 second timer. The script does not wait.">
+<rect class="panel" x="8" y="8" width="344" height="30" rx="15"/>
+<text class="note" x="22" y="28"></text><text class="mono" x="22" y="28">setTimeout(cb, 5000);</text>
+<text class="note" x="8" y="60" text-anchor="start">Call stack</text>
+<path class="line" d="M4 240h158"/>
+<g class="card awake">
+  <rect class="body" x="8" y="168" width="150" height="66" rx="12"/>
+  <path class="face" d="M25 188v.01M39 188v.01"/><path class="line" d="M27 193q5 5 10 0"/>
+  <text class="name" x="56" y="192">Global</text>
+  <text class="note" x="22" y="219">the script</text>
+</g>
+<rect class="panel" x="176" y="48" width="176" height="50" rx="10"/>
+<text class="note" x="186" y="65" text-anchor="start">Browser</text>
+<g class="tag new"><rect x="186" y="70" width="91" height="22" rx="6"/><text class="mono" x="192" y="85">cb: 5s left</text></g>
+<rect class="panel" x="176" y="104" width="176" height="50" rx="10"/>
+<text class="note" x="186" y="121" text-anchor="start">Callback queue</text>
+<rect class="panel" x="176" y="160" width="176" height="80" rx="10"/>
+<text class="note" x="186" y="177" text-anchor="start">Console</text>
+<text class="mono" x="186" y="195">Start</text>
+</svg></figure>

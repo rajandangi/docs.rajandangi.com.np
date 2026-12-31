@@ -1,0 +1,20 @@
+<figure class="toon"><svg viewBox="0 0 360 164" role="img" aria-label="Three teams, each with its own code and its own service. They ship on their own.">
+<g class="card awake"><rect class="body" x="4" y="4" width="100" height="48" rx="12"/><path class="face" d="M16 24v.01M30 24v.01"/><path class="line" d="M18 29q5 5 10 0"/><text class="name" x="42" y="33">Product</text></g>
+<path class="line" d="M106 28h16m-5-5l5 5-5 5"/>
+<rect class="panel" x="128" y="10" width="96" height="36" rx="10"/>
+<text class="note" x="176" y="32" text-anchor="middle">Product code</text>
+<path class="line" d="M226 28h16m-5-5l5 5-5 5"/>
+<g class="card awake"><rect class="body" x="248" y="4" width="108" height="48" rx="12"/><path class="face" d="M260 24v.01M274 24v.01"/><path class="line" d="M262 29q5 5 10 0"/><text class="name" x="286" y="25">Service</text><text class="note" x="286" y="42">ships alone</text></g>
+<g class="card awake"><rect class="body" x="4" y="58" width="100" height="48" rx="12"/><path class="face" d="M16 78v.01M30 78v.01"/><path class="line" d="M18 83q5 5 10 0"/><text class="name" x="42" y="87">Basket</text></g>
+<path class="line" d="M106 82h16m-5-5l5 5-5 5"/>
+<rect class="panel" x="128" y="64" width="96" height="36" rx="10"/>
+<text class="note" x="176" y="86" text-anchor="middle">Basket code</text>
+<path class="line" d="M226 82h16m-5-5l5 5-5 5"/>
+<g class="card awake"><rect class="body" x="248" y="58" width="108" height="48" rx="12"/><path class="face" d="M260 78v.01M274 78v.01"/><path class="line" d="M262 83q5 5 10 0"/><text class="name" x="286" y="79">Service</text><text class="note" x="286" y="96">ships alone</text></g>
+<g class="card awake"><rect class="body" x="4" y="112" width="100" height="48" rx="12"/><path class="face" d="M16 132v.01M30 132v.01"/><path class="line" d="M18 137q5 5 10 0"/><text class="name" x="42" y="141">Order</text></g>
+<path class="line" d="M106 136h16m-5-5l5 5-5 5"/>
+<rect class="panel" x="128" y="118" width="96" height="36" rx="10"/>
+<text class="note" x="176" y="140" text-anchor="middle">Order code</text>
+<path class="line" d="M226 136h16m-5-5l5 5-5 5"/>
+<g class="card awake"><rect class="body" x="248" y="112" width="108" height="48" rx="12"/><path class="face" d="M260 132v.01M274 132v.01"/><path class="line" d="M262 137q5 5 10 0"/><text class="name" x="286" y="133">Service</text><text class="note" x="286" y="150">ships alone</text></g>
+</svg></figure>

@@ -42,6 +42,8 @@ During this period:
 2.  The variable is *not* initialized.
 3.  Attempting to access the variable results in a `ReferenceError`.
 
+--8<-- "includes/tdz/zone.svg"
+
 ```javascript title="index.js"
 // Start of TDZ for 'a'
 console.log(a); // ReferenceError: Cannot access 'a' before initialization
@@ -83,13 +85,19 @@ This demonstrates that `let` and `const` provide better scope encapsulation comp
 
 ## :material-hololens: Visualizing Hoisting and TDZ
 
-Using browser developer tools helps visualize this:
+This is the memory of a script with `let a = 10` and `var b = 20`, before its first line runs:
 
-![Debugging let vs var hoisting in browser](./assets/tdz/image-1.png){ loading=lazy }
+--8<-- "includes/tdz/memory.svg"
+
+??? example "See it in the browser debugger"
+
+    Paused on line 1. `a` is under **Script** with no value, and `b` is under **Global** as `undefined`.
+
+    ![Chrome DevTools paused on line 1. The Scope panel lists a under Script as value unavailable and b under Global as undefined.](./assets/tdz/debugger-tdz.webp){ loading=lazy width=1800 height=868 }
 
 {==
 
-Notice how `a` (declared with `let`) is listed under `Script` scope and shows `<value unavailable>`, indicating it's in the TDZ at that point. In contrast, `b` (declared with `var`) is directly attached to the `Global` object (or `Window`) and initialized with `undefined`.
+Notice how `a` (declared with `let`) is in the `Script` scope and has no value yet, which means it's in the TDZ at that point. In contrast, `b` (declared with `var`) is directly attached to the `Global` object (or `Window`) and initialized with `undefined`.
 
 ==}
 
@@ -214,7 +222,7 @@ function exampleScope() {
 
 ## 🔗 Accessing Global Variables from Block Scope
 
-!!! question "If `let` and `const` aren't in the global scope, how can they access variables *from* the global scope?""
+!!! question "If `let` and `const` aren't in the global scope, how can they access variables *from* the global scope?"
 
 ```javascript title="index.js" linenums="1"
 var x = 34; // Global scope

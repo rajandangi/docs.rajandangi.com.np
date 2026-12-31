@@ -97,13 +97,15 @@ export default function Accordion() {
 }
 ```
 
-![image](assets/Lifting State Up.png)
+--8<-- "includes/react/panels.svg"
 
 **Behavior:** Clicking "Show" on one panel doesn't affect the other; they operate independently.
 
 ## 📈 To coordinate these two panels, you need to “lift their state up” to a parent component
 
 To ensure only one panel is open at a time, follow these steps:
+
+--8<-- "includes/react/panels-lifted.svg"
 
 ### 1. Remove State from Child Components
 

@@ -1,0 +1,29 @@
+<figure class="toon"><svg viewBox="0 0 360 308" role="img" aria-label="c, a and the global scope have no b. The next parent is null, so the search ends with a ReferenceError.">
+<g class="card awake">
+  <rect class="body" x="8" y="4" width="222" height="66" rx="12"/>
+  <path class="face" d="M25 24v.01M39 24v.01"/><circle class="line" cx="32" cy="32" r="2.5"/>
+  <text class="name" x="56" y="28">c()</text>
+  <text class="note" x="218" y="28" text-anchor="end">starts here</text>
+  <text class="note" x="22" y="55">nothing of its own</text>
+</g>
+<g class="bubble in-1 "><path d="M256 21h86a10 10 0 0 1 10 10v12a10 10 0 0 1-10 10h-86a10 10 0 0 1-10-10l-9-6 9-6a10 10 0 0 1 10-10z"/><text x="299" y="41" text-anchor="middle">b? Not here</text></g>
+<path class="line" d="M119 72v15m-5-5l5 5 5-5"/>
+<g class="card ">
+  <rect class="body" x="8" y="92" width="222" height="66" rx="12"/>
+  <path class="face" d="M25 112v.01M39 112v.01"/><path class="line" d="M28 120h8"/>
+  <text class="name" x="56" y="116">a()</text>
+  <g class="tag"><rect x="18" y="128" width="48" height="22" rx="6"/><text class="mono" x="24" y="143">c: fn</text></g>
+</g>
+<g class="bubble in-2 "><path d="M256 109h86a10 10 0 0 1 10 10v12a10 10 0 0 1-10 10h-86a10 10 0 0 1-10-10l-9-6 9-6a10 10 0 0 1 10-10z"/><text x="299" y="129" text-anchor="middle">Nor here</text></g>
+<path class="line" d="M119 160v15m-5-5l5 5 5-5"/>
+<g class="card ">
+  <rect class="body" x="8" y="180" width="222" height="66" rx="12"/>
+  <path class="face" d="M25 200v.01M39 200v.01"/><path class="line" d="M28 208h8"/>
+  <text class="name" x="56" y="204">Global</text>
+  <g class="tag"><rect x="18" y="216" width="48" height="22" rx="6"/><text class="mono" x="24" y="231">a: fn</text></g>
+</g>
+<g class="bubble in-3 "><path d="M256 197h86a10 10 0 0 1 10 10v12a10 10 0 0 1-10 10h-86a10 10 0 0 1-10-10l-9-6 9-6a10 10 0 0 1 10-10z"/><text x="299" y="217" text-anchor="middle">Nor here</text></g>
+<path class="line" d="M119 248v15m-5-5l5 5 5-5"/>
+<g class="card gone-quiet"><rect class="body" x="8" y="268" width="222" height="34" rx="12"/><text class="mono" x="119" y="290" text-anchor="middle">null</text></g>
+<text class="mono oops" x="246" y="290">ReferenceError</text>
+</svg></figure>

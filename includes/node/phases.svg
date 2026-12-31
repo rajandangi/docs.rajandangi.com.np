@@ -1,0 +1,14 @@
+<figure class="toon"><svg viewBox="0 0 360 248" role="img" aria-label="The event loop goes round four phases: timers, poll, check and close. Between phases it empties the microtasks: first nextTick, then promises.">
+<g class="card "><rect class="body" x="108" y="4" width="144" height="48" rx="12"/><path class="face" d="M120 24v.01M134 24v.01"/><path class="line" d="M122 29q5 5 10 0"/><text class="name" x="146" y="25">1. Timers</text><text class="note" x="146" y="42">setTimeout</text></g>
+<g class="card "><rect class="body" x="232" y="98" width="124" height="48" rx="12"/><path class="face" d="M244 118v.01M258 118v.01"/><path class="line" d="M246 123q5 5 10 0"/><text class="name" x="270" y="119">2. Poll</text><text class="note" x="270" y="136">files, network</text></g>
+<g class="card "><rect class="body" x="108" y="196" width="144" height="48" rx="12"/><path class="face" d="M120 216v.01M134 216v.01"/><path class="line" d="M122 221q5 5 10 0"/><text class="name" x="146" y="217">3. Check</text><text class="note" x="146" y="234">setImmediate</text></g>
+<g class="card "><rect class="body" x="4" y="98" width="112" height="48" rx="12"/><path class="face" d="M16 118v.01M30 118v.01"/><path class="line" d="M18 123q5 5 10 0"/><text class="name" x="42" y="119">4. Close</text><text class="note" x="42" y="136">on('close')</text></g>
+<path class="line" d="M258 28q36 4 38 62m-5-5l5 5 5-5"/>
+<path class="line" d="M296 152q-2 60-38 68m5-5l-5 5 5 5"/>
+<path class="line" d="M102 220q-40-6-42-66m-5 5l5-5 5 5"/>
+<path class="line" d="M60 92q2-58 42-64m-5-5l5 5-5 5"/>
+<rect class="panel" x="124" y="72" width="100" height="104" rx="12"/>
+<text class="note" x="174" y="90" text-anchor="middle">in between</text>
+<g class="tag new"><rect x="134" y="102" width="70" height="22" rx="6"/><text class="mono" x="140" y="117">nextTick</text></g>
+<g class="tag new"><rect x="134" y="134" width="70" height="22" rx="6"/><text class="mono" x="140" y="149">promises</text></g>
+</svg></figure>

@@ -103,7 +103,7 @@ console.log(radius.calculate(diameter));
 
 Our `calculate` function doesn't know or care *what* calculation `logicFn` performs. It only knows it needs to call *some* function for each element. This separation of concerns makes the code incredibly reusable and flexible.
 
-![Higher-Order Function](./assets/higher-order-function/example.png){ loading=lazy }
+--8<-- "includes/higher-order/machine.svg"
 
 ## The Benefits
 

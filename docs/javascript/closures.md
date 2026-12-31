@@ -83,10 +83,31 @@ A closure is the combination of a function bundled together with references to i
 
 When `y` was returned from `x`, it didn't just return the function's code; it returned the function *along with* a persistent reference to its lexical environment, which included the variable `a`. This "package" of the function and its environment is the closure.
 
-<figure markdown="span">
-  ![Debugger showing closure scope](./assets/closures/closures-1.png){ loading=lazy }
-  <figcaption>Illustrative debugger view showing `y` retaining access to `a` via closure</figcaption>
-</figure>
+Picture the closure as a backpack. `y` packs the variables it needs before it leaves home:
+
+=== "x() runs"
+
+    --8<-- "includes/closures/step-1.svg"
+
+    Line 9 calls `x()`. Its context holds `a` and the function `y`.
+
+=== "x() leaves"
+
+    --8<-- "includes/closures/step-2.svg"
+
+    `x()` returns `y` and leaves the stack. `z` now holds `y`, and `y` still has its backpack with `a` inside.
+
+=== "z() runs"
+
+    --8<-- "includes/closures/step-3.svg"
+
+    Line 13 calls `z()`, which is `y`. It has no `a` of its own, so it opens the backpack and prints `7`.
+
+??? example "See it in the browser debugger"
+
+    This is the first example, paused inside `y()`. `a` is listed under **Closure (x)**, not under Local.
+
+    ![Chrome DevTools paused inside y. The Scope panel lists Closure (x) with a: 7.](./assets/closures/debugger-closure.webp){ loading=lazy width=1600 height=941 }
 
 ## :safety_pin: Closures Capture References, Not Just Values
 
@@ -120,10 +141,13 @@ z(); // Execute the closure
 
 It prints `100` because the closure associated with `y` holds a reference to the *variable* `a`. By the time `z()` (which is `y`) is executed, the value of `a` in its remembered lexical scope is `100`. The variable `a` wasn't garbage collected because the closure still held a reference to it.
 
-<figure markdown="span">
-    ![Debugger showing updated value in closure](./assets/closures/closures-2.png){ loading=lazy }
-    <figcaption>Illustrative debugger view showing the closure referencing the updated value of `a`</figcaption>
-</figure>
+--8<-- "includes/closures/live-value.svg"
+
+??? example "See it in the browser debugger"
+
+    In this run `a` starts at `10` instead of `7`. By the time `z()` runs, the closure still holds the latest value, `100`.
+
+    ![Chrome DevTools paused inside y. The Scope panel lists Closure (x) with a: 100.](./assets/closures/debugger-updated-value.webp){ loading=lazy width=1600 height=987 }
 
 ## :material-key-chain: Nested Functions and Chained Closures
 
@@ -152,16 +176,19 @@ When `child()` executes, it needs `a`, `b`, and `c`.
 *   It finds `b` in its lexical parent's scope (`parent`).
 *   It finds `c` in its grandparent's scope (`grandParent`).
 
-If `child` were returned, it would form a closure containing references to `a`, `b`, and `c`.
+If `child` were returned, its closure would hold `b` and `c`. `a` is its own local variable, so `child` makes a new one on each call.
 
 ```console title="Expected Output"
 10 20 900
 ```
 
-<figure markdown="span">
-    ![Debugger showing multiple closures](./assets/closures/closures-3.png){ loading=lazy }
-    <figcaption>Illustrative debugger view showing closures for both `parent` (containing `b`) and `grandParent` (containing `c`) scopes</figcaption>
-</figure>
+--8<-- "includes/closures/nested.svg"
+
+??? example "See it in the browser debugger"
+
+    Paused inside `child()`. `a` is Local, and each parent has a closure of its own.
+
+    ![Chrome DevTools paused inside child. The Scope panel lists Local with a: 10, Closure (parent) with b: 20 and Closure (grandParent) with c: 900.](./assets/closures/debugger-nested.webp){ loading=lazy width=1600 height=968 }
 
 
 ## :white_check_mark: Why Use Closures? (Use Cases)

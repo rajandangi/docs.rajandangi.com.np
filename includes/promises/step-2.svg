@@ -1,0 +1,12 @@
+<figure class="toon"><svg viewBox="0 0 360 146" role="img" aria-label="The call returns a promise right away. Its state is pending and its result is undefined.">
+<rect class="panel" x="8" y="8" width="344" height="30" rx="15"/>
+<text class="note" x="22" y="28">right away</text><text class="mono" x="100" y="28">a promise comes back</text>
+<g class="card awake drop">
+  <rect class="body" x="8" y="48" width="222" height="92" rx="12"/>
+  <path class="face" d="M25 68v.01M39 68v.01"/><path class="line" d="M28 76h8"/>
+  <text class="name" x="56" y="72">orderPromise</text>
+  <g class="tag new"><rect x="18" y="84" width="113" height="22" rx="6"/><text class="mono" x="24" y="99">state: pending</text></g>
+  <g class="tag"><rect x="18" y="110" width="134" height="22" rx="6"/><text class="mono" x="24" y="125">result: undefined</text></g>
+</g>
+<g class="bubble in-1 "><path d="M256 85h86a10 10 0 0 1 10 10v12a10 10 0 0 1-10 10h-86a10 10 0 0 1-10-10l-9-6 9-6a10 10 0 0 1 10-10z"/><text x="299" y="105" text-anchor="middle">Hang on...</text></g>
+</svg></figure>

@@ -1,0 +1,15 @@
+<figure class="toon"><svg viewBox="0 0 360 196" role="img" aria-label="A click travels down from window to the target, which is capturing. It reaches the target, #child. Then it travels back up to window, which is bubbling.">
+<rect class="panel" x="108" y="6" width="144" height="28" rx="10"/>
+<text class="mono" x="180" y="24" text-anchor="middle">window</text>
+<rect class="panel" x="108" y="40" width="144" height="28" rx="10"/>
+<text class="mono" x="180" y="58" text-anchor="middle">document</text>
+<rect class="panel" x="108" y="74" width="144" height="28" rx="10"/>
+<text class="mono" x="180" y="92" text-anchor="middle">#grandparent</text>
+<rect class="panel" x="108" y="108" width="144" height="28" rx="10"/>
+<text class="mono" x="180" y="126" text-anchor="middle">#parent</text>
+<g class="card awake drop"><rect class="body" x="108" y="142" width="144" height="48" rx="12"/><path class="face" d="M120 162v.01M134 162v.01"/><path class="line" d="M122 167q5 5 10 0"/><text class="name" x="146" y="163">#child</text><text class="note" x="146" y="180">2. target</text></g>
+<path class="line" d="M92 14v148m-5-5l5 5 5-5"/>
+<path class="line" d="M268 162v-148m-5 5l5-5 5 5"/>
+<text class="note" x="82" y="84" text-anchor="end">1. capturing</text>
+<text class="note" x="278" y="84" text-anchor="start">3. bubbling</text>
+</svg></figure>

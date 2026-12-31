@@ -8,7 +8,7 @@ Hoisting is a JavaScript behavior where variable and function declarations are m
 var x = 8;
 
 function getName() {
-    console.log("Hellow World");
+    console.log("Hello World");
 }
 
 getName();
@@ -16,7 +16,7 @@ console.log(x);
 ```
 
 ```console title="Console Output"
-Hellow World                    index.js:4
+Hello World                    index.js:4
 8                               index.js:8
 ```
 
@@ -29,13 +29,13 @@ getName();
 var x = 8;
 
 function getName() {
-    console.log("Hellow World");
+    console.log("Hello World");
 }
 ```
 
 ```console title="Console Output"
 undefined                       index.js:1
-Hellow World                    index.js:7
+Hello World                    index.js:7
 ```
 
 - `getName` is accessible and works as expected.
@@ -48,16 +48,16 @@ console.log(x);
 getName();
 
 function getName() {
-    console.log("Hellow World");
+    console.log("Hello World");
 }
 ```
 
 ```console title="Console Output"
-Uncaught ReferenceError: x is not defined at index.js:1:6    index.js:1
-Hellow World                                                 index.js:5
+Uncaught ReferenceError: x is not defined    index.js:1
 ```
 
 - Now, `x` is not declared at all, so we get a ReferenceError.
+- The error stops the program at line 1, so `getName()` on line 2 never runs.
 
 !!! question "Is `undefined` and `not defined` are same thing?"
     No, `undefined` means that the variable is declared but not initialised. `not defined` means the variable was never declared.
@@ -66,14 +66,14 @@ Hellow World                                                 index.js:5
 
 ```javascript linenums="1" title="index.js"
 function getName() {
-    console.log("Hellow World");
+    console.log("Hello World");
 }
 console.log(getName)
 ```
 
 ```console title="Console Output"
 ƒ getName() {
-    console.log("Hellow World");
+    console.log("Hello World");
 }
 ```
 It Just prints the function. :thinking:
@@ -84,13 +84,13 @@ It Just prints the function. :thinking:
 console.log(getName)
 var x = 8;
 function getName() {
-    console.log("Hellow World");
+    console.log("Hello World");
 }
 ```
 
 ```console title="Console Output"
-f getName() {
-    console.log("Hellow World");
+ƒ getName() {
+    console.log("Hello World");
 }
 ```
 
@@ -106,47 +106,57 @@ console.log(getName);
 
 var x = 8;
 function getName() {
-    console.log("Hellow World");
+    console.log("Hello World");
 }
 ```
 
 ```console title="Console Output"
-Hellow World                            index.js:7
+Hello World                             index.js:7
 undefined                               index.js:2
-f getName() {                           index.js:4
-    console.log("Hellow World");
+ƒ getName() {                           index.js:3
+    console.log("Hello World");
 }
 ```
 
-:brain: So, let’s dig down deep and see why it is behaving like this. Remember how Execution context works in previous sections.
+:brain: So, let's dig down and see why it behaves like this. Remember how the execution context works from the previous sections.
 
-So, even before this whole javascript code executes in javascript, memory gets allocated to each and every variable and function. Evern if we put debugger here on first line of code, that means even first line of code is not executed yet but we can see variable and function already have memory allocated.
+JavaScript allocates memory to every variable and function before it runs the first line. Click through the steps and watch the memory in the card.
 
-![Hoisting](./assets/hoisting/hoisting-1.png){ loading=lazy }
+=== "Before line 1"
 
+    --8<-- "includes/hoisting/step-1.svg"
 
-```javascript linenums="1" title="index.js"
-getName();
-console.log(x);
+    No line has run yet, but the memory is already there. `x` is `undefined`, and `getName` holds its whole function.
 
-console.log(getName);
+=== "getName()"
 
-var x = 8;
+    --8<-- "includes/hoisting/step-2.svg"
 
-function getName() {
-    console.log("Hellow World");
-}
-```
+    Line 1 calls `getName()`. The function is already in memory, so the call works and prints `Hello World`.
 
-![Hoisting](./assets/hoisting/hoisting-2.png){ loading=lazy }
+=== "Log x"
 
-```console title="Console Output"
-Hellow World                             index.js:9
-undefined                                index.js:2
-f getName() {                            index.js:4
-    console.log("Hellow World");
-}
-```
+    --8<-- "includes/hoisting/step-3.svg"
+
+    Line 2 finds `x` in memory, but nothing has given it a value yet. It prints `undefined`.
+
+=== "Log getName"
+
+    --8<-- "includes/hoisting/step-4.svg"
+
+    Line 3 has no brackets after `getName`, so it prints the function instead of calling it.
+
+=== "x = 8"
+
+    --8<-- "includes/hoisting/step-5.svg"
+
+    Line 5 gives `x` its value at last. A `console.log(x)` after this line would print `8`.
+
+??? example "See it in the browser debugger"
+
+    Put a breakpoint on the first line that runs. That line hasn't run yet, but the Scope panel already lists `getName` with its function, and `x` as `undefined`.
+
+    ![Two views of Chrome DevTools paused on getName(). The Scope panel lists getName as a function and x as undefined.](./assets/hoisting/debugger-memory.webp){ loading=lazy width=1600 height=798 }
 
 ## :warning: `undefined` vs `not defined`
 
@@ -165,18 +175,26 @@ console.log(getName);
 var x = 8;
 
 var getName = () => {
-    console.log("Hellow World");
+    console.log("Hello World");
 }
 ```
 
 ```console title="Console Output"
-Uncaught TypeError: getName is not a function at index.js....
+Uncaught TypeError: getName is not a function    index.js:1
 ```
 
 !!! note "Why?"
-    Arrow functions are not hoisted in the same way as regular functions. They are treated like variables, so they are hoisted but not initialized. This means you cannot call them before their declaration. During the hoisting phase, `getName` is `undefined`.
+    Arrow functions are not hoisted in the same way as regular functions. This one is stored in a `var`, so it is hoisted like any other `var`: `getName` is `undefined` until line 8 runs. You can't call `undefined`, so line 1 throws a TypeError.
 
-![Hoisting-Arrow Function](./assets/hoisting/hoisting-arrow-function.png){ loading=lazy }
+Here is what each kind of function holds before line 1 runs:
+
+--8<-- "includes/hoisting/who-is-ready.svg"
+
+??? example "See it in the browser debugger"
+
+    The breakpoint is on line 1. `getName` is an arrow function, `getName2` is a function expression, and `getName3` is a function declaration. Only `getName3` is ready.
+
+    ![Chrome DevTools paused on line 1. The Scope panel lists getName and getName2 as undefined and getName3 as a function.](./assets/hoisting/debugger-arrow-function.webp){ loading=lazy width=1800 height=763 }
 
 !!! quote "Points to Remember"
     Only function declarations are fully hoisted. Function expressions and arrow functions are treated as variables.

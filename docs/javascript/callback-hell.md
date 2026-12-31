@@ -51,7 +51,7 @@ api.createOrder(cart, function(order) {
 
 ---
 
-![Pyramid of Doom](./assets/callback-hell.png){ loading=lazy }
+--8<-- "includes/callback-hell/nest.svg"
 
 ---
 ## Minimal Example (with Dummy Functions)

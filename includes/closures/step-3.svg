@@ -1,0 +1,27 @@
+<figure class="toon"><svg viewBox="0 0 360 236" role="img" aria-label="Line 13 runs y. It has no a of its own, so it takes a from its closure and the console prints 7.">
+<rect class="panel" x="8" y="8" width="344" height="30" rx="15"/>
+<text class="note" x="22" y="28">line 13</text><text class="mono" x="79" y="28">z();</text>
+<text class="note" x="8" y="62">Call stack</text>
+<path class="line" d="M4 228h230"/>
+<rect class="panel" x="246" y="156" width="106" height="66" rx="10"/>
+<text class="note" x="256" y="173">Console</text>
+<text class="mono" x="256" y="192">f y()</text>
+<text class="mono said" x="256" y="212">7</text>
+<g class="card ">
+  <rect class="body" x="8" y="156" width="222" height="66" rx="12"/>
+  <path class="line" d="M21 175q4 4 8 0M35 175q4 4 8 0M29 183h6"/>
+  <text class="name" x="56" y="180">Global context</text>
+  <text class="note" x="218" y="180" text-anchor="end">zzz</text>
+  <g class="tag"><rect x="18" y="192" width="48" height="22" rx="6"/><text class="mono" x="24" y="207">x: fn</text></g>
+  <g class="tag"><rect x="70" y="192" width="41" height="22" rx="6"/><text class="mono" x="76" y="207">z: y</text></g>
+</g>
+<g class="card awake drop">
+  <rect class="body" x="8" y="82" width="222" height="66" rx="12"/>
+  <path class="face" d="M25 102v.01M39 102v.01"/><path class="line" d="M27 107q5 5 10 0"/>
+  <text class="name" x="56" y="106">y()</text>
+  <text class="note" x="218" y="106" text-anchor="end">running</text>
+  <text class="note" x="22" y="133">nothing of its own</text>
+</g>
+<path class="line" d="M230 106h16M230 132h16"/>
+<g class="card "><path class="line" d="M287 85c0-12 24-12 24 0"/><rect class="body" x="246" y="84" width="106" height="64" rx="16"/><path class="line" d="M248 108q51 10 102 0"/><text class="note" x="299" y="102" text-anchor="middle">closure</text><g class="tag new"><rect x="278" y="118" width="41" height="22" rx="6"/><text class="mono" x="284" y="133">a: 7</text></g></g>
+</svg></figure>

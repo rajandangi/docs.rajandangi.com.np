@@ -1,0 +1,20 @@
+<figure class="toon"><svg viewBox="0 0 360 282" role="img" aria-label="What this is in each kind of call. Plain call: window. Plain call in strict mode: undefined. Method call: the object, student. Borrowed with call: student2. Arrow function: whatever its parent has. Click handler: the button.">
+<rect class="panel" x="8" y="4" width="196" height="40" rx="10"/><text class="mono" x="18" y="21">myFunction()</text><text class="note" x="18" y="37">plain call</text>
+<path class="line" d="M208 24h20m-5-5l5 5-5 5"/>
+<g class="card awake"><rect class="body" x="234" y="5" width="118" height="38" rx="12"/><path class="face" d="M251 23v.01M265 23v.01"/><path class="line" d="M253 28q5 5 10 0"/><text x="278" y="28" class="mono">window</text></g>
+<rect class="panel" x="8" y="50" width="196" height="40" rx="10"/><text class="mono" x="18" y="67">myFunction()</text><text class="note" x="18" y="83">plain call, strict mode</text>
+<path class="line" d="M208 70h20m-5-5l5 5-5 5"/>
+<g class="card"><rect class="body" x="234" y="51" width="118" height="38" rx="12"/><path class="line" d="M247 68q4 4 8 0M261 68q4 4 8 0M255 76h6"/><text x="278" y="74" class="mono">undefined</text></g>
+<rect class="panel" x="8" y="96" width="196" height="40" rx="10"/><text class="mono" x="18" y="113">student.getName()</text><text class="note" x="18" y="129">method call</text>
+<path class="line" d="M208 116h20m-5-5l5 5-5 5"/>
+<g class="card awake"><rect class="body" x="234" y="97" width="118" height="38" rx="12"/><path class="face" d="M251 115v.01M265 115v.01"/><path class="line" d="M253 120q5 5 10 0"/><text x="278" y="120" class="mono">student</text></g>
+<rect class="panel" x="8" y="142" width="196" height="40" rx="10"/><text class="mono" x="18" y="159">getName.call(student2)</text><text class="note" x="18" y="175">borrowed method</text>
+<path class="line" d="M208 162h20m-5-5l5 5-5 5"/>
+<g class="card awake"><rect class="body" x="234" y="143" width="118" height="38" rx="12"/><path class="face" d="M251 161v.01M265 161v.01"/><path class="line" d="M253 166q5 5 10 0"/><text x="278" y="166" class="mono">student2</text></g>
+<rect class="panel" x="8" y="188" width="196" height="40" rx="10"/><text class="mono" x="18" y="205">() => { }</text><text class="note" x="18" y="221">arrow function</text>
+<path class="line" d="M208 208h20m-5-5l5 5-5 5"/>
+<g class="card"><rect class="body" x="234" y="189" width="118" height="38" rx="12"/><path class="face" d="M251 207v.01M265 207v.01"/><path class="line" d="M254 215h8"/><text x="278" y="212">its parent's</text></g>
+<rect class="panel" x="8" y="234" width="196" height="40" rx="10"/><text class="mono" x="18" y="251">function () { }</text><text class="note" x="18" y="267">click handler</text>
+<path class="line" d="M208 254h20m-5-5l5 5-5 5"/>
+<g class="card awake"><rect class="body" x="234" y="235" width="118" height="38" rx="12"/><path class="face" d="M251 253v.01M265 253v.01"/><path class="line" d="M253 258q5 5 10 0"/><text x="278" y="258" class="mono">button</text></g>
+</svg></figure>

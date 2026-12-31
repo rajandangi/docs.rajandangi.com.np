@@ -1,0 +1,24 @@
+<figure class="toon"><svg viewBox="0 0 360 272" role="img" aria-label="A short history of Node.js. 2009: Ryan Dahl creates Node.js. 2010: npm arrives. 2011: Node.js runs on Windows. 2012: Isaac Z. Schlueter takes over. 2014: io.js splits off. 2015: io.js and Node.js reunite. 2019: The OpenJS Foundation is born.">
+<path class="line" d="M76 22V250"/>
+<text class="name" x="52" y="27" text-anchor="end">2009</text>
+<g class="card awake"><circle class="body" cx="76" cy="22" r="15"/><path class="face" d="M69 18v.01M83 18v.01"/><path class="line" d="M71 23q5 5 10 0"/></g>
+<text class="plain" x="102" y="27" text-anchor="start">Ryan Dahl creates Node.js</text>
+<text class="name" x="52" y="65" text-anchor="end">2010</text>
+<g class="card awake"><circle class="body" cx="76" cy="60" r="15"/><path class="face" d="M69 56v.01M83 56v.01"/><path class="line" d="M71 61q5 5 10 0"/></g>
+<text class="plain" x="102" y="65" text-anchor="start">npm arrives</text>
+<text class="name" x="52" y="103" text-anchor="end">2011</text>
+<g class="card awake"><circle class="body" cx="76" cy="98" r="15"/><path class="face" d="M69 94v.01M83 94v.01"/><path class="line" d="M71 99q5 5 10 0"/></g>
+<text class="plain" x="102" y="103" text-anchor="start">Node.js runs on Windows</text>
+<text class="name" x="52" y="141" text-anchor="end">2012</text>
+<g class="card awake"><circle class="body" cx="76" cy="136" r="15"/><path class="face" d="M69 132v.01M83 132v.01"/><path class="line" d="M71 137q5 5 10 0"/></g>
+<text class="plain" x="102" y="141" text-anchor="start">Isaac Z. Schlueter takes over</text>
+<text class="name" x="52" y="179" text-anchor="end">2014</text>
+<g class="card "><circle class="body" cx="76" cy="174" r="15"/><path class="face" d="M69 170v.01M83 170v.01"/><path class="line" d="M71 180q5 -5 10 0"/></g>
+<text class="plain" x="102" y="179" text-anchor="start">io.js splits off</text>
+<text class="name" x="52" y="217" text-anchor="end">2015</text>
+<g class="card awake"><circle class="body" cx="76" cy="212" r="15"/><path class="face" d="M69 208v.01M83 208v.01"/><path class="line" d="M71 213q5 5 10 0"/></g>
+<text class="plain" x="102" y="217" text-anchor="start">io.js and Node.js reunite</text>
+<text class="name" x="52" y="255" text-anchor="end">2019</text>
+<g class="card awake"><circle class="body" cx="76" cy="250" r="15"/><path class="face" d="M69 246v.01M83 246v.01"/><path class="line" d="M71 251q5 5 10 0"/></g>
+<text class="plain" x="102" y="255" text-anchor="start">The OpenJS Foundation is born</text>
+</svg></figure>

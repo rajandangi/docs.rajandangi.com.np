@@ -1,0 +1,25 @@
+<figure class="toon"><svg viewBox="0 0 360 280" role="img" aria-label="Inside the block, c is 30. The outer c, 12, is in the shadow of the inner one.">
+<rect class="panel" x="8" y="8" width="344" height="30" rx="15"/>
+<text class="note" x="22" y="28">line 8</text><text class="mono" x="72" y="28">c is 30 in here</text>
+<g class="card ">
+  <rect class="body" x="8" y="48" width="344" height="226" rx="12"/>
+  <path class="face" d="M25 68v.01M39 68v.01"/><path class="line" d="M27 73q5 5 10 0"/>
+  <text class="name" x="56" y="72">Global</text>
+  <g class="tag"><rect x="18" y="84" width="48" height="22" rx="6"/><text class="mono" x="24" y="99">a: 10</text></g>
+</g>
+<g class="card ">
+  <rect class="body" x="28" y="118" width="304" height="146" rx="12"/>
+  <path class="line" d="M41 137q4 4 8 0M55 137q4 4 8 0M49 145h6"/>
+  <text class="name" x="76" y="142">Script</text>
+  <text class="note" x="320" y="142" text-anchor="end">in the shadow</text>
+  <g class="tag ghost"><rect x="38" y="154" width="48" height="22" rx="6"/><text class="mono" x="44" y="169">c: 12</text></g>
+</g>
+<g class="card awake">
+  <rect class="body" x="48" y="188" width="264" height="66" rx="12"/>
+  <path class="face" d="M65 208v.01M79 208v.01"/><path class="line" d="M67 213q5 5 10 0"/>
+  <text class="name" x="96" y="212">Block</text>
+  <text class="note" x="300" y="212" text-anchor="end">running</text>
+  <g class="tag"><rect x="58" y="224" width="48" height="22" rx="6"/><text class="mono" x="64" y="239">b: 20</text></g>
+  <g class="tag new"><rect x="110" y="224" width="48" height="22" rx="6"/><text class="mono" x="116" y="239">c: 30</text></g>
+</g>
+</svg></figure>

@@ -65,7 +65,7 @@ A thread is the smallest unit of execution within a process that can be schedule
 
 The JavaScript engine cannot handle asynchronous tasks alone; it needs additional capabilities. This is where **Node.js** comes into the picture, enabling interaction with operating system functionalities.
 
-![Node.js and libuv](./assets/nodejs-libuv.png)
+--8<-- "includes/node/parts.svg"
 
 The JS engine gains its "superpowers" from Node.js. Node.js provides these powers through a library named [libuv](https://docs.libuv.org/en/v1.x/), **our superhero**.
 
@@ -84,10 +84,12 @@ Runtime environments provide the ability to handle asynchronous tasks for the Ja
     - **Timers**: `setTimeout`, `setInterval`, etc. JavaScript does not have built-in timers; it relies on the runtime environment (browser or Node.js) to provide this functionality.
 
 ### Browser Runtime Architecture
-![JavaScript Runtime Environment](../javascript/assets/javascript-runtime-architecture.png){ loading=lazy }
+
+--8<-- "includes/runtime/overview.svg"
 
 ### Node.js Runtime Architecture
-![Node.js libuv and OS](./assets/nodejs-libuv-os.png)
+
+--8<-- "includes/node/libuv-os.svg"
 
 ### Simple Workflow of Handling Async Tasks
 

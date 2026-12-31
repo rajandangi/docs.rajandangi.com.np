@@ -112,7 +112,7 @@ console.log("End"); // 3
 
 ## :material-email-newsletter: The Waiting Room: {++Callback Queue++} & The Gatekeeper: {++Event Loop++}
 
-![JavaScript Runtime Environment](./assets/javascript-runtime-architecture.png){ loading=lazy }
+--8<-- "includes/runtime/overview.svg"
 
 This is where two more crucial pieces come in:
 
@@ -124,6 +124,38 @@ This is where two more crucial pieces come in:
     *   **Action:** If the Call Stack IS empty AND there IS a callback waiting in the Callback Queue, the Event Loop takes the *first* callback from the queue and pushes it onto the Call Stack for execution.
 
 **Continuing the `setTimeout` example:**
+
+=== "Start"
+
+    --8<-- "includes/runtime/timer-1.svg"
+
+    The script is on the call stack and logs `Start`.
+
+=== "Set the timer"
+
+    --8<-- "includes/runtime/timer-2.svg"
+
+    `setTimeout` hands `cb` to the browser. The browser does the waiting, so the script moves on.
+
+=== "End"
+
+    --8<-- "includes/runtime/timer-3.svg"
+
+    The script logs `End` and leaves the stack. The timer has hardly started.
+
+=== "5 seconds later"
+
+    --8<-- "includes/runtime/timer-4.svg"
+
+    The timer is done, so the browser puts `cb` in the callback queue. The event loop checks the stack, and it is empty.
+
+=== "cb runs"
+
+    --8<-- "includes/runtime/timer-5.svg"
+
+    The event loop moves `cb` to the stack, and its line is logged.
+
+The same steps in words:
 
 *   After 5 seconds, the Timer API places `cb` into the Callback Queue: `[ cb ]`.
 *   The Event Loop sees the Call Stack is empty (our main script finished) and sees `cb` in the queue.
@@ -194,10 +226,12 @@ The Event Loop gives the **Microtask Queue higher priority**. The rule is:
 *   If the Microtask Queue has tasks, the Event Loop runs **ALL** tasks in the Microtask Queue, one by one, until it's empty.
 *   *Only then* does the Event Loop check the **Callback Queue** and move *one* task from there to the Call Stack (if the stack is empty).
 
+--8<-- "includes/runtime/queues.svg"
+
 !!! note "Revisiting the `fetch` example"
 
 1.  `console.log("Start")` runs.
-2.  `setTimeout(cbT, 0)`: The JS Engine hands `cbT` to the Timer API. The Timer API almost immediately (after ~4ms minimum delay in browsers typically, not truly 0) places `cbT` into the **Callback Queue**.
+2.  `setTimeout(cbT, 0)`: The JS Engine hands `cbT` to the Timer API. The Timer API almost immediately places `cbT` into the **Callback Queue**.
 3.  `fetch()`: The JS Engine initiates the network request via the browser's Fetch API. `fetch` returns a Promise immediately. The `.then(cbF)` part registers `cbF` to run when the Promise resolves.
 4.  `console.log("End")` runs. The main script finishes. Call Stack is empty.
 5.  **Now the Event Loop checks:**
@@ -210,7 +244,7 @@ The Event Loop gives the **Microtask Queue higher priority**. The rule is:
 10. **Event Loop Action:** It pushes `cbT` onto the Call Stack.
 11. `console.log("Timeout Callback")` runs. `cbT` finishes and is popped.
 
-**Output:**
+**Output, if the response is already there when the script ends:**
 ```
 Start
 End
@@ -218,6 +252,32 @@ Fetch Callback (Promise resolved)
 Timeout Callback
 ```
 Even with a 0ms delay, the `setTimeout` callback runs *after* the Promise callback because of the Microtask Queue's priority.
+
+!!! warning "Try it, and you'll probably see the timeout first"
+    A real request takes longer than 0ms. When the script ends, `cbF` isn't in the Microtask Queue yet, so `cbT` runs first. Priority only matters when both callbacks are waiting.
+
+To see the priority every time, use a promise that is already resolved:
+
+```javascript
+console.log("Start");
+
+setTimeout(function cbT() {
+    console.log("Timeout Callback");
+}, 0);
+
+Promise.resolve().then(function cbP() {
+    console.log("Promise Callback");
+});
+
+console.log("End");
+```
+
+```console title="Console Output"
+Start
+End
+Promise Callback
+Timeout Callback
+```
 
 ## :warning: A Potential Problem: Starvation
 

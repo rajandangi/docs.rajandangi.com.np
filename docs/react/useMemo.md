@@ -41,7 +41,7 @@ const MemoExample = () => {
 
 In this code, the [findNthPrime](https://www.tutorialspoint.com/finding-the-nth-prime-number-in-javascript) function is computationally expensive, especially for values greater than or equal to 6. The critical issue is that this calculation runs **every time the component re-renders** - even when toggling the theme, which has nothing to do with our prime number!
 
-![Image showing expensive calculation running on every render](./assets/usememo/showing-heavy-calculation.gif)
+--8<-- "includes/react/memo-without.svg"
 
 ## The Solution: useMemo
 
@@ -94,6 +94,8 @@ const MemoExample = () => {
 ```
 
 With this change, the expensive calculation now only runs when the `memoInput` changes. When you toggle the theme, React reuses the previously calculated value, keeping your UI responsive.
+
+--8<-- "includes/react/memo-with.svg"
 
 !!! abstract "Important Notes"
     - `useMemo` is a Hook, so you can only call it at the top level of components or custom hooks

@@ -1,0 +1,19 @@
+<figure class="toon"><svg viewBox="0 0 360 236" role="img" aria-label="Line 3 logs getName, and the console prints the function itself.">
+<rect class="panel" x="8" y="8" width="344" height="30" rx="15"/>
+<text class="note" x="22" y="28">line 3</text><text class="mono" x="72" y="28">console.log(getName);</text>
+<text class="note" x="8" y="62">Call stack</text>
+<path class="line" d="M4 228h230"/>
+<text class="note" x="246" y="62">Console</text>
+<rect class="panel" x="246" y="72" width="106" height="150" rx="10"/>
+<text class="mono" x="256" y="98">Hello World</text>
+<text class="mono" x="256" y="122">undefined</text>
+<text class="mono said" x="256" y="146">f getName()</text>
+<g class="card awake">
+  <rect class="body" x="8" y="156" width="222" height="66" rx="12"/>
+  <path class="face" d="M25 176v.01M39 176v.01"/><path class="line" d="M27 181q5 5 10 0"/>
+  <text class="name" x="56" y="180">Global context</text>
+  <text class="note" x="218" y="180" text-anchor="end">running</text>
+  <g class="tag"><rect x="18" y="192" width="98" height="22" rx="6"/><text class="mono" x="24" y="207">x: undefined</text></g>
+  <g class="tag new"><rect x="120" y="192" width="91" height="22" rx="6"/><text class="mono" x="126" y="207">getName: fn</text></g>
+</g>
+</svg></figure>

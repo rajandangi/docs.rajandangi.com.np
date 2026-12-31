@@ -1,0 +1,21 @@
+<figure class="toon"><svg viewBox="0 0 360 196" role="img" aria-label="V8 hands slow work to libuv. libuv asks the operating system for files, databases, the network and timers.">
+<rect class="body group" x="4" y="4" width="212" height="188" rx="14"/>
+<text class="name" x="110.0" y="24" text-anchor="middle">Node.js</text>
+<g class="card "><rect class="body" x="14" y="34" width="192" height="48" rx="12"/><path class="face" d="M26 54v.01M40 54v.01"/><path class="line" d="M28 59q5 5 10 0"/><text class="name" x="52" y="55">V8</text><text class="note" x="52" y="72">runs your code</text></g>
+<path class="line" d="M60 88v18m-5-5l5 5 5-5"/>
+<g class="card awake"><rect class="body" x="14" y="110" width="192" height="72" rx="12"/><path class="face" d="M26 142v.01M40 142v.01"/><path class="line" d="M28 147q5 5 10 0"/><text class="name" x="52" y="143">libuv</text><text class="note" x="52" y="160">asks the system</text></g>
+<rect class="body group" x="252" y="4" width="104" height="188" rx="14"/>
+<text class="name" x="304.0" y="24" text-anchor="middle">System</text>
+<rect class="panel" x="262" y="32" width="84" height="32" rx="10"/>
+<text class="note" x="304" y="52" text-anchor="middle">files</text>
+<rect class="panel" x="262" y="71" width="84" height="32" rx="10"/>
+<text class="note" x="304" y="91" text-anchor="middle">database</text>
+<rect class="panel" x="262" y="110" width="84" height="32" rx="10"/>
+<text class="note" x="304" y="130" text-anchor="middle">network</text>
+<rect class="panel" x="262" y="149" width="84" height="32" rx="10"/>
+<text class="note" x="304" y="169" text-anchor="middle">timers</text>
+<path class="line" d="M210 146C232 146 228 48 250 48m-5-4l5 4-5 4"/>
+<path class="line" d="M210 146C232 146 228 87 250 87m-5-4l5 4-5 4"/>
+<path class="line" d="M210 146C232 146 228 126 250 126m-5-4l5 4-5 4"/>
+<path class="line" d="M210 146C232 146 228 165 250 165m-5-4l5 4-5 4"/>
+</svg></figure>

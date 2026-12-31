@@ -100,3 +100,290 @@
 .md-banner a {
   color: inherit;
 }
+
+/*
+  Drawings, in includes/. They are inline SVG, so they use the page's fonts and colours and follow
+  the light and dark switch. A card is an execution context: green and awake while it runs, plain
+  and asleep while it's paused, dashed once it has left the stack.
+  Don't use a word from includes/abbreviations.md in a drawing. The site turns it into HTML, which
+  SVG can't show.
+*/
+.md-typeset .toon {
+  width: 100%;
+  max-width: 26rem;
+}
+
+.toon svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.toon text {
+  fill: var(--md-default-fg-color);
+  font-size: 12px;
+}
+
+.toon .mono {
+  font-family: var(--md-code-font-family);
+}
+
+.toon .name {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.toon .note {
+  fill: var(--md-default-fg-color--light);
+}
+
+.toon .panel,
+.toon .tag rect {
+  fill: var(--md-code-bg-color);
+}
+
+.toon .body {
+  fill: var(--md-default-bg-color);
+  stroke: var(--md-default-fg-color--light);
+  stroke-width: 2;
+}
+
+.toon .line,
+.toon .face,
+.toon .confetti {
+  fill: none;
+  stroke: var(--md-default-fg-color);
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.toon .face {
+  stroke-width: 5;
+}
+
+.toon .awake .body,
+.toon .confetti {
+  stroke: var(--md-accent-fg-color);
+}
+
+.toon .confetti {
+  stroke-width: 3;
+}
+
+.toon .new rect {
+  fill: var(--md-accent-fg-color);
+}
+
+.toon .new text {
+  fill: var(--md-accent-bg-color);
+}
+
+.toon .said {
+  fill: var(--md-accent-fg-color);
+  font-weight: 700;
+}
+
+.toon .gone {
+  opacity: 0.6;
+  transform: translate(8px, -4px) rotate(1.5deg);
+}
+
+.toon .gone .body {
+  stroke-dasharray: 5 5;
+}
+
+.toon .card,
+.toon .tag,
+.toon .said,
+.toon .oops,
+.toon .bubble,
+.toon .confetti {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* What a card says. `in-1` to `in-3` set the order they speak in. */
+.toon .bubble path {
+  fill: var(--md-code-bg-color);
+}
+
+.toon .yes path {
+  fill: var(--md-accent-fg-color);
+}
+
+.toon .yes text {
+  fill: var(--md-accent-bg-color);
+  font-weight: 700;
+}
+
+.toon .oops {
+  fill: var(--md-code-hl-number-color);
+  font-weight: 700;
+}
+
+.toon .gone-quiet .body {
+  stroke-dasharray: 5 5;
+}
+
+/* A variable you can't reach from here: hidden by another one, or declared in another scope. */
+.toon .ghost rect {
+  fill: none;
+  stroke: var(--md-default-fg-color--light);
+  stroke-dasharray: 3 3;
+}
+
+.toon .ghost text {
+  fill: var(--md-default-fg-color--light);
+}
+
+.toon .page {
+  fill: var(--md-code-bg-color);
+  stroke: var(--md-default-fg-color--light);
+  stroke-width: 2;
+}
+
+/* A lane's length is time. A late lane finishes after the result is already known. */
+.toon .lane {
+  fill: none;
+  stroke: var(--md-accent-fg-color);
+  stroke-linecap: round;
+  stroke-width: 6;
+}
+
+.toon .late {
+  stroke: var(--md-default-fg-color--light);
+  stroke-dasharray: 1 10;
+}
+
+.toon .late-head {
+  opacity: 0.6;
+}
+
+.toon .busy {
+  stroke-width: 22;
+}
+
+.toon .on-lane {
+  fill: var(--md-accent-bg-color);
+}
+
+.toon .finish {
+  fill: none;
+  stroke: var(--md-default-fg-color);
+  stroke-dasharray: 4 4;
+  stroke-width: 1.5;
+}
+
+.toon .group {
+  stroke-dasharray: 6 5;
+}
+
+.toon .blob {
+  fill: var(--md-accent-fg-color);
+  opacity: 0.55;
+}
+
+.toon .solid {
+  opacity: 1;
+}
+
+.toon .soft {
+  opacity: 0.4;
+}
+
+.toon .digit {
+  font-family: var(--md-code-font-family);
+  font-size: 34px;
+  font-weight: 700;
+}
+
+/* A tab's drawing plays each time the tab opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .toon .drop {
+    animation: toon-drop 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .toon .gone {
+    animation: toon-leave 500ms ease-out;
+  }
+
+  .toon .new,
+  .toon .said,
+  .toon .confetti,
+  .toon .oops,
+  .toon .bubble {
+    animation: toon-pop 350ms 150ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+
+  .toon .run {
+    animation: toon-run linear backwards;
+  }
+
+  .toon .pop {
+    animation: toon-pop 300ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+
+  .toon .run.t1 {
+    animation-duration: 500ms;
+  }
+
+  .toon .run.t2 {
+    animation-duration: 1s;
+  }
+
+  .toon .run.t3 {
+    animation-duration: 1500ms;
+  }
+
+  .toon .pop.t1 {
+    animation-delay: 500ms;
+  }
+
+  .toon .pop.t2 {
+    animation-delay: 1s;
+  }
+
+  .toon .pop.t3 {
+    animation-delay: 1500ms;
+  }
+
+  .toon .in-2 {
+    animation-delay: 650ms;
+  }
+
+  .toon .in-3 {
+    animation-delay: 1150ms;
+  }
+
+  @keyframes toon-run {
+    from {
+      clip-path: inset(-20px 100% -20px 0);
+    }
+
+    to {
+      clip-path: inset(-20px 0 -20px 0);
+    }
+  }
+
+  @keyframes toon-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-48px);
+    }
+  }
+
+  @keyframes toon-leave {
+    from {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes toon-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+  }
+}

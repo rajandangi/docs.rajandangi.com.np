@@ -1,0 +1,24 @@
+<figure class="toon"><svg viewBox="0 0 360 236" role="img" aria-label="a has finished. Its context leaves the stack and the global context wakes up.">
+<rect class="panel" x="8" y="8" width="344" height="30" rx="15"/>
+<text class="note" x="22" y="28">line 9</text><text class="mono" x="72" y="28">a is done</text>
+<text class="note" x="8" y="62">Call stack</text><text class="note" x="246" y="62">Console</text>
+<rect class="panel" x="246" y="72" width="106" height="150" rx="10"/>
+<text class="mono" x="260" y="98">10</text>
+<path class="line" d="M4 228h230"/>
+<g class="card awake">
+  <rect class="body" x="8" y="156" width="222" height="66" rx="12"/>
+  <path class="face" d="M25 176v.01M39 176v.01"/><path class="line" d="M27 181q5 5 10 0"/>
+  <text class="name" x="56" y="180">Global context</text>
+  <text class="note" x="218" y="180" text-anchor="end">running</text>
+  <g class="tag"><rect x="18" y="192" width="41" height="22" rx="6"/><text class="mono" x="24" y="207">x: 1</text></g>
+  <g class="tag"><rect x="63" y="192" width="48" height="22" rx="6"/><text class="mono" x="69" y="207">a: fn</text></g>
+  <g class="tag"><rect x="115" y="192" width="48" height="22" rx="6"/><text class="mono" x="121" y="207">b: fn</text></g>
+</g>
+<g class="card gone">
+  <rect class="body" x="8" y="82" width="222" height="66" rx="12"/>
+  <path class="face" d="M25 102v.01M39 102v.01"/><path class="line" d="M27 107q5 5 10 0"/>
+  <text class="name" x="56" y="106">a()</text>
+  <text class="note" x="218" y="106" text-anchor="end">gone</text>
+  <g class="tag"><rect x="18" y="118" width="48" height="22" rx="6"/><text class="mono" x="24" y="133">x: 10</text></g>
+</g>
+</svg></figure>

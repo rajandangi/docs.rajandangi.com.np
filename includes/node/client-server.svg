@@ -1,0 +1,21 @@
+<figure class="toon"><svg viewBox="0 0 360 172" role="img" aria-label="Three clients. Each one opens its own socket to the server, which listens and sends the file back.">
+<g class="card "><rect class="body" x="8" y="8" width="112" height="48" rx="12"/><path class="face" d="M20 28v.01M34 28v.01"/><path class="line" d="M22 33q5 5 10 0"/><text class="name" x="46" y="37">Client 1</text></g>
+<path class="line" d="M130 32h100m-5-5l5 5-5 5"/>
+<path class="line" d="M130 32m5-5l-5 5 5 5"/>
+<text class="note" x="180" y="26" text-anchor="middle">socket</text>
+<g class="card "><rect class="body" x="8" y="62" width="112" height="48" rx="12"/><path class="face" d="M20 82v.01M34 82v.01"/><path class="line" d="M22 87q5 5 10 0"/><text class="name" x="46" y="91">Client 2</text></g>
+<path class="line" d="M130 86h100m-5-5l5 5-5 5"/>
+<path class="line" d="M130 86m5-5l-5 5 5 5"/>
+<text class="note" x="180" y="80" text-anchor="middle">socket</text>
+<g class="card "><rect class="body" x="8" y="116" width="112" height="48" rx="12"/><path class="face" d="M20 136v.01M34 136v.01"/><path class="line" d="M22 141q5 5 10 0"/><text class="name" x="46" y="145">Client 3</text></g>
+<path class="line" d="M130 140h100m-5-5l5 5-5 5"/>
+<path class="line" d="M130 140m5-5l-5 5 5 5"/>
+<text class="note" x="180" y="134" text-anchor="middle">socket</text>
+<g class="card awake">
+  <rect class="body" x="240" y="8" width="112" height="156" rx="12"/>
+  <path class="face" d="M257 28v.01M271 28v.01"/><path class="line" d="M259 33q5 5 10 0"/>
+  <text class="name" x="288" y="32">Server</text>
+  <g class="tag new"><rect x="250" y="44" width="77" height="22" rx="6"/><text class="mono" x="256" y="59">listening</text></g>
+  <g class="tag"><rect x="250" y="70" width="70" height="22" rx="6"/><text class="mono" x="256" y="85">file.txt</text></g>
+</g>
+</svg></figure>

@@ -89,7 +89,11 @@ When you enter an incomplete statement, REPL switches to multi‑line:
 Hi
 ```
 
-![NodeJS REPL](./assets/nodejs-repl.png){loading="lazy"}
+??? example "See a whole session in the terminal"
+
+    Starting, leaving, expressions, variables, functions and the `_` variable, all in one session.
+
+    ![A terminal running the Node.js REPL, with notes that mark the start, .exit, simple expressions, variables and functions, and the underscore variable.](./assets/nodejs-repl.webp){ loading=lazy width=1400 height=1175 }
 
 ## REPL Shortcuts & Commands
 

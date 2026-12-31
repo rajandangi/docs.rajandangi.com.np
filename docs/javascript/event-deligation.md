@@ -9,7 +9,7 @@ Event propagation is how events travel through the DOM tree. When an event occur
 
 The complete event flow consists of three phases:
 
-![Event Flow Diagram](./assets/event-flow.png){loading=lazy}
+--8<-- "includes/event-flow/phases.svg"
 
 1. **Capturing Phase**: From window to the target element
 2. **Target Phase**: The event reaches the target element

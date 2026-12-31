@@ -22,7 +22,7 @@ Tasks offloaded to libuv include:
 *   DNS lookups
 *   Network requests
 
-![Nodejs system architecture](./assets/nodejs-system.png)
+--8<-- "includes/node/system.svg"
 
 ## How It Works :question:
 
@@ -40,7 +40,7 @@ This mechanism ensures Node.js remains non-blocking, even with many concurrent o
 
 The event loop processes tasks in a specific order through several phases:
 
-![Event loop](./assets/event-loop-phases.png)
+--8<-- "includes/node/phases.svg"
 
 1.  **Timers Phase**: Executes callbacks scheduled by `setTimeout()` and `setInterval()`.
 2.  **Poll Phase**:
@@ -52,7 +52,7 @@ The event loop processes tasks in a specific order through several phases:
 
 {==
 
-Among the main phrases, the microtask queue will be called, inside it there are 2 more phrases:
+Between the main phases, the microtask queue runs. It has 2 parts:
 
 ==}
 
@@ -64,7 +64,7 @@ Before transitioning to each main phase, the event loop processes **microtasks**
 
 !!! note "Timer, I/O, check, close are components of libuv, microtask queue is not components of libuv."
 
-![Event loop phases](./assets/event-loop-phases-2.png)
+--8<-- "includes/node/sequence.svg"
 
 ## :flag_np: Execution Sequence
 
@@ -215,7 +215,7 @@ Timeout: 1
         - Continues with remaining Promise callbacks (prints `nextTick-Promise: 2.1`, `Promise-promise: 2.1`)
     - Returns to nextTick queue since it has a new callback (prints `Promise-nextTick: 2.2`)
     - Only after both microtask queues are empty does it proceed to Timer queue
-    - Prints `Timeout: 1
+    - Prints `Timeout: 1`
 
 !!! warning "Important Note"
     If callbacks continually add new items to the nextTick or Promise queues, the event loop can get stuck in the microtask phase, preventing it from moving to other phases such as timers or I/O operations.
@@ -344,6 +344,9 @@ Here's what's happening:
 5. In the next iteration of the event loop, the I/O phase processes the pending `fs.readFile` callback
 
 This explains why `Readfile: 1` is printed last, despite I/O having higher priority than the Check queue in the event loop order.
+
+!!! warning "Your output may be different"
+    The order of `Readfile: 1` and `Immediate: 1` isn't guaranteed. It depends on how fast the file is read and on your Node.js version. On Node.js 26, `Readfile: 1` came first in all six test runs. The same goes for `File reading callback` and `setImmediate` in the questions below.
 
 ## Check Queue
 

@@ -1,0 +1,13 @@
+<figure class="toon"><svg viewBox="0 0 360 124" role="img" aria-label="An empty file still gets a global context, and in it, this is window.">
+<path class="page" d="M8 22a10 10 0 0 1 10-10h50l24 24v66a10 10 0 0 1-10 10h-64a10 10 0 0 1-10-10z"/><path class="line" d="M68 12v14a10 10 0 0 0 10 10h14"/>
+<text class="mono" x="50" y="66" text-anchor="middle">index.js</text>
+<text class="note" x="50" y="86" text-anchor="middle">empty</text>
+<path class="line" d="M98 62h24m-5-5l5 5-5 5"/>
+<g class="card awake drop">
+  <rect class="body" x="130" y="29" width="222" height="66" rx="12"/>
+  <path class="face" d="M147 49v.01M161 49v.01"/><path class="line" d="M149 54q5 5 10 0"/>
+  <text class="name" x="178" y="53">Global context</text>
+  <text class="note" x="340" y="53" text-anchor="end">running</text>
+  <g class="tag new"><rect x="140" y="65" width="98" height="22" rx="6"/><text class="mono" x="146" y="80">this: window</text></g>
+</g>
+</svg></figure>

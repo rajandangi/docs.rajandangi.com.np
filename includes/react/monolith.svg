@@ -1,0 +1,12 @@
+<figure class="toon"><svg viewBox="0 0 360 164" role="img" aria-label="Three teams share one code base. It has one deployment, so everything ships together.">
+<g class="card "><rect class="body" x="4" y="4" width="112" height="48" rx="12"/><path class="face" d="M16 24v.01M30 24v.01"/><path class="line" d="M19 32h8"/><text class="name" x="42" y="33">Team 1</text></g>
+<g class="card "><rect class="body" x="4" y="58" width="112" height="48" rx="12"/><path class="face" d="M16 78v.01M30 78v.01"/><path class="line" d="M19 86h8"/><text class="name" x="42" y="87">Team 2</text></g>
+<g class="card "><rect class="body" x="4" y="112" width="112" height="48" rx="12"/><path class="face" d="M16 132v.01M30 132v.01"/><path class="line" d="M19 140h8"/><text class="name" x="42" y="141">Team 3</text></g>
+<path class="line" d="M118 28C134 28 128 82 142 82"/>
+<path class="line" d="M118 82C134 82 128 82 142 82m-5-4l5 4-5 4"/>
+<path class="line" d="M118 136C134 136 128 82 142 82"/>
+<g class="card "><rect class="body" x="146" y="58" width="118" height="48" rx="12"/><path class="face" d="M158 78v.01M172 78v.01"/><circle class="line" cx="165" cy="86" r="2.5"/><text class="name" x="184" y="79">One</text><text class="note" x="184" y="96">code base</text></g>
+<path class="line" d="M266 82h12m-5-5l5 5-5 5"/>
+<g class="card "><rect class="body" x="282" y="58" width="74" height="48" rx="12"/><path class="face" d="M294 78v.01M308 78v.01"/><path class="line" d="M296 88q5 -5 10 0"/><text class="name" x="320" y="87">All</text></g>
+<text class="note" x="319" y="124" text-anchor="middle">ship together</text>
+</svg></figure>

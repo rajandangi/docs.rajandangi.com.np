@@ -1,0 +1,19 @@
+<figure class="toon"><svg viewBox="0 0 360 182" role="img" aria-label="A 5 second timer is ready at 5 seconds, but a while loop holds the stack for 10 seconds. The callback has to wait and runs at 10 seconds.">
+<text class="note" x="74" y="16" text-anchor="middle">0s</text>
+<text class="note" x="199" y="16" text-anchor="middle">5s</text>
+<text class="note" x="324" y="16" text-anchor="middle">10s</text>
+<text class="note" x="8" y="46" text-anchor="start">stack</text>
+<path class="lane busy run t3" d="M74 42H316"/>
+<text class="on-lane" x="199" y="46" text-anchor="middle">while loop</text>
+<text class="note" x="8" y="86" text-anchor="start">timer</text>
+<path class="lane run t1" d="M74 82H184"/>
+<g class="card awake pop t1"><circle class="body" cx="199" cy="82" r="15"/><path class="face" d="M192 78v.01M206 78v.01"/><path class="line" d="M194 83q5 5 10 0"/></g>
+<text class="note" x="8" y="126" text-anchor="start">callback</text>
+<path class="lane late" d="M199 122H309"/>
+<g class="card "><circle class="body" cx="199" cy="122" r="15"/><path class="line" d="M188 117q4 4 8 0M202 117q4 4 8 0M196 125h6"/></g>
+<text class="note" x="261.5" y="112" text-anchor="middle">zzz</text>
+<g class="card awake pop t3"><circle class="body" cx="324" cy="122" r="15"/><path class="face" d="M317 118v.01M331 118v.01"/><path class="line" d="M319 123q5 5 10 0"/></g>
+<path class="finish" d="M324 24v80M324 140v12"/>
+<text class="note" x="199" y="158" text-anchor="middle">ready</text>
+<text class="said" x="352" y="170" text-anchor="end">runs, 5s late</text>
+</svg></figure>

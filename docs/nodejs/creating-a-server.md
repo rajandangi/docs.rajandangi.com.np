@@ -37,7 +37,7 @@ When you create an HTTP server in Node.js, you’re building an application that
 
 ## Client-Server Architecture
 
-![Client-Server Architecture](./assets/client-server-architecture.png)
+--8<-- "includes/node/client-server.svg"
 
 The term "client" refers to someone accessing a server. Imagine a user sitting at a computer wanting to access a file from a server. For this, the client needs to open a socket connection (not to be confused with WebSocket). Every client has an IP address, and every server has an IP address as well. The client could be a web browser.
 

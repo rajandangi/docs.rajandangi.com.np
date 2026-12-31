@@ -126,7 +126,9 @@ export default User;
 
 ## React Lifecycle Methods
 
-![React Lifecycle Methods](assets/react-lifecycle-methods-diagram.png)
+--8<-- "includes/react/lifecycle.svg"
+
+`DidMount`, `DidUpdate` and `WillUnmount` are short for `componentDidMount`, `componentDidUpdate` and `componentWillUnmount`.
 
 ### Basic Component Structure
 ```jsx linenums="1"

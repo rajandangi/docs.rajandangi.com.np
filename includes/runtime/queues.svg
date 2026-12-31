@@ -1,0 +1,21 @@
+<figure class="toon"><svg viewBox="0 0 360 176" role="img" aria-label="The microtask queue goes first, and all of it runs. Then one callback from the callback queue runs.">
+<rect class="panel" x="8" y="8" width="232" height="72" rx="10"/>
+<text class="note" x="18" y="25" text-anchor="start">Microtask queue</text>
+<text class="note" x="230" y="25" text-anchor="end">all of them</text>
+<g class="card awake"><circle class="body" cx="36" cy="50" r="15"/><path class="face" d="M29 46v.01M43 46v.01"/><path class="line" d="M31 51q5 5 10 0"/></g>
+<text class="name" x="56" y="55" text-anchor="start">1</text>
+<g class="card awake"><circle class="body" cx="88" cy="50" r="15"/><path class="face" d="M81 46v.01M95 46v.01"/><path class="line" d="M83 51q5 5 10 0"/></g>
+<text class="name" x="108" y="55" text-anchor="start">2</text>
+<g class="card awake"><circle class="body" cx="140" cy="50" r="15"/><path class="face" d="M133 46v.01M147 46v.01"/><path class="line" d="M135 51q5 5 10 0"/></g>
+<text class="name" x="160" y="55" text-anchor="start">3</text>
+<rect class="panel" x="8" y="92" width="232" height="72" rx="10"/>
+<text class="note" x="18" y="109" text-anchor="start">Callback queue</text>
+<text class="note" x="230" y="109" text-anchor="end">then one</text>
+<g class="card "><circle class="body" cx="36" cy="134" r="15"/><path class="line" d="M25 129q4 4 8 0M39 129q4 4 8 0M33 137h6"/></g>
+<text class="name" x="56" y="139" text-anchor="start">4</text>
+<g class="card "><circle class="body" cx="88" cy="134" r="15"/><path class="line" d="M77 129q4 4 8 0M91 129q4 4 8 0M85 137h6"/></g>
+<text class="name" x="108" y="139" text-anchor="start">5</text>
+<path class="line" d="M244 44h30m-5-5l5 5-5 5"/>
+<path class="line" d="M244 128h58q14 0 14-14v-8m-5 5l5-5 5 5"/>
+<g class="card awake"><rect class="body" x="280" y="20" width="72" height="80" rx="12"/><path class="face" d="M309 48v.01M323 48v.01"/><path class="line" d="M311 53q5 5 10 0"/><text class="name" x="316" y="78" text-anchor="middle">Stack</text></g>
+</svg></figure>

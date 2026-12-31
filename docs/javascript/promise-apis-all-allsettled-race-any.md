@@ -11,6 +11,8 @@ The four key APIs we’ll explore are:
 
 Each is suited for common, real-world async scenarios. Let’s see how they solve our toughest concurrency problems.
 
+The pictures below are races. A longer lane takes more time, and the dashed line is the moment the API gives its answer. A sleeping face is a promise that is still running when its result no longer matters.
+
 ---
 
 ## `Promise.all()`: Wait Until Everything Succeeds
@@ -29,13 +31,13 @@ Each is suited for common, real-world async scenarios. Let’s see how they solv
 
 Let's say we have three promises: P1 (takes 3s), P2 (takes 1s), and P3 (takes 2s). All of them will eventually resolve successfully.
 
-![Promise.all success case](./assets/promise-api/promise-all-success.png){ loading=lazy }
+--8<-- "includes/promise-apis/all-success.svg"
 
 ### What Happens When a Promise Fails in `Promise.all()`?
 
 Now, what if one of those promises rejects? Let's use the same timings (P1: 3s, P2: 1s, P3: 2s), but this time, P2 rejects after 1 second.
 
-![Promise.all failure case](./assets/promise-api/promise-all-failure.png){ loading=lazy }
+--8<-- "includes/promise-apis/all-failure.svg"
 
 !!! note "Important Note"
     Even though `Promise.all()` rejects early, the other promises (P1 and P3 in this case) will continue running until they complete. You just won't get their results via this `Promise.all()` call. JavaScript doesn't provide a standard way to cancel a promise once it's started.
@@ -57,7 +59,7 @@ Now, what if one of those promises rejects? Let's use the same timings (P1: 3s, 
 
 Now, let's say P2 (1s) rejects, while P1 (3s) and P3 (2s) resolve.
 
-![Promise allSettled failure case](./assets/promise-api/promise-allsettled-failure.png){ loading=lazy }
+--8<-- "includes/promise-apis/allsettled.svg"
 
 !!! note "Key Difference"
     `Promise.all()` is "fail-fast," while `Promise.allSettled()` waits for *all* results, success or failure.
@@ -78,13 +80,13 @@ Now, let's say P2 (1s) rejects, while P1 (3s) and P3 (2s) resolve.
 
 Consider P1 (3s), P2 (1s), and P3 (2s), all resolving successfully.
 
-![promise.race success case](./assets/promise-api/promise-race-success.png){ loading=lazy }
+--8<-- "includes/promise-apis/race-success.svg"
 
 ### How `Promise.race()` Handles Failure
 
 What if the fastest promise *rejects*? Let's use P1 (3s, resolves), P2 (1s, *rejects*), P3 (2s, resolves).
 
-![promise.race failure case](./assets/promise-api/promise-race-failure.png){ loading=lazy }
+--8<-- "includes/promise-apis/race-failure.svg"
 
 !!! note "In Short"
     `Promise.race()` mirrors the outcome of the very first promise to finish, regardless of whether it's a success or failure.
@@ -108,19 +110,19 @@ What if the fastest promise *rejects*? Let's use P1 (3s, resolves), P2 (1s, *rej
 
 Let's use P1 (3s, resolves), P2 (1s, resolves), P3 (2s, resolves).
 
-![promise.any success case](./assets/promise-api/promise-any-success.png){ loading=lazy }
+--8<-- "includes/promise-apis/any-success.svg"
 
 ### How `Promise.any()` Handles Partial Failure
 
 Now, what if the fastest promise fails? P1 (3s, resolves), P2 (1s, *rejects*), P3 (2s, resolves).
 
-![promise.any failure case](./assets/promise-api/promise-any-failure.png){ loading=lazy }
+--8<-- "includes/promise-apis/any-partial.svg"
 
 ### How `Promise.any()` Handles Total Failure
 
 What if *all* promises reject? P1 (3s, rejects), P2 (1s, rejects), P3 (2s, rejects).
 
-![promise.any failure case](./assets/promise-api/promise-any-failure-2.png){ loading=lazy }
+--8<-- "includes/promise-apis/any-failure.svg"
 
 !!! note "Key Distinction"
     `Promise.race()` settles with the *first settled* promise (success or failure). `Promise.any()` settles with the *first fulfilled* (successful) promise, only rejecting if *all* promises reject.
@@ -248,7 +250,7 @@ Promise.allSettled([promise1, promise2, promise3])
 ]
 ```
 
-!!! notice "Notice how `Promise.allSettled()` waited for all promises to complete and gave us a detailed report of each outcome.""
+!!! notice "Notice how `Promise.allSettled()` waited for all promises to complete and gave us a detailed report of each outcome."
 
 ## :octicons-file-code-16: Code Examples: `Promise.race()`
 
@@ -472,7 +474,7 @@ When `Promise.any()` rejects because all input promises failed, the error object
 *   **Rejected:** The asynchronous operation failed. The promise now has a reason (usually an error object) for the failure. This is also a final state.
 *   **Settled:** ==The promise is no longer pending; it has either been *fulfilled* or *rejected*. It has reached its final state.==
 
-    ![Settled Promise](./assets/promise-api/settled.png){ loading=lazy }
+    --8<-- "includes/promise-apis/settled.svg"
 
 Think of it like this:
 

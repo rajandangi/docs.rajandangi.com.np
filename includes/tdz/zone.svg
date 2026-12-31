@@ -1,0 +1,17 @@
+<figure class="toon"><svg viewBox="0 0 360 190" role="img" aria-label="From the start of the scope until its declaration, a is asleep in the temporal dead zone, and using it throws a ReferenceError. After let a = 10 it is awake, and logging it prints 10.">
+<rect class="body group" x="8" y="6" width="344" height="86" rx="14"/>
+<text class="name" x="22" y="26" text-anchor="start">temporal dead zone</text>
+<rect class="panel" x="22" y="38" width="186" height="34" rx="10"/>
+<text class="mono" x="34" y="59">console.log(a);</text>
+<g class="card "><circle class="body" cx="236" cy="55" r="15"/><path class="line" d="M225 50q4 4 8 0M239 50q4 4 8 0M233 58h6"/></g>
+<text class="mono oops" x="342" y="53" text-anchor="end">Reference-</text>
+<text class="mono oops" x="342" y="69" text-anchor="end">Error</text>
+<rect class="panel" x="22" y="104" width="186" height="34" rx="10"/>
+<text class="mono" x="34" y="125">let a = 10;</text>
+<g class="card awake"><circle class="body" cx="236" cy="121" r="15"/><path class="face" d="M229 117v.01M243 117v.01"/><path class="line" d="M231 122q5 5 10 0"/></g>
+<text class="note" x="262" y="125" text-anchor="start">a wakes up</text>
+<rect class="panel" x="22" y="148" width="186" height="34" rx="10"/>
+<text class="mono" x="34" y="169">console.log(a);</text>
+<g class="card awake"><circle class="body" cx="236" cy="165" r="15"/><path class="face" d="M229 161v.01M243 161v.01"/><path class="line" d="M231 166q5 5 10 0"/></g>
+<text class="mono said" x="262" y="169">10</text>
+</svg></figure>

@@ -5,7 +5,7 @@
 Redux is a **JavaScript library** for managing and centralizing an application's state. The **state** represents the data that determines how a user interface (UI) looks and behaves at any given time. Centralizing the state means storing all of the application's state in a single location, typically called the **Store**, which makes it easier to manage, debug, and maintain. By using Redux, developers can ensure that the state remains consistent and predictable across the entire application, even as it grows in complexity.
 
 
-![ReduxDataFlowDiagram](assets/ReduxDataFlowDiagram.gif)
+--8<-- "includes/react/redux-flow.svg"
 
 !!! abstract "Key Concepts"
     - **State:** Data that controls how the UI looks and behaves.
@@ -33,7 +33,7 @@ To understand Redux in action, let's consider a food ordering application.
 
 ### 🖼 Diagram Representation
 
-![ReduxDataFlowDiagram](assets/Redux-in-foodie-app.png)
+--8<-- "includes/react/redux-cart.svg"
 
 ### 🔄 Step-by-Step Breakdown
 

@@ -1,0 +1,11 @@
+<figure class="toon"><svg viewBox="0 0 360 146" role="img" aria-label="createOrderPromise has not been called, so orderPromise has no value yet.">
+<rect class="panel" x="8" y="8" width="344" height="30" rx="15"/>
+<text class="note" x="22" y="28">before</text><text class="mono" x="72" y="28">createOrderPromise(cart)</text>
+<g class="card gone-quiet">
+  <rect class="body" x="8" y="48" width="222" height="92" rx="12"/>
+  <path class="line" d="M21 67q4 4 8 0M35 67q4 4 8 0M29 75h6"/>
+  <text class="name" x="56" y="72">orderPromise</text>
+  <text class="note" x="22" y="99">nothing here yet</text>
+  <text class="note" x="22" y="125">no state, no result</text>
+</g>
+</svg></figure>

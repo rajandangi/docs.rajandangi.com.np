@@ -1,0 +1,7 @@
+<figure class="toon"><svg viewBox="0 0 360 122" role="img" aria-label="After: the accordion keeps activeIndex, 1, and tells each panel if it is open. Only Honda is open.">
+<g class="card awake"><rect class="body" x="4" y="34" width="132" height="48" rx="12"/><path class="face" d="M16 54v.01M30 54v.01"/><path class="line" d="M18 59q5 5 10 0"/><text class="name" x="42" y="55">Accordion</text><text class="note" x="42" y="72">activeIndex: 1</text></g>
+<path class="line" d="M138 50C160 50 160 28 182 28m-5-5l5 5-5 5"/>
+<path class="line" d="M138 66C160 66 160 88 182 88m-5-4l5 4-5 4"/>
+<g class="card "><rect class="body" x="188" y="4" width="164" height="48" rx="12"/><path class="line" d="M196 23q4 4 8 0M210 23q4 4 8 0M204 31h6"/><text class="name" x="226" y="25">Toyota</text><text class="note" x="226" y="42">isActive: false</text></g>
+<g class="card awake"><rect class="body" x="188" y="64" width="164" height="48" rx="12"/><path class="face" d="M200 84v.01M214 84v.01"/><path class="line" d="M202 89q5 5 10 0"/><text class="name" x="226" y="85">Honda</text><text class="note" x="226" y="102">isActive: true</text></g>
+</svg></figure>

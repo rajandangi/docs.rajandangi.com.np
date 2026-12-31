@@ -43,9 +43,8 @@ Node.js is a cross-platform, open-source JavaScript runtime environment that can
 
 - In 2014, a developer named Fedor created a fork of Node.js called io.js, which led to controversy within the community. As a result, several developers began maintaining the io.js branch.
 
-- In September 2015, Node.js and io.js were merged, and the combined project was named the Node.js Foundation.
+- In September 2015, Node.js and io.js were merged. The project kept the name Node.js, and a new Node.js Foundation looked after it.
 
 - In 2019, the JS Foundation and the Node.js Foundation merged to form the OpenJS Foundation, which now maintains Node.js.
 
-![Nodejs History Continue](./assets/history-summary-1.png){loading="lazy"}
-![Nodejs History](./assets/history-summary-2.png){loading="lazy"}
+--8<-- "includes/node/history.svg"

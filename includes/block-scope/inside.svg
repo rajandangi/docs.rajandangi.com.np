@@ -1,0 +1,20 @@
+<figure class="toon"><svg viewBox="0 0 360 212" role="img" aria-label="Inside the block, b and c live in the block. a was declared with var, so it lives in the global scope.">
+<rect class="panel" x="8" y="8" width="344" height="30" rx="15"/>
+<text class="note" x="22" y="28">line 7</text><text class="mono" x="72" y="28">inside the block</text>
+<g class="card ">
+  <rect class="body" x="8" y="48" width="344" height="156" rx="12"/>
+  <path class="face" d="M25 68v.01M39 68v.01"/><path class="line" d="M27 73q5 5 10 0"/>
+  <text class="name" x="56" y="72">Global</text>
+  <g class="tag new"><rect x="18" y="84" width="48" height="22" rx="6"/><text class="mono" x="24" y="99">a: 10</text></g>
+</g>
+<g class="card awake">
+  <rect class="body" x="28" y="118" width="304" height="74" rx="12"/>
+  <path class="face" d="M45 138v.01M59 138v.01"/><path class="line" d="M47 143q5 5 10 0"/>
+  <text class="name" x="76" y="142">Block</text>
+  <text class="note" x="320" y="142" text-anchor="end">running</text>
+  <g class="tag"><rect x="38" y="154" width="48" height="22" rx="6"/><text class="mono" x="44" y="169">b: 20</text></g>
+  <g class="tag"><rect x="90" y="154" width="48" height="22" rx="6"/><text class="mono" x="96" y="169">c: 30</text></g>
+  <g class="tag ghost"><rect x="142" y="154" width="48" height="22" rx="6"/><text class="mono" x="148" y="169">var a</text></g>
+</g>
+<path class="line" d="M166 151C166 112 130 95 74 95m5-5l-5 5 5 5"/>
+</svg></figure>

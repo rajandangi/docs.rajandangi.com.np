@@ -1,0 +1,14 @@
+<figure class="toon"><svg viewBox="0 0 360 214" role="img" aria-label="Node.js has two main parts. V8 runs your code. libuv does the waiting, with an event loop and four threads.">
+<rect class="body group" x="4" y="4" width="352" height="206" rx="14"/>
+<text class="name" x="180.0" y="24" text-anchor="middle">Node.js</text>
+<g class="card "><rect class="body" x="16" y="36" width="150" height="48" rx="12"/><path class="face" d="M28 56v.01M42 56v.01"/><path class="line" d="M30 61q5 5 10 0"/><text class="name" x="54" y="57">V8</text><text class="note" x="54" y="74">runs your code</text></g>
+<g class="card awake"><rect class="body" x="194" y="36" width="150" height="48" rx="12"/><path class="face" d="M206 56v.01M220 56v.01"/><path class="line" d="M208 61q5 5 10 0"/><text class="name" x="232" y="57">libuv</text><text class="note" x="232" y="74">does the waiting</text></g>
+<path class="line" d="M170 60h18m-5-5l5 5-5 5"/>
+<path class="line" d="M269 88v14m-5-5l5 5 5-5"/>
+<g class="card awake"><rect class="body" x="98" y="106" width="164" height="44" rx="22"/><path class="line" d="M111 128a10 10 0 0 1 17-7m3-5v6h-6M131 128a10 10 0 0 1-17 7m-3 5v-6h6"/><text class="name" x="142" y="125">Event loop</text><text class="note" x="142" y="140">picks the next job</text></g>
+<text class="note" x="98" y="184" text-anchor="start">4 threads</text>
+<g class="card awake"><circle class="body" cx="176" cy="180" r="15"/><path class="face" d="M169 176v.01M183 176v.01"/><path class="line" d="M171 181q5 5 10 0"/></g>
+<g class="card awake"><circle class="body" cx="212" cy="180" r="15"/><path class="face" d="M205 176v.01M219 176v.01"/><path class="line" d="M207 181q5 5 10 0"/></g>
+<g class="card awake"><circle class="body" cx="248" cy="180" r="15"/><path class="face" d="M241 176v.01M255 176v.01"/><path class="line" d="M243 181q5 5 10 0"/></g>
+<g class="card awake"><circle class="body" cx="284" cy="180" r="15"/><path class="face" d="M277 176v.01M291 176v.01"/><path class="line" d="M279 181q5 5 10 0"/></g>
+</svg></figure>
