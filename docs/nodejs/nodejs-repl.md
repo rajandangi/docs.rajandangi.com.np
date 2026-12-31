@@ -1,8 +1,9 @@
 ---
-icon: material/arrow-right
+title: "The Node.js REPL and globals"
+description: "Try expressions in a terminal, reuse the last result and explore Node.js globals."
 ---
 
-# Node.js REPL: Read, Evaluate, Print, Loop
+# The Node.js REPL and globals { #nodejs-repl-read-evaluate-print-loop }
 
 Ever needed to prototype or debug JavaScript without creating files? The Node.js REPL lets you:
 
@@ -93,7 +94,11 @@ When you enter an incomplete statement, REPL switches to multi‑line:
 Hi
 ```
 
-![NodeJS REPL](./assets/nodejs-repl.png){loading="lazy"}
+??? example "See a whole session in the terminal"
+
+    Starting, leaving, expressions, variables, functions and the `_` variable, all in one session.
+
+    ![A terminal running the Node.js REPL, with notes that mark the start, .exit, simple expressions, variables and functions, and the underscore variable.](./assets/nodejs-repl.webp){ loading=lazy width=1400 height=1175 }
 
 ## REPL Shortcuts & Commands
 
@@ -139,7 +144,7 @@ $ node
 
 ---
 
-# Global Objects in Node.js
+## Global Objects in Node.js
 
 ## What Is the Global Object?
 
@@ -221,3 +226,15 @@ console.log(globalThis.myValue); // 42
 - Prefer module exports/imports over globals.  
 - Use `process.env` for configuration.  
 - Reserve globals for universal utilities (e.g., polyfills).
+
+## Check your understanding
+
+How do you double the result of the last expression in the REPL?
+
+??? success "Show answer"
+    Enter `_ * 2` before assigning your own value to `_`.
+
+## Continue learning
+
+- Next lesson · [CommonJS and ES modules](commonjs-and-es-modules.md)
+- Review · [JavaScript on the server](js-on-server.md)

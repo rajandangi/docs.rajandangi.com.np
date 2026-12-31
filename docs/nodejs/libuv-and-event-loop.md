@@ -1,18 +1,29 @@
 ---
-icon: material/arrow-right
+title: "The Node.js event loop"
+description: "Compare nextTick, promises, timers and I/O in CommonJS and ES modules."
 ---
 
-# Libuv and Event Loop
+# The Node.js event loop { #libuv-and-event-loop }
 
-Node.js utilizes **libuv** for its asynchronous, non-blocking operations. Understanding libuv's management of the event loop, callback queues, and thread pool is key to grasping Node.js internals.
+*Background · [libuv and asynchronous I/O](libuv-and-async-io.md)*
 
-{==
+Which callback runs first? Save each example in its own `.cjs` file and run it with Node.js. Create a small `file.txt` in the same directory for the file-reading examples.
 
-User written synchronous Javascript code takes priority over async code that the runtime would like to execute. Only after the call stack is empty, the event loop comes into the picture.
+## Try two module formats
 
-==}
+Save this example as `order.cjs` and again as `order.mjs`. Run each with `node`. These are the results on Node.js 26.15.1.
 
-To explain in an easy-to-understand way, if the code that is currently running is in the synchronous segment, the callback of the asynchronous codes that have just been executed will not be called until all synchronous codes (or empty callstack) are executed.
+```javascript title="order.cjs"
+process.nextTick(() => console.log("tick"));
+Promise.resolve().then(() => console.log("promise"));
+```
+
+| File | First | Second |
+| --- | --- | --- |
+| `order.cjs` | tick | promise |
+| `order.mjs` | promise | tick |
+
+At CommonJS startup, Node drains its next-tick queue before promise reactions. ES module evaluation is already running as a microtask, so the queued reaction runs before Node gets back to the next-tick queue. See [CommonJS and ES modules](commonjs-and-es-modules.md).
 
 ## Core Components
 
@@ -26,7 +37,7 @@ Tasks offloaded to libuv include:
 *   DNS lookups
 *   Network requests
 
-![Nodejs system architecture](./assets/nodejs-system.png)
+--8<-- "includes/node/system.svg"
 
 ## How It Works :question:
 
@@ -40,11 +51,11 @@ When an asynchronous task (e.g., reading a file) is initiated:
 
 This mechanism ensures Node.js remains non-blocking, even with many concurrent operations. Libuv maintains separate queues for different types of tasks (timers, I/O, `setImmediate`) to manage priority.
 
-# Inside the Event Loop: Phases
+## Inside the Event Loop: Phases
 
 The event loop processes tasks in a specific order through several phases:
 
-![Event loop](./assets/event-loop-phases.png)
+--8<-- "includes/node/phases.svg"
 
 1.  **Timers Phase**: Executes callbacks scheduled by `setTimeout()` and `setInterval()`.
 2.  **Poll Phase**:
@@ -56,76 +67,19 @@ The event loop processes tasks in a specific order through several phases:
 
 {==
 
-Among the main phrases, the microtask queue will be called, inside it there are 2 more phrases:
+Node has a next-tick queue separate from the JavaScript microtask queue.
 
 ==}
 
-Before transitioning to each main phase, the event loop processes **microtasks**.
+The diagram shows a simplified CommonJS example. Queue checks can also happen between callbacks in the same phase. A tick scheduled inside a promise reaction waits for the current microtask queue to drain.
 
-*   **`process.nextTick()` callbacks**: These have the highest priority among microtasks and are executed immediately after the current operation completes, before the event loop continues.
-*   **Promise callbacks** (e.g., `.then()`, `.catch()`, `.finally()`): These are also microtasks and are executed after `process.nextTick()` callbacks but before any other phase.
+--8<-- "includes/node/sequence.svg"
 
-
-!!! note "Timer, I/O, check, close are components of libuv, microtask queue is not components of libuv."
-
-![Event loop phases](./assets/event-loop-phases-2.png)
-
-## :flag_np: Execution Sequence
-
-1. **Microtask Queue**
-
-    - **Process.nextTick Queue**: Callbacks registered with `process.nextTick()` execute first
-    - **Promise Queue**: Then Promise callbacks (`.then()`, `.catch()`, etc.) execute
-
-2. **Timer Queue**
-    - Callbacks scheduled by `setTimeout()` and `setInterval()` execute
-
-3. **Microtask Queue** (again)
-    - If new microtasks were added, they execute now (nextTick, then Promises)
-
-4. **I/O Queue**
-    - Callbacks from I/O operations (file system, network, etc.) execute
-
-5. **Microtask Queue** (again)
-    - Any newly added microtasks execute
-
-6. **Check Queue**
-    - Callbacks registered with `setImmediate()` execute
-
-7. **Microtask Queue** (again)
-    - Any newly added microtasks execute
-
-8. **Close Queue**
-    - Close event callbacks execute (e.g., `socket.on('close', ...)`)
-
-9. **Microtask Queue** (final check)
-    - Any final microtasks execute
-
-### Loop Continuation
-
-After completing all the steps above:
-- If there are new callbacks added to any queue, the Event Loop continues with another cycle
-- If there are no callbacks left to execute, the Event Loop exits
-
-### Idle Behavior
-
-If the event loop is idle and there are no scripts to execute, it will block in the poll phase, waiting for new events. This is an important optimization:
-
-- The event loop doesn't waste CPU cycles when nothing needs to be processed
-- It efficiently waits for new I/O events, timers to expire, or callbacks to be scheduled
-- Once new events arrive, the event loop "wakes up" and resumes processing
-
-!!! abstract "Key Insight"
-    The microtask queue is checked and emptied **between each phase** of the Event Loop. This means microtasks have higher priority and can delay other operations if they keep adding new microtasks.
-
-    This prioritization ensures that certain types of asynchronous operations (particularly nextTick & Promises callbacks) complete as soon as possible, making the Node.js Event Loop both efficient and predictable.
-
-
-## :microscope: Microtask Queue In Depth
+## Microtasks in depth
 
 ### nextTick Queue
 
-The `process.nextTick()` method adds callbacks to the nextTick queue, which has priority over the Promise queue:
+When Node returns from a normal CommonJS callback, it processes the next-tick queue before promise reactions.
 
 - Callbacks in the nextTick queue are executed until the queue is completely empty
 - If new callbacks are added to the nextTick queue during execution (via `process.nextTick()`), they will be executed in the same phase in FIFO order
@@ -142,7 +96,7 @@ process.nextTick(() => {
 setTimeout(() => console.log('Set timeout 1'));
 ```
 
-The output will be:
+One possible output is shown below.
 ```
 Next tick 1
 Next tick 1.1
@@ -153,9 +107,9 @@ This demonstrates that even though the callback 'Next tick 1.1' was added during
 
 ### 🤝 Promise Queue
 
-Promises are also part of the microtask queue but are processed after the nextTick queue:
+Follow the example below in a CommonJS file.
 
-- Callbacks from resolved Promises (using `.then()` or `.catch()`) are added to the Promise queue
+- Reactions to settled promises run as microtasks.
 - Similar to nextTick queue, if new Promise callbacks are added during execution, they will be processed in the same phase
 
 Here's a comprehensive example:
@@ -219,7 +173,7 @@ Timeout: 1
         - Continues with remaining Promise callbacks (prints `nextTick-Promise: 2.1`, `Promise-promise: 2.1`)
     - Returns to nextTick queue since it has a new callback (prints `Promise-nextTick: 2.2`)
     - Only after both microtask queues are empty does it proceed to Timer queue
-    - Prints `Timeout: 1
+    - Prints `Timeout: 1`
 
 !!! warning "Important Note"
     If callbacks continually add new items to the nextTick or Promise queues, the event loop can get stuck in the microtask phase, preventing it from moving to other phases such as timers or I/O operations.
@@ -233,7 +187,7 @@ Timeout: 1
 
 ##  I/O Queue and Timer Queue Interactions
 
-Most async methods in Node.js built-in modules (like `fs`, `http`, etc.) push their callbacks into the I/O queue. According to the event loop execution order, the I/O queue has a lower priority than the Timer queue. However, there are some interesting behaviors to note:
+A timer becomes eligible after its delay. A file callback depends on I/O completion. Try running this example several times.
 
 ```javascript linenums="1"
 const fs = require('fs');
@@ -283,33 +237,11 @@ This leads to two possible scenarios:
 1. **Fast I/O Operation**: If the I/O operation completes before the 1ms delay, and the event loop reaches the I/O phase before the Timer phase, `Readfile 1` will be printed first
 2. **Minimum Timer Delay Passed**: If by the time the event loop starts, the 1ms delay has passed, the Timer queue callbacks will execute first, then the I/O queue callbacks
 
-To demonstrate the guaranteed order (Timer queue before I/O queue), we can add CPU-intensive work to ensure the minimum timer delay has passed:
-
-```javascript linenums="1"
-const fs = require('fs');
-
-fs.readFile(__filename, (err, data) => { console.log('Readfile 1') });
-
-setTimeout(() => console.log('Timeout: 1'), 1000);
-setTimeout(() => console.log('Timeout: 2'), 0);
-setTimeout(() => console.log('Timeout: 3'), 0);
-
-for (let index = 0; index < 20000000; index++) {}
-```
-
-```console title="Expected Output"
-Timeout: 2
-Timeout: 3
-Readfile 1
-Timeout: 1
-```
-With this CPU-intensive loop, the minimum timer delay will have passed by the time the event loop starts processing, ensuring that the Timer queue callbacks execute before the I/O queue callbacks.
-
-This example proves that under ideal conditions (when timers have had enough time to be added to the Timer queue), the I/O queue will execute after the Timer queue as expected in the event loop order.
+Adding a busy loop can change the observed order by delaying both callbacks. Avoid depending on a fixed order for a timer and file read scheduled at the top level.
 
 ## I/O Polling Phase
 
-Between the I/O queue and Check queue phases, there's a critical stage called **I/O Polling**. During this phase, Node.js (through libuv) checks whether async tasks have completed and, if so, pushes their callbacks into the I/O queue.
+The poll phase checks for available I/O events and runs eligible callbacks. The check phase can run while a file read is still pending.
 
 Consider this example:
 
@@ -339,15 +271,8 @@ Immediate: 1
 Readfile: 1
 ```
 
-Here's what's happening:
-
-1. When control reaches the I/O phase for the first time, there are no callbacks in the I/O queue yet
-2. During the I/O polling process, Node.js checks if `fs.readFile` has completed
-3. Even if `fs.readFile` completes during this check, its callback is pushed to the I/O queue *after* the current phase has already been passed
-4. Control then moves to the Check queue, executing the `setImmediate` callback
-5. In the next iteration of the event loop, the I/O phase processes the pending `fs.readFile` callback
-
-This explains why `Readfile: 1` is printed last, despite I/O having higher priority than the Check queue in the event loop order.
+!!! warning "Your output may be different"
+    The order of `Readfile: 1` and `Immediate: 1` isn't guaranteed. It depends on how fast the file is read and on your Node.js version. On Node.js 26, `Readfile: 1` came first in all six test runs. The same goes for `File reading callback` and `setImmediate` in the questions below.
 
 ## Check Queue
 
@@ -370,7 +295,7 @@ setTimeout(() => console.log('Timeout: 1'), 0);
 for (let index = 0; index < 10e7; index++) {}
 ```
 
-The output will be:
+One possible output is shown below.
 ```
 Timeout: 1
 Readfile 1
@@ -402,15 +327,18 @@ setTimeout(() => console.log('Timeout: 1'), 0);
 for (let index = 0; index < 10e7; index++) {}
 ```
 
-The output follows our expected event loop order:
+Here is one possible run.
 ```
 Timeout: 1
 Immediate: 1
 readableStream close event callback
 ```
 
-This confirms that the Close queue is processed last in the event loop cycle, after all other queues.
+The stream emits `close` when its resources have been released. Its timing relative to the timer and immediate can vary.
 
+## Predict the output
+
+The answers below show sample runs. Focus on which lines must come first and which depend on I/O timing.
 
 ## :question: Q1: Event Loop Execution Order
 
@@ -435,30 +363,32 @@ printA();
 console.log("Last line of the code");
 ```
 
-### Output Analysis:
 
-```console title="Output"
-a= 100
-Last line of the code
-Timer expired
-setImmediate
-File reading callback
-```
+??? success "Show answer"
+    ### Output Analysis:
 
-### Explanation:
+    ```console title="Output"
+    a= 100
+    Last line of the code
+    Timer expired
+    setImmediate
+    File reading callback
+    ```
 
-1. **Synchronous Code Execution**:
+    ### Explanation:
 
-    - `printA()` executes immediately, logging: `a= 100`
-    - The last `console.log` executes, logging: `Last line of the code`
+    1. **Synchronous Code Execution**:
 
-2. **Event Loop Begins**:
+        - `printA()` executes immediately, logging: `a= 100`
+        - The last `console.log` executes, logging: `Last line of the code`
 
-    - **Microtask Queue**: Empty in this example
-    - **Timer Queue**: `setTimeout` callback executes, logging: `Timer expired`
-    - **I/O Polling & Queue**: The `fs.readFile` operation is checked, but likely hasn't completed yet
-    - **Check Queue**: `setImmediate` callback executes, logging: `setImmediate`
-    - **I/O Queue (Next Iteration)**: When the file reading completes, its callback executes, logging: `File reading callback`
+    2. **Event Loop Begins**:
+
+        - **Microtask Queue**: Empty in this example
+        - **Timer Queue**: `setTimeout` callback executes, logging: `Timer expired`
+        - **I/O Polling & Queue**: The `fs.readFile` operation is checked, but likely hasn't completed yet
+        - **Check Queue**: `setImmediate` callback executes, logging: `setImmediate`
+        - **I/O Queue (Next Iteration)**: When the file reading completes, its callback executes, logging: `File reading callback`
 
 ## :question: Q2: Event Loop with Promise and nextTick
 
@@ -487,32 +417,34 @@ printA();
 console.log("Last line of the code");
 ```
 
-### Output Analysis:
 
-```console title="Output"
-a= 100
-Last line of the code
-process.nextTick()
-Promise resolved
-Timer expired
-setImmediate
-File reading callback
-```
+??? success "Show answer"
+    ### Output Analysis:
 
-### Explanation:
+    ```console title="Output"
+    a= 100
+    Last line of the code
+    process.nextTick()
+    Promise resolved
+    Timer expired
+    setImmediate
+    File reading callback
+    ```
 
-1. **Synchronous Code Execution**:
-    - `printA()` executes immediately, logging: `a= 100`
-    - The last `console.log` executes, logging: `Last line of the code`
+    ### Explanation:
 
-2. **Event Loop Begins**:
-    - **Microtask Queue**:
-        - First, `nextTick` callbacks execute: `process.nextTick()`
-        - Then, Promise callbacks execute: `Promise resolved`
-    - **Timer Queue**: `setTimeout` callback executes, logging: `Timer expired`
-    - **I/O Polling & Queue**: The `fs.readFile` operation is checked, but likely hasn't completed yet
-    - **Check Queue**: `setImmediate` callback executes, logging: `setImmediate`
-    - **I/O Queue (Next Iteration)**: When the file reading completes, its callback executes, logging: `File reading callback`
+    1. **Synchronous Code Execution**:
+        - `printA()` executes immediately, logging: `a= 100`
+        - The last `console.log` executes, logging: `Last line of the code`
+
+    2. **Event Loop Begins**:
+        - **Microtask Queue**:
+            - First, `nextTick` callbacks execute: `process.nextTick()`
+            - Then, Promise callbacks execute: `Promise resolved`
+        - **Timer Queue**: `setTimeout` callback executes, logging: `Timer expired`
+        - **I/O Polling & Queue**: The `fs.readFile` operation is checked, but likely hasn't completed yet
+        - **Check Queue**: `setImmediate` callback executes, logging: `setImmediate`
+        - **I/O Queue (Next Iteration)**: When the file reading completes, its callback executes, logging: `File reading callback`
 
 ## :question: Q3: Complex Event Loop with Nested Callbacks
 
@@ -540,29 +472,31 @@ process.nextTick(() => console.log('process.nextTick()'));
 console.log("Last line of the code");
 ```
 
-### 🔍 Output Analysis:
 
-``` console title="Output"
-Last line of the code
-process.nextTick()
-Promise resolved
-1st Timer expired
-setImmediate
-File reading callback
-2nd process.nextTick()
-2nd setImmediate
-2nd Timer expired
-```
+??? success "Show answer"
+    ### 🔍 Output Analysis:
 
-### Explanation:
+    ``` console title="Output"
+    Last line of the code
+    process.nextTick()
+    Promise resolved
+    1st Timer expired
+    setImmediate
+    File reading callback
+    2nd process.nextTick()
+    2nd setImmediate
+    2nd Timer expired
+    ```
 
-The `fs.readFile` callback itself executes as part of the Poll phase (handling I/O events). Once that callback finishes:
+    ### Explanation:
 
-1. **Microtasks from `fs.readFile` callback:** `2nd process.nextTick()` runs immediately after the "File reading callback" log.
+    The `fs.readFile` callback itself executes as part of the Poll phase (handling I/O events). Once that callback finishes:
 
-2. **Event Loop Continues to Check Phase (Current Cycle):** The event loop doesn't start a completely new cycle from Timers immediately. It first proceeds to the Check phase of the current event loop cycle. This is where callbacks scheduled by `setImmediate` are executed. So, the "2nd setImmediate" (which was scheduled inside the `fs.readFile` callback) runs here.
+    1. **Microtasks from `fs.readFile` callback:** `2nd process.nextTick()` runs immediately after the "File reading callback" log.
 
-3. **Timers Phase (Next Cycle):** Only after the current cycle's Poll phase, its microtasks, and its Check phase are complete will the event loop begin a new cycle. The "2nd Timer expired" (which was also scheduled inside fs.readFile) will be processed in the Timers phase of this next event loop cycle.
+    2. **Event Loop Continues to Check Phase (Current Cycle):** The event loop doesn't start a completely new cycle from Timers immediately. It first proceeds to the Check phase of the current event loop cycle. This is where callbacks scheduled by `setImmediate` are executed. So, the "2nd setImmediate" (which was scheduled inside the `fs.readFile` callback) runs here.
+
+    3. **Timers Phase (Next Cycle):** Only after the current cycle's Poll phase, its microtasks, and its Check phase are complete will the event loop begin a new cycle. The "2nd Timer expired" (which was also scheduled inside fs.readFile) will be processed in the Timers phase of this next event loop cycle.
 
 ## :question: Q4: Nested nextTick and Promise Chain
 
@@ -587,40 +521,41 @@ process.nextTick(() => {
 console.log("Last line of the code");
 ```
 
-### 🔍 Output Analysis:
 
-``` console title="Output"
-Last line of the code
-process.nextTick()
-Inner process.nextTick()
-Promise resolved
-Timer expired
-setImmediate
-File reading callback
-```
+??? success "Show answer"
+    ### 🔍 Output Analysis:
 
-### Explanation:
+    ``` console title="Output"
+    Last line of the code
+    process.nextTick()
+    Inner process.nextTick()
+    Promise resolved
+    Timer expired
+    setImmediate
+    File reading callback
+    ```
 
-1. **Synchronous Code Execution**:
-   - The code logs: `Last line of the code`
+    ### Explanation:
 
-2. **Event Loop Begins**:
-    - **Microtask Queue**:
-        - First `process.nextTick()` callback executes, logging: `process.nextTick()`
-        - This schedules an inner nextTick, which executes immediately since we're still in the microtask phase: `Inner process.nextTick()`
-        - Then Promise callback executes: `Promise resolved`
-    - **Timer Queue**: `Timer expired` logs
-    - **I/O Polling & Queue**: File reading checked but not yet complete
-    - **Check Queue**: `setImmediate` logs
-    - **I/O Queue (Next Iteration)**: When the file reading completes, its callback executes, logging: `File reading callback`
+    1. **Synchronous Code Execution**:
+       - The code logs: `Last line of the code`
+
+    2. **Event Loop Begins**:
+        - **Microtask Queue**:
+            - First `process.nextTick()` callback executes, logging: `process.nextTick()`
+            - This schedules an inner nextTick, which executes immediately since we're still in the microtask phase: `Inner process.nextTick()`
+            - Then Promise callback executes: `Promise resolved`
+        - **Timer Queue**: `Timer expired` logs
+        - **I/O Polling & Queue**: File reading checked but not yet complete
+        - **Check Queue**: `setImmediate` logs
+        - **I/O Queue (Next Iteration)**: When the file reading completes, its callback executes, logging: `File reading callback`
 
 ## :key: Key Takeaways from These Examples
 
 1. **Execution Order Priority**:
     - Synchronous code executes first
-    - Microtasks (nextTick then Promises) execute between each phase of the event loop
-    - Timer callbacks execute before I/O callbacks (under ideal conditions)
-    - setImmediate callbacks execute after I/O operations
+    - Node checks the next-tick and microtask queues between callbacks.
+    - At the top level, the order of timers, file completions and immediates can vary.
 
 2. **Nested Callbacks**:
     - When callbacks contain their own async operations, these are scheduled for future event loop phases
@@ -635,3 +570,15 @@ File reading callback
 - [Event Loop and the Big Picture](https://blog.insiderattack.net/event-loop-and-the-big-picture-nodejs-event-loop-part-1-1cb67a182810)
 - [The Node.js Event Loop](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick)
 - [Event loop Design Overview](https://docs.libuv.org/en/v1.x/design.html)
+
+## Check your understanding
+
+How can you reproduce the first nextTick example’s order?
+
+??? success "Show answer"
+    Run the example as a CommonJS file with a `.cjs` extension.
+
+## Continue learning
+
+- Next lesson · [The libuv thread pool](thread-pool-in-libuv.md)
+- Related · [The browser event loop](../javascript/async-js-and-event-loop.md)

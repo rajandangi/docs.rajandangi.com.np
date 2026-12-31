@@ -1,21 +1,17 @@
 ---
-icon: material/arrow-right
+title: "Undefined values and undeclared names"
+description: "Distinguish an unassigned variable from a name that produces a ReferenceError."
 ---
 
-# `undefined` vs `not defined` in JavaScript
+# Undefined values and undeclared names { #undefined-vs-not-defined-in-javascript }
+
+*Background · [Hoisting in JavaScript](hoisting.md)*
 
 JavaScript handles variables in a unique way compared to many other programming languages, especially regarding the concepts of `undefined` and `not defined`.
 
 ## :grey_question: What is `undefined`?
 
-In JavaScript, `undefined` is a special keyword and primitive value. It is automatically assigned to variables that have been declared but not yet given a value.
-
-### :material-google-lens: Why does this happen?
-
-- When JavaScript code runs, it first creates a *global execution context*.
-- During this process, JavaScript allocates memory for all variables and functions before any code is executed (this phase is called **hoisting**).
-- For variables, JavaScript sets their initial value to `undefined` as a placeholder until they are assigned a real value.
-
+`undefined` is a primitive value. An unassigned `var` binding holds it from the start of its scope. A `let` binding without an initializer gets it when its declaration runs. Reading a `let` or `const` binding earlier throws a `ReferenceError`.
 
 ```javascript title="Example: Hoisting and undefined"
 console.log("a =", a); // Output: a = undefined
@@ -52,48 +48,18 @@ console.log(x); // ReferenceError: x is not defined
 
 ---
 
-## :warning: Common Mistake: Assigning `undefined`
+## Test for a missing value
 
-It's possible to assign `undefined` to a variable:
+`typeof missingName` returns `"undefined"` for an undeclared name. It also returns `"undefined"` for a declared variable whose value is `undefined`. Check where the binding is declared. A binding in the [temporal dead zone](temporal-dead-zone.md) still throws, even with `typeof`.
 
-```javascript
-var b = undefined; // Technically allowed, but discouraged
-```
+## Check your understanding
 
-However, **this is generally considered bad practice** because:
+What happens when you read `let item` after its declaration without an initializer?
 
-- `undefined` is meant as a placeholder before a variable is assigned a value.
-- Assigning `undefined` directly might make your code harder to understand and can lead to bugs or confusion.
+??? success "Show answer"
+    The value is `undefined`. Reading the same binding before its declaration throws a `ReferenceError`.
 
----
+## Continue learning
 
-## :material-filter: Quick FAQs
-
-<div class="grid cards" markdown>
-
--   __Is `undefined` the same as "empty"?__
-
-    ---
-
-     No. An `undefined` variable has memory reserved for it; it's not the same as empty or non-existent.
-
--   __What if I declare a variable but never assign a value?__
-
-    ---
-
-     It will hold the value `undefined` for its entire lifetime.
-
--   __Should I use `undefined` as a value on purpose?__
-
-    ---
-
-    Best practice is to let JavaScript use `undefined` naturally rather than assigning it yourself.
-
-</div>
-
----
-
-!!! abstract "Key Takeaway"
-    - `undefined`: Variable declared, memory reserved, but not yet assigned a value.
-    - `not defined`: Variable does not exist in the current scope; accessing it throws a `ReferenceError`.
-    - Avoid directly assigning `undefined` to variables.
+- Next lesson · [Dynamic typing in JavaScript](loosely-typed-language.md)
+- Related · [Let, const and the temporal dead zone](temporal-dead-zone.md)

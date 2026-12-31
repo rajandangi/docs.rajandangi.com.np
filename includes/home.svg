@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 304" role="img" aria-label="A smiling computer studies an open programming book beside a mug and a leafy plant.">
+  <path fill="var(--wash, #e6f1e9)" d="M51 230C16 170 76 128 126 112C169 98 185 27 265 28C350 29 330 98 399 122C464 146 457 218 411 244C358 273 102 276 51 230Z"/>
+  <g stroke="var(--ink, #203931)" stroke-width="3.3" fill="var(--paper, #fafaf7)" stroke-linejoin="round" stroke-linecap="round">
+    <g stroke="var(--green, #16624f)" fill="var(--mint, #85d7b7)" stroke-width="2.8">
+      <path d="M40 118q0 13 12 14q-12 1-12 14q-1-13-12-14q11-1 12-14ZM370 42q1 15 14 16q-13 1-14 16q-1-15-14-16q13-1 14-16Z"/>
+      <path d="M166 24v14m-7-7h14M432 99v14m-7-7h14M113 154v10m-5-5h10"/>
+      <circle cx="130" cy="15" r="2"/><circle cx="397" cy="82" r="2"/><circle cx="55" cy="179" r="2"/>
+    </g>
+    <!-- Desk and cast shadows -->
+    <ellipse cx="244" cy="258" rx="185" ry="14" stroke="none" fill="var(--shadow, #c6dfd2)"/>
+    <path d="M20 255h10m10 0h400m10 0h9M68 268h35m294-1h23" fill="none" stroke-width="2.6"/>
+    <!-- A little ceramic pot and three leaves -->
+    <g stroke-width="3">
+      <path fill="var(--green, #16624f)" d="M397 195q-2-50-45-58q-2 46 45 58Z"/>
+      <path fill="var(--mint, #85d7b7)" d="M395 180q-28-43 4-79q22 46-4 79Z"/>
+      <path fill="var(--mint, #85d7b7)" d="M397 200q2-51 50-58q-4 43-50 58Z"/>
+      <path d="M395 215q-1-55 1-86m-2 77q17-32 37-47" fill="none"/>
+      <path d="M369 212l6 36q1 7 8 7h25q7 0 8-7l6-36Z"/>
+      <path fill="var(--shadow, #c6dfd2)" stroke="none" d="M411 216h9l-5 31q-1 6-8 6h-9q7-1 8-8Z"/>
+      <rect x="364" y="203" width="63" height="15" rx="5" fill="var(--mint, #85d7b7)"/>
+      <path d="M387 231v9m9-9v9m9-9v9" stroke-width="2.5"/>
+    </g>
+    <!-- Rounded computer case, vent slots and inset screen -->
+    <path d="M157 69l45-11h114q23 0 26 20l8 127q2 17-16 22l-40 10H160Z" fill="var(--mint, #85d7b7)"/>
+    <path d="M296 73l31-7M324 100l3 44m5-46 3 43m-11 57 14-4m-14 12 14-4" fill="none" stroke-width="3"/>
+    <rect x="136" y="70" width="176" height="166" rx="21"/>
+    <path d="M147 112V93q0-12 13-12h51" fill="none" stroke="var(--shadow, #c6dfd2)" stroke-width="4"/>
+    <rect x="151" y="87" width="146" height="102" rx="17" fill="#153f35"/>
+    <path d="M164 116v-9q0-8 9-8h20m8 0h4" fill="none" stroke="#50967e" stroke-width="4"/>
+    <g fill="#baf2d5" stroke="none">
+      <rect x="189" y="125" width="12" height="21" rx="6"/>
+      <rect x="247" y="125" width="12" height="21" rx="6"/>
+    </g>
+    <path d="M211 153c5 13 21 13 26 0" fill="none" stroke="#baf2d5" stroke-width="4.5"/>
+    <path d="M177 153h12m70 0h12" stroke="#70c1a4" stroke-width="6"/>
+    <circle cx="162" cy="204" r="5" fill="var(--mint, #85d7b7)" stroke-width="2.6"/>
+    <path d="M252 204h36" stroke-width="5"/>
+    <!-- Code bubble -->
+    <g transform="rotate(-9 99 79)">
+      <path d="M72 43h52q19 0 19 19v26q0 12-13 16l3 17-23-15H72q-19 0-19-18V62q0-19 19-19Z" fill="var(--green, #16624f)" stroke="var(--green, #16624f)"/>
+      <path d="M83 63 70 74l13 11m30-22 13 11-13 11m-10-27L93 90" stroke="var(--paper, #fafaf7)" stroke-width="5" fill="none"/>
+    </g>
+    <!-- Tea -->
+    <path d="M80 180c-13-14 11-17 0-32m15 40c-10-12 8-15 3-25" stroke="var(--green, #16624f)" stroke-width="3" fill="none"/>
+    <path d="M63 210H51c-25 0-18 33 14 30l-1-10c-20 2-23-12-10-12h9Z"/>
+    <path d="M57 201h58v31q0 23-23 23H80q-23 0-23-23Z" fill="var(--mint, #85d7b7)"/>
+    <path d="M66 211v12" fill="none" stroke="var(--paper, #fafaf7)" stroke-width="4"/>
+    <path d="M87 239q-20-13-11-20 6-4 11 2 5-6 11-2 9 7-11 20Z" fill="var(--green, #16624f)" stroke="none"/>
+    <!-- The open book and its ribbon marker -->
+    <path d="M150 231h184l34 37-117 14q-9 10-23 0l-116-14Z" fill="var(--green, #16624f)"/>
+    <path d="M156 219l-35 37v7l111 13q6 5 15 0l112-13v-7l-38-37Z" fill="var(--shadow, #c6dfd2)"/>
+    <path d="M239 272q-17-13-53-15l-65-1 39-42q48-7 79 16 31-23 79-16l41 42-66 1q-36 2-54 15Z"/>
+    <path d="M239 230v41" fill="none"/>
+    <path d="M173 226q25-2 46 7m-54 1q27-2 50 7m-57 1q17-1 33 2m77-13q20-7 39-5m-45 15q21-9 53-7m-22 10 29-2" stroke="var(--green, #16624f)" stroke-width="2.8" fill="none"/>
+    <path d="M268 245q12 7 15 16l4 28-10-5-8 8-3-28q-1-9-12-14Z" fill="var(--mint, #85d7b7)" stroke-width="2.8"/>
+  </g>
+</svg>

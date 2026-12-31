@@ -1,8 +1,11 @@
 ---
-icon: material/arrow-right
+title: "JavaScript engines and runtimes"
+description: "Follow parsing, compilation, execution and garbage collection inside a JavaScript runtime."
 ---
 
-# JavaScript Engine Architecture
+# JavaScript engines and runtimes { #javascript-engine-architecture }
+
+*Background · [The JavaScript call stack](javascript-call-stack.md)*
 
 :thinking: Ever wondered how the JavaScript code you write actually *runs*? It's not magic! It happens inside something called a **JavaScript Runtime Environment**, and at the heart of it lies the JavaScript Engine. Let's peel back the layers and see what's going on under the hood, focusing on Google's powerful V8 engine.
 
@@ -10,7 +13,7 @@ icon: material/arrow-right
 
 Think of the **JavaScript Runtime Environment (JRE)** as a big container holding everything needed to execute JavaScript code. Whether it's in your browser or on a server using Node.js, the JRE provides the necessary components.
 
-![JavaScript Runtime Environment](./assets/javascript-runtime-architecture.png){ loading=lazy }
+--8<-- "includes/runtime/overview.svg"
 
 Key parts of a JRE typically include:
 
@@ -42,11 +45,11 @@ Different browsers and environments often use different JS engines.
 *   **JavaScriptCore (JSC):** Apple's engine, used in Safari.
 *   **Chakra:** Microsoft's engine (though Edge now uses V8).
 
-All reputable engines strive to follow the **ECMAScript** standard, which is the official specification defining the JavaScript language. ECMAScript is the governing body ensuring consistency across different JavaScript implementations.
+All reputable engines strive to follow the **ECMAScript** standard, which is the official specification defining the JavaScript language. It keeps different JavaScript implementations consistent. A committee called TC39 at Ecma International maintains it.
 
 ### The First Engine
 
-The very first JavaScript engine was created by ==Brendan Eich, the inventor of JavaScript itself!== It was initially called Mocha, then LiveScript, and eventually became **SpiderMonkey**, which powers Firefox today.
+The very first JavaScript engine was created by ==Brendan Eich, the inventor of JavaScript itself!== The language was first called Mocha, then LiveScript. His engine grew into **SpiderMonkey**, which powers Firefox today.
 
 ### Busting Myths
 
@@ -57,7 +60,7 @@ The very first JavaScript engine was created by ==Brendan Eich, the inventor of 
 
 So, what actually happens when you feed JavaScript code into an engine like V8? It generally goes through three major phases:
 
-![How JS Code is Executed](./assets/how-javascript-engine-work.png){ loading=lazy }
+--8<-- "includes/engine/pipeline.svg"
 
 ### 1. Parsing: Breaking Down the Code
 
@@ -71,7 +74,7 @@ You can visualize ASTs using tools like [AST Explorer](https://astexplorer.net/)
 
 ### 2. Compilation: Optimizing for Speed
 
-Modern JS engines don't just interpret code line by line anymore.They utilize sophisticated compilation techniques, often Just-In-Time (JIT) compilation, which combines the best of *interpreters* and *compilers*.
+Modern JS engines don't just interpret code line by line anymore. They utilize sophisticated compilation techniques, often Just-In-Time (JIT) compilation, which combines the best of *interpreters* and *compilers*.
 
 - **Interpreter (e.g., V8's Ignition):** Takes the AST and quickly converts it into an intermediate representation called Bytecode. Bytecode is lower-level than JavaScript but not yet machine code. This allows the code to start executing relatively fast.
 
@@ -88,7 +91,7 @@ Compilation and execution often happen hand-in-hand in modern engines.
 ### 3. Execution: Running the Code
 
 This is where the code actually does its work. Two crucial components managed by the engine are essential for execution:
-le 
+
 1.  **Memory Heap:** A large, unstructured region of memory where objects, variables, and function definitions are stored. This is where memory allocation happens.
 2.  **Call Stack:** A data structure that keeps track of function calls. When a function is called, a new "execution context" (a frame containing the function's arguments and local variables) is pushed onto the stack. When the function finishes, its frame is popped off the stack. JavaScript is single-threaded, meaning it has only one call stack and can only do one thing at a time.
 
@@ -164,7 +167,43 @@ This mechanism is part of JavaScript's **concurrency model**, allowing asynchron
 
 Let's see this delay in action. We'll use a `while` loop to deliberately block the main thread for 10 seconds *after* setting a 5-second timeout.
 
-![Blocking the Main Thread](./assets/blocking-main-thread.png){ loading=lazy }
+```javascript linenums="1" title="main.js"
+// Function to get time with milliseconds in a readable format
+function getCurrentTime() {
+  const now = new Date();
+  return now.toLocaleTimeString('en-US', { hour12: false }) + `.${now.getMilliseconds()}`;
+}
+
+console.log('Start Time:', getCurrentTime());
+
+setTimeout(() => {
+  // This callback wants to run after 5000ms (5 seconds)
+  console.log('Callback Time', getCurrentTime());
+}, 5000);
+
+console.log('End Time', getCurrentTime());
+
+// --- Let's block the main thread for 10 seconds ---
+// Record the start time
+let startTime = new Date().getTime();
+let endTime = startTime;
+
+while (endTime < startTime + 10000) {
+  endTime = Date.now();
+}
+
+// This line will only print after the while loop finishes (after ~10 seconds)
+console.log('While loop finished at', getCurrentTime());
+```
+
+```console title="Console Output"
+Start Time: 01:06:17.450
+End Time 01:06:17.469
+While loop finished at 01:06:27.469
+Callback Time 01:06:27.469
+```
+
+--8<-- "includes/engine/blocking.svg"
 
 **What happens?**
 
@@ -217,3 +256,15 @@ Callback
 So, `setTimeout(0)` is a useful trick to **defer** the execution of a function until the Call Stack is clear. It essentially says, "Run this function as soon as possible, but *after* the current synchronous code finishes."
 
 Understanding the JRE, the engine, the call stack, and the event loop is crucial for writing efficient and predictable JavaScript, especially when dealing with asynchronous operations!
+
+## Check your understanding
+
+Why can a zero-delay timer run late?
+
+??? success "Show answer"
+    Synchronous work occupies the thread. The callback waits for the current task and queued microtasks to finish.
+
+## Continue learning
+
+- Next lesson · [Nested callbacks and error handling](callback-hell.md)
+- Related · [JavaScript on the server](../nodejs/js-on-server.md)

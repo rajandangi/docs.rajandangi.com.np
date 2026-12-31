@@ -1,10 +1,37 @@
 {% extends "base.html" %}
 
-{# The bar above the header on every page. It leads back to the main site.
-   The link takes the bar's text colour, so it reads as part of the bar. #}
+{# Browser tabs and search results don't show the logo or the bar, so the name goes here. #}
+{% block htmltitle %}
+  {% set owner = config.site_author ~ "'s docs" %}
+  {% if page and page.meta and page.meta.title %}
+    <title>{{ page.meta.title }} - {{ owner }}</title>
+  {% elif page and page.title and not page.is_homepage %}
+    <title>{{ page.title | striptags }} - {{ owner }}</title>
+  {% else %}
+    <title>{{ owner }}</title>
+  {% endif %}
+{% endblock %}
+
+{# The bar above the header on every page. It leads back to the main site. #}
 {% block announce %}
-  <a href="{{ config.extra.main_site }}" style="color: inherit">
+  <a href="{{ config.extra.main_site }}">
     <span class="twemoji">{% include ".icons/material/arrow-left.svg" %}</span>
-    <u>Back to rajandangi.com.np</u>
+    Back to rajandangi.com.np
   </a>
+{% endblock %}
+
+{% block extrahead %}
+  {{ super() }}
+  {% if page and page.canonical_url %}
+    {% set title = page.title | striptags if not page.is_homepage else "Rajan Dangi’s programming docs" %}
+    {% set summary = page.meta.description or config.site_description %}
+    <meta property="og:type" content="{{ 'website' if page.is_homepage else 'article' }}">
+    <meta property="og:site_name" content="Rajan Dangi’s docs">
+    <meta property="og:title" content="{{ title | e }}">
+    <meta property="og:description" content="{{ summary | e }}">
+    <meta property="og:url" content="{{ page.canonical_url | e }}">
+    <meta property="og:image" content="{{ config.site_url.rstrip('/') }}/assets/share.png">
+    <meta property="og:image:alt" content="Rajan Dangi’s programming docs">
+    <meta name="twitter:card" content="summary_large_image">
+  {% endif %}
 {% endblock %}

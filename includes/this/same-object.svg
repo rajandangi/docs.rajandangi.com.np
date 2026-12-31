@@ -1,0 +1,12 @@
+<figure class="toon"><svg viewBox="0 0 360 100" role="img" aria-label="window and this are two names for the same object.">
+<g class="card awake">
+  <rect class="body" x="8" y="4" width="222" height="92" rx="12"/>
+  <path class="face" d="M25 24v.01M39 24v.01"/><path class="line" d="M27 29q5 5 10 0"/>
+  <text class="name" x="56" y="28">one object</text>
+  <g class="tag"><rect x="18" y="40" width="77" height="22" rx="6"/><text class="mono" x="24" y="55">alert: fn</text></g>
+  <g class="tag"><rect x="99" y="40" width="77" height="22" rx="6"/><text class="mono" x="105" y="55">fetch: fn</text></g>
+  <g class="tag"><rect x="18" y="66" width="120" height="22" rx="6"/><text class="mono" x="24" y="81">document: {...}</text></g>
+</g>
+<g class="bubble in-1 "><path d="M256 15h86a10 10 0 0 1 10 10v12a10 10 0 0 1-10 10h-86a10 10 0 0 1-10-10l-9-6 9-6a10 10 0 0 1 10-10z"/><text x="299" y="35" text-anchor="middle">window</text></g>
+<g class="bubble in-2 yes"><path d="M256 59h86a10 10 0 0 1 10 10v12a10 10 0 0 1-10 10h-86a10 10 0 0 1-10-10l-9-6 9-6a10 10 0 0 1 10-10z"/><text x="299" y="79" text-anchor="middle">this</text></g>
+</svg></figure>

@@ -1,8 +1,11 @@
 ---
-icon: material/arrow-right
+title: "Promises in JavaScript"
+description: "Inspect pending, fulfilled and rejected promises and build a chain of asynchronous operations."
 ---
 
 # Promises in JavaScript
+
+*Background · [Callback functions](callback-functions.md)*
 
 Promises offer a cleaner, more reliable way to handle asynchronous operations in JavaScript compared to traditional callbacks. Let's explore how they work and why they're beneficial.
 
@@ -107,11 +110,39 @@ console.log(orderPromise); // Initially, this will likely show a Promise in a "p
 
 This `orderPromise` object acts as that placeholder. At first, it's like an empty box: `{ data: undefined }` (conceptually). The asynchronous `createOrderPromise` operation runs in the background. When it eventually finishes successfully, it *fills* the box with the result (the `orderId`) using the `resolve` function. If it fails, it uses the `reject` function.
 
-![Promise Initialization](./assets/promises/promises-initialization.png){loading=lazy}
+=== "Before the call"
 
-![Promise Pending](./assets/promises/promises-pending.png){loading=lazy}
+    --8<-- "includes/promises/step-1.svg"
 
-![Promise Fulfilled](./assets/promises/promises-fulfilled.png){loading=lazy}
+    `orderPromise` has no value yet, because `createOrderPromise(cart)` hasn't run.
+
+=== "Pending"
+
+    --8<-- "includes/promises/step-2.svg"
+
+    The call returns a promise right away. The order is still being created, so the box is empty: the state is `pending` and the result is `undefined`.
+
+=== "Fulfilled"
+
+    --8<-- "includes/promises/step-3.svg"
+
+    A second later, `resolve(orderId)` fills the box. The state is `fulfilled` and the result is `"12345"`.
+
+=== "Rejected"
+
+    --8<-- "includes/promises/step-4.svg"
+
+    If the cart is empty, `reject(err)` runs instead. The state is `rejected` and the result is the error.
+
+??? example "See it in the browser debugger"
+
+    Paused just before `resolve(orderId)` runs. `orderPromise` is still `pending`, and its result is `undefined`.
+
+    ![Chrome DevTools paused on resolve(orderId). The Scope panel lists orderPromise as pending with the result undefined.](./assets/promises/debugger-pending.webp){ loading=lazy width=1700 height=775 }
+
+    Paused again after `resolve(orderId)`. The state is `fulfilled`, and the result is `"12345"`.
+
+    ![Chrome DevTools after resolve has run. The Scope panel lists orderPromise as fulfilled with the result 12345.](./assets/promises/debugger-fulfilled.webp){ loading=lazy width=1700 height=758 }
 
 ## Using `.then()` to Attach Callbacks
 
@@ -181,7 +212,11 @@ userPromise.then(function(response) {
 });
 ```
 
-![Promise Object](./assets/promises/promise-object.png){loading=lazy}
+??? example "See it in the console"
+
+    The first line logs the promise while it is `pending`. The response and the user data arrive later.
+
+    ![Browser console showing a pending promise, then the fulfilled Response object, then the user data from GitHub.](./assets/promises/console-fetch.webp){ loading=lazy width=1500 height=1140 }
 
 When you inspect a Promise object (e.g., in browser developer tools), you'll typically see two key things:
 
@@ -191,12 +226,14 @@ When you inspect a Promise object (e.g., in browser developer tools), you'll typ
     *   `rejected`: The operation failed.
     *   *A Promise transitions from `pending` to either `fulfilled` or `rejected` exactly once.*
 
+    --8<-- "includes/promises/states.svg"
+
 2.  **Result (or Value):** The outcome of the operation.
     *   If `fulfilled`, this holds the resolved value (e.g., the `orderId`, the `Response` object from `fetch`).
     *   If `rejected`, this holds the reason for failure (usually an `Error` object).
     *   The result is `undefined` while the promise is `pending`.
 
-**Immutability:** Once a Promise settles (becomes `fulfilled` or `rejected`), its state and result cannot change. This makes them reliable carriers of asynchronous outcomes. You can pass a settled promise around without worrying about its value being mutated.
+**Immutability:** Once a Promise settles (becomes `fulfilled` or `rejected`), its state and result cannot change. This makes them reliable carriers of asynchronous outcomes. If the result is an object, code that receives the object can still mutate its properties.
 
 ## Promise Chaining: Escaping Callback Hell
 
@@ -222,7 +259,7 @@ createOrder(cart, function(orderId){
 
 This code grows horizontally and becomes very difficult to read and maintain.
 
-Promises solve this elegantly with **chaining**. Since `.then()` itself often returns a *new* Promise (especially if the function inside `.then()` returns a Promise, like `response.json()`, you can chain `.then()` calls one after another:
+Promises solve this elegantly with **chaining**. Since `.then()` always returns a *new* Promise, you can chain `.then()` calls one after another:
 
 ```javascript title="Promise Chaining Example" linenums="1"
 const cart = ['Shoes', 'Shirt', 'Pant', 'Socks'];
@@ -312,3 +349,15 @@ createOrderPromise(cart)
     *   **Control:** Promises solve the "Inversion of Control" problem seen with raw callbacks.
     *   **Chaining:** `.then()` allows chaining asynchronous operations sequentially, avoiding "Callback Hell" and improving readability. Remember to `return` promises within the chain.
     *   **Immutability:** Once settled, a promise's state and result cannot change.
+
+## Check your understanding
+
+What happens if a handler starts a request without returning it?
+
+??? success "Show answer"
+    The chain can advance before the request finishes. Return the request promise to make the next handler wait.
+
+## Continue learning
+
+- Next lesson · [Async and await in JavaScript](promises-async-await.md)
+- Related · [The browser event loop](async-js-and-event-loop.md)

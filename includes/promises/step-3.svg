@@ -1,0 +1,12 @@
+<figure class="toon"><svg viewBox="0 0 360 146" role="img" aria-label="After one second the state is fulfilled and the result is the order ID, 12345.">
+<rect class="panel" x="8" y="8" width="344" height="30" rx="15"/>
+<text class="note" x="22" y="28">after 1 second</text><text class="mono" x="128" y="28">resolve(orderId)</text>
+<g class="card awake">
+  <rect class="body" x="8" y="48" width="222" height="92" rx="12"/>
+  <path class="face" d="M25 68v.01M39 68v.01"/><path class="line" d="M27 73q5 5 10 0"/>
+  <text class="name" x="56" y="72">orderPromise</text>
+  <g class="tag new"><rect x="18" y="84" width="127" height="22" rx="6"/><text class="mono" x="24" y="99">state: fulfilled</text></g>
+  <g class="tag new"><rect x="18" y="110" width="120" height="22" rx="6"/><text class="mono" x="24" y="125">result: "12345"</text></g>
+</g>
+<g class="bubble in-2 yes"><path d="M256 85h86a10 10 0 0 1 10 10v12a10 10 0 0 1-10 10h-86a10 10 0 0 1-10-10l-9-6 9-6a10 10 0 0 1 10-10z"/><text x="299" y="105" text-anchor="middle">Here you go!</text></g>
+</svg></figure>

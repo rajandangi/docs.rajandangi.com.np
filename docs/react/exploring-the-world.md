@@ -1,8 +1,13 @@
 ---
-icon: material/arrow-right
+title: "Fetching data with useEffect"
+description: "Render a loading state and replace it with data when a request completes."
 ---
 
-# 06 - Exploring the World
+# Fetching data with useEffect { #06-exploring-the-world }
+
+*06 - Exploring the World*
+
+*Background · [React hooks and rendering](lets-get-hooked.md)*
 
 ## Q1: What Are Monolithic and Microservices Architectures?
 
@@ -12,7 +17,7 @@ Understanding **Monolithic** and **Microservices** architectures is essential in
 
 Traditionally, applications were built as a single large project where all components, including APIs, user interface, database connections, authentication, and notification services, resided in one codebase.
 
-![image](assets/Monolithic-Architecture.png)
+--8<-- "includes/react/monolith.svg"
 
 **Drawbacks:**
 
@@ -29,7 +34,7 @@ Traditionally, applications were built as a single large project where all compo
 
 Instead of a single application, **Microservices** split the system into smaller, interconnected services. Each service handles a specific task, such as user accounts or payments, with its own business logic and tools. Services communicate via REST, messaging, or other methods and can have their own interfaces.
 
-![image](assets/Microservices.png)
+--8<-- "includes/react/microservices.svg"
 
 **Benefits:**
 
@@ -52,14 +57,14 @@ There are two approaches to fetching data from an API:
 
 #### 1. Load and Render
 
-![image](assets/load-and-render.png)
+--8<-- "includes/react/load-then-render.svg"
 
   1. As soon as the page loads, initiate an API call.
   2. Once the API response is received, populate the data and render the UI.
 
 #### 2. Render First, Fetch Later
 
-![image](assets/render-first-fetch-later.png)
+--8<-- "includes/react/render-first.svg"
 
   1. As soon as the page loads, display the UI skeleton.
   2. Make an API call.
@@ -280,3 +285,15 @@ console.log(phone); // Outputs: undefined
 -  Makes the code easier to read and maintain.
 
 Optional chaining is especially useful when dealing with complex data structures or responses from APIs where certain properties might be missing.
+
+## Check your understanding
+
+How can you keep an old request from overwriting newer data?
+
+??? success "Show answer"
+    Abort the earlier request or ignore its result in the effect cleanup.
+
+## Continue learning
+
+- Next lesson · [React Router and dynamic routes](finding-the-path.md)
+- Related · [Async and await in JavaScript](../javascript/promises-async-await.md)

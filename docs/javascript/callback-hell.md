@@ -1,8 +1,11 @@
 ---
-icon: material/arrow-right
+title: "Nested callbacks and error handling"
+description: "Recognize deeply nested callbacks and follow a sequence of dependent operations."
 ---
 
-# Callback Hell in JavaScript
+# Nested callbacks and error handling { #callback-hell-in-javascript }
+
+*Background · [Callback functions](callback-functions.md)*
 
 Callbacks help JavaScript handle asynchronous operations. But when callbacks pile up, they create a messy, hard-to-follow nest commonly known as **Callback Hell**.
 
@@ -55,7 +58,7 @@ api.createOrder(cart, function(order) {
 
 ---
 
-![Pyramid of Doom](./assets/callback-hell.png){ loading=lazy }
+--8<-- "includes/callback-hell/nest.svg"
 
 ---
 ## Minimal Example (with Dummy Functions)
@@ -126,3 +129,15 @@ You’ve lost control, and debugging becomes frustrating.
 Want cleaner code? Explore how **Promises** and **async/await** can flatten the pyramid and return control to your hands.
 
 :octicons-link-external-24: [Continue to: Promises →](promises.md)
+
+## Check your understanding
+
+What happens if the first step fails but still calls the success callback?
+
+??? success "Show answer"
+    Later steps can run with invalid data. Return from the failure path before continuing.
+
+## Continue learning
+
+- Next lesson · [Promises in JavaScript](promises.md)
+- Related · [Async and await in JavaScript](promises-async-await.md)

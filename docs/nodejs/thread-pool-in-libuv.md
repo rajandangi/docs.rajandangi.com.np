@@ -1,8 +1,11 @@
 ---
-icon: material/arrow-right
+title: "The libuv thread pool"
+description: "Distinguish worker-pool tasks from socket I/O and JavaScript worker threads."
 ---
 
-# Thread pool in libuv
+# The libuv thread pool { #thread-pool-in-libuv }
+
+*Background · [libuv and asynchronous I/O](libuv-and-async-io.md)*
 
 Many developers know Node.js as {++JavaScript on the server.++} But have you ever wondered:
 
@@ -15,7 +18,7 @@ You might hear conflicting answers, and surprisingly, both can be right :thinkin
 
 At its heart, Node.js combines:
 
-![Node.js event loop architecture](./assets/nodejs-event-loop-architecture.png)
+--8<-- "includes/node/system.svg"
 
 *   **V8 Engine**: Google's high-performance JavaScript engine that executes your JS code.
 *   **Libuv**: A C library that provides the event loop, asynchronous I/O operations (like file system access, networking), and a thread pool. This is where much of the C++ magic happens.
@@ -52,6 +55,8 @@ By default, the libuv thread pool in Node.js has {++4 threads++}.
 UV_THREADPOOL_SIZE=4
 ```
 Suppose you make 5 simultaneous file reading calls. Four calls will occupy the four threads, and the fifth call will wait until one of the threads becomes free.
+
+--8<-- "includes/node/threads.svg"
 
 **Can we change the size of the thread pool?**
 
@@ -188,7 +193,7 @@ To better grasp how Node.js manages all this, let's touch upon a few core concep
 ### File Descriptors (FDs) and Socket Descriptors
 Integral to Unix-like systems (Linux, macOS), File Descriptors are small integers that the OS uses to identify open files, sockets, or other I/O resources. Socket descriptors are a specific type of FD for network connections. Work in Unix is often based around these descriptors. A `socket()` system call returns such a descriptor. These descriptors point to objects in the Kernel with a virtual "interface" (read/write/poll/close/etc.).
 
-![file descriptor](./assets/file-descriptors.png)
+--8<-- "includes/node/descriptors.svg"
 
 
 <iframe width="99%" height="400" src="https://www.youtube.com/embed/saMebwRO-Q8" title="Inside Linux File Descriptors - Mastering the Basics" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -268,3 +273,14 @@ Node.js is more than just {++JavaScript on the server.++} Its power comes from a
 ## Further Reading
 - [Node.js Event loop architecture (Medium Article by the original author)](https://medium.com/preezma/node-js-event-loop-architecture-go-deeper-node-core-c96b4cec7aa4)
 
+## Check your understanding
+
+Will increasing the thread pool speed up a long JavaScript loop on the main thread?
+
+??? success "Show answer"
+    The loop still runs on the main thread. Split the work or use a worker thread.
+
+## Continue learning
+
+- Next lesson · [Creating an HTTP server with Node.js](creating-a-server.md)
+- Related · [The Node.js event loop](libuv-and-event-loop.md)

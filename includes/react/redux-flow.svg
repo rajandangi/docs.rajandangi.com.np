@@ -1,0 +1,29 @@
+<figure class="toon"><svg viewBox="0 0 360 226" role="img" aria-label="A click on the page dispatches an action. In the store, the reducer takes the old state, 0 dollars, and the action, and returns the new state, 10 dollars. The page shows it.">
+<g class="card awake">
+  <rect class="body" x="4" y="108" width="130" height="92" rx="12"/>
+  <path class="face" d="M21 128v.01M35 128v.01"/><path class="line" d="M23 133q5 5 10 0"/>
+  <text class="name" x="52" y="132">Page</text>
+  <g class="tag"><rect x="14" y="144" width="48" height="22" rx="6"/><text class="mono" x="20" y="159">+ $10</text></g>
+  <g class="tag"><rect x="14" y="170" width="84" height="22" rx="6"/><text class="mono" x="20" y="185">total: $10</text></g>
+</g>
+<g class="card ">
+  <rect class="body" x="4" y="8" width="130" height="66" rx="12"/>
+  <path class="face" d="M21 28v.01M35 28v.01"/><path class="line" d="M23 33q5 5 10 0"/>
+  <text class="name" x="52" y="32">dispatch</text>
+  <g class="tag new"><rect x="14" y="44" width="84" height="22" rx="6"/><text class="mono" x="20" y="59">deposit 10</text></g>
+</g>
+<rect class="body group" x="196" y="4" width="160" height="218" rx="14"/>
+<text class="name" x="276.0" y="24" text-anchor="middle">Store</text>
+<g class="card "><rect class="body" x="208" y="34" width="136" height="48" rx="12"/><path class="face" d="M220 54v.01M234 54v.01"/><path class="line" d="M222 59q5 5 10 0"/><text class="name" x="246" y="55">Reducer</text><text class="note" x="246" y="72">makes new state</text></g>
+<g class="card ">
+  <rect class="body" x="208" y="120" width="136" height="92" rx="12"/>
+  <path class="face" d="M225 140v.01M239 140v.01"/><path class="line" d="M227 145q5 5 10 0"/>
+  <text class="name" x="256" y="144">State</text>
+  <g class="tag ghost"><rect x="218" y="156" width="77" height="22" rx="6"/><text class="mono" x="224" y="171">total: $0</text></g>
+  <g class="tag new"><rect x="218" y="182" width="84" height="22" rx="6"/><text class="mono" x="224" y="197">total: $10</text></g>
+</g>
+<path class="line" d="M69 106v-28m-5 5l5-5 5 5"/>
+<path class="line" d="M136 41h64m-5-5l5 5-5 5"/>
+<path class="line" d="M276 84v32m-5-5l5 5 5-5"/>
+<path class="line" d="M206 176h-66m5-5l-5 5 5 5"/>
+</svg></figure>

@@ -1,22 +1,11 @@
 ---
-icon: material/arrow-right
+title: "JavaScript closures"
+description: "Trace a returned function in the debugger and see which outer variables it can still read."
 ---
 
-# Closures in JavaScript
+# JavaScript closures { #closures-in-javascript }
 
-{==
-
-Have you ever wondered what happens to a function's local variables after the function has finished executing? Can inner functions still access them? This is where the powerful concept of closures comes into play in JavaScript.
-
-==}
-
----
-
-:octicons-link-external-16: [Goto Scope Chain, Scope and Lexical Environment](scope-chain-scope-lexical-environment.md)
-
----
-
-Let's start by understanding the foundation: **Lexical Scoping**.
+What can an inner function still read after its parent returns? Review the [scope chain](scope-chain-scope-lexical-environment.md) if you are new to variable lookup.
 
 Consider this simple example:
 
@@ -87,10 +76,31 @@ A closure is the combination of a function bundled together with references to i
 
 When `y` was returned from `x`, it didn't just return the function's code; it returned the function *along with* a persistent reference to its lexical environment, which included the variable `a`. This "package" of the function and its environment is the closure.
 
-<figure markdown="span">
-  ![Debugger showing closure scope](./assets/closures/closures-1.png){ loading=lazy }
-  <figcaption>Illustrative debugger view showing `y` retaining access to `a` via closure</figcaption>
-</figure>
+Picture the closure as a backpack. `y` packs the variables it needs before it leaves home:
+
+=== "x() runs"
+
+    --8<-- "includes/closures/step-1.svg"
+
+    Line 9 calls `x()`. Its context holds `a` and the function `y`.
+
+=== "x() leaves"
+
+    --8<-- "includes/closures/step-2.svg"
+
+    `x()` returns `y` and leaves the stack. `z` now holds `y`, and `y` still has its backpack with `a` inside.
+
+=== "z() runs"
+
+    --8<-- "includes/closures/step-3.svg"
+
+    Line 13 calls `z()`, which is `y`. It has no `a` of its own, so it opens the backpack and prints `7`.
+
+??? example "See it in the browser debugger"
+
+    This is the first example, paused inside `y()`. `a` is listed under **Closure (x)**, not under Local.
+
+    ![Chrome DevTools paused inside y. The Scope panel lists Closure (x) with a: 7.](./assets/closures/debugger-closure.webp){ loading=lazy width=1600 height=941 }
 
 ## :safety_pin: Closures Capture References, Not Just Values
 
@@ -124,10 +134,13 @@ z(); // Execute the closure
 
 It prints `100` because the closure associated with `y` holds a reference to the *variable* `a`. By the time `z()` (which is `y`) is executed, the value of `a` in its remembered lexical scope is `100`. The variable `a` wasn't garbage collected because the closure still held a reference to it.
 
-<figure markdown="span">
-    ![Debugger showing updated value in closure](./assets/closures/closures-2.png){ loading=lazy }
-    <figcaption>Illustrative debugger view showing the closure referencing the updated value of `a`</figcaption>
-</figure>
+--8<-- "includes/closures/live-value.svg"
+
+??? example "See it in the browser debugger"
+
+    In this run `a` starts at `10` instead of `7`. By the time `z()` runs, the closure still holds the latest value, `100`.
+
+    ![Chrome DevTools paused inside y. The Scope panel lists Closure (x) with a: 100.](./assets/closures/debugger-updated-value.webp){ loading=lazy width=1600 height=987 }
 
 ## :material-key-chain: Nested Functions and Chained Closures
 
@@ -156,16 +169,19 @@ When `child()` executes, it needs `a`, `b`, and `c`.
 *   It finds `b` in its lexical parent's scope (`parent`).
 *   It finds `c` in its grandparent's scope (`grandParent`).
 
-If `child` were returned, it would form a closure containing references to `a`, `b`, and `c`.
+If `child` were returned, its closure would hold `b` and `c`. `a` is its own local variable, so `child` makes a new one on each call.
 
 ```console title="Expected Output"
 10 20 900
 ```
 
-<figure markdown="span">
-    ![Debugger showing multiple closures](./assets/closures/closures-3.png){ loading=lazy }
-    <figcaption>Illustrative debugger view showing closures for both `parent` (containing `b`) and `grandParent` (containing `c`) scopes</figcaption>
-</figure>
+--8<-- "includes/closures/nested.svg"
+
+??? example "See it in the browser debugger"
+
+    Paused inside `child()`. `a` is Local, and each parent has a closure of its own.
+
+    ![Chrome DevTools paused inside child. The Scope panel lists Local with a: 10, Closure (parent) with b: 20 and Closure (grandParent) with c: 900.](./assets/closures/debugger-nested.webp){ loading=lazy width=1600 height=968 }
 
 
 ## :white_check_mark: Why Use Closures? (Use Cases)
@@ -187,3 +203,36 @@ While powerful, closures should be used mindfully:
 *   **Memory Leaks:** If closures are inadvertently kept alive (e.g., circular references, uncleared event listeners), the memory they hold onto will never be released, leading to memory leaks.
 
 Understanding closures is key to mastering JavaScript, enabling you to write more elegant, efficient, and powerful code.
+
+## Predict the output
+
+Call the counter twice, then try creating a second counter.
+
+<div class="playground" markdown>
+
+```js title="Independent counters"
+function counter() {
+  let count = 0;
+  return () => ++count;
+}
+const next = counter();
+console.log(next());
+console.log(next());
+```
+
+</div>
+
+??? success "Reveal the output"
+    The calls print `1` and `2`. Both read and update the same binding.
+
+## Check your understanding
+
+What happens if two counters come from separate calls to the same factory?
+
+??? success "Show answer"
+    Each call creates its own binding. Incrementing one counter leaves the other unchanged.
+
+## Continue learning
+
+- Next lesson · [Closures and setTimeout in loops](timers-and-closures.md)
+- Review · [Block scope and shadowing](block-scope-function-scope-shadowing.md)

@@ -1,4 +1,5 @@
 ---
+description: Set up the docs locally, preview changes and send a pull request.
 title: Contributing to docs.rajandangi
 icon: material/hand-coin
 ---
@@ -63,4 +64,4 @@ tab of the main repo.
 
 You'll notice a big green, **New pull request** button on the top right side of the
 page. Click on that button and follow from there.
-Your pull request will be reviewed and merged by one of Khalti development staff.
+I review each pull request before I merge it.

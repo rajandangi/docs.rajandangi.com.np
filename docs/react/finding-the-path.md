@@ -1,8 +1,13 @@
 ---
-icon: material/arrow-right
+title: "React Router and dynamic routes"
+description: "Set up nested routes, read URL parameters and navigate between views."
 ---
 
-# 07 - Finding the Path
+# React Router and dynamic routes { #07-finding-the-path }
+
+*07 - Finding the Path*
+
+*Background · [JSX and function components](laying-the-foundation.md)*
 
 ## useEffect:
 - If there is no dependency array, the effect will run after every render.
@@ -113,7 +118,7 @@ Common frameworks for building SPAs include React, Angular, and Vue.js, which pr
 
 Some applications use a hybrid approach, combining both methods to leverage their respective advantages.
 
-# React Routing Guide
+## React Routing Guide
 
 ## Why react-router-dom?
 - `react-router-dom` is specifically designed for web applications, while `react-router` is the core package
@@ -253,3 +258,15 @@ const RestaurantMenu = () => {
 - Supports programmatic navigation with `useNavigate` hook
 - Enables route protection and guards
 - Allows for route-specific data loading
+
+## Check your understanding
+
+Where does a matched child route render?
+
+??? success "Show answer"
+    At the parent route’s `<Outlet />`.
+
+## Continue learning
+
+- Next lesson · [Class components and lifecycle methods](lets-get-classy.md)
+- Related · [Custom hooks and lazy loading](optimizing-our-app.md)

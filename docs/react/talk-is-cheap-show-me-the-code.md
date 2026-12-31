@@ -1,8 +1,13 @@
 ---
-icon: material/arrow-right
+title: "Props and lists in React"
+description: "Pass data to reusable components, destructure props and choose list keys."
 ---
 
-# 04 - Talk is cheap, show me the code
+# Props and lists in React { #04-talk-is-cheap-show-me-the-code }
+
+*04 - Talk is cheap, show me the code*
+
+*Background · [JSX and function components](laying-the-foundation.md)*
 
 ## Props in React
 - Props (short for Properties) are a way to pass data from parent to child components in React
@@ -74,10 +79,7 @@ function ChildComponent({ text = "Default Text" }) {
 
 ## Keys in React
 ### Why and When Do We Need Keys?
-When we have components at same level and if a new component comes on the first without ID, DOM is going to re-render all the components again. As DOM can’t identify where to place it.
-
-But if we give each of them a unique ID then react knows where to put that component according to the ID. It is a good
-optimization and performance thing.
+Keys help React match siblings between renders. A stable key lets an item keep its component state when it moves. An array index can associate that state with the wrong item after an insertion or deletion.
 
 ```jsx
 const Body = () => (
@@ -97,3 +99,15 @@ const Body = () => (
     - Using indexes as keys can negatively impact performance and cause issues with component state.
     - If no explicit key is assigned to list items, React defaults to using indexes as keys.
     - [Index as a key is an anti-pattern](https://robinpokorny.com/blog/index-as-a-key-is-an-anti-pattern/). Avoid using indexes as keys for list items.
+
+## Check your understanding
+
+Which key stays stable when a list is reordered?
+
+??? success "Show answer"
+    Use a persistent item ID. A position can change when an item moves.
+
+## Continue learning
+
+- Next lesson · [React hooks and rendering](lets-get-hooked.md)
+- Related · [Map, filter and reduce](../javascript/map-filter-reduce.md)

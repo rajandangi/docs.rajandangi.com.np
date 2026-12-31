@@ -1,0 +1,16 @@
+<figure class="toon"><svg viewBox="0 0 360 152" role="img" aria-label="Before line 1 runs, a is declared with let and has no value yet. b is declared with var and is undefined.">
+<g class="card ">
+  <rect class="body" x="8" y="4" width="344" height="66" rx="12"/>
+  <path class="line" d="M21 23q4 4 8 0M35 23q4 4 8 0M29 31h6"/>
+  <text class="name" x="56" y="28">Script</text>
+  <text class="note" x="340" y="28" text-anchor="end">declared with let</text>
+  <g class="tag ghost"><rect x="18" y="40" width="120" height="22" rx="6"/><text class="mono" x="24" y="55">a: no value yet</text></g>
+</g>
+<g class="card awake">
+  <rect class="body" x="8" y="78" width="344" height="66" rx="12"/>
+  <path class="face" d="M25 98v.01M39 98v.01"/><path class="line" d="M27 103q5 5 10 0"/>
+  <text class="name" x="56" y="102">Global</text>
+  <text class="note" x="340" y="102" text-anchor="end">declared with var</text>
+  <g class="tag new"><rect x="18" y="114" width="98" height="22" rx="6"/><text class="mono" x="24" y="129">b: undefined</text></g>
+</g>
+</svg></figure>

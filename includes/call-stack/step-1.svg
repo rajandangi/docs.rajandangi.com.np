@@ -1,0 +1,14 @@
+<figure class="toon"><svg viewBox="0 0 360 142" role="img" aria-label="Memory phase. n, square2 and square4 are undefined, and square holds its whole function.">
+<rect class="panel" x="8" y="8" width="344" height="30" rx="15"/>
+<text class="note" x="22" y="28">memory phase</text><text class="mono" x="114" y="28">no line has run yet</text>
+<g class="card awake drop">
+  <rect class="body" x="8" y="46" width="344" height="92" rx="12"/>
+  <path class="face" d="M25 66v.01M39 66v.01"/><path class="line" d="M27 71q5 5 10 0"/>
+  <text class="name" x="56" y="70">Global context</text>
+  <text class="note" x="340" y="70" text-anchor="end">running</text>
+  <g class="tag"><rect x="18" y="82" width="98" height="22" rx="6"/><text class="mono" x="24" y="97">n: undefined</text></g>
+  <g class="tag"><rect x="120" y="82" width="84" height="22" rx="6"/><text class="mono" x="126" y="97">square: fn</text></g>
+  <g class="tag"><rect x="18" y="108" width="142" height="22" rx="6"/><text class="mono" x="24" y="123">square2: undefined</text></g>
+  <g class="tag"><rect x="164" y="108" width="142" height="22" rx="6"/><text class="mono" x="170" y="123">square4: undefined</text></g>
+</g>
+</svg></figure>

@@ -1,0 +1,22 @@
+<figure class="toon"><svg viewBox="0 0 360 182" role="img" aria-label="A promise starts as pending. It moves once, to fulfilled, which runs then, or to rejected, which runs catch.">
+<g class="card ">
+  <rect class="body" x="96" y="4" width="168" height="66" rx="12"/>
+  <path class="face" d="M113 24v.01M127 24v.01"/><path class="line" d="M116 32h8"/>
+  <text class="name" x="144" y="28">pending</text>
+  <g class="tag"><rect x="106" y="40" width="134" height="22" rx="6"/><text class="mono" x="112" y="55">result: undefined</text></g>
+</g>
+<path class="line" d="M150 72C150 92 92 84 92 106m-5-5l5 5 5-5"/>
+<path class="line" d="M210 72C210 92 268 84 268 106m-5-5l5 5 5-5"/>
+<g class="card awake">
+  <rect class="body" x="8" y="112" width="168" height="66" rx="12"/>
+  <path class="face" d="M25 132v.01M39 132v.01"/><path class="line" d="M27 137q5 5 10 0"/>
+  <text class="name" x="56" y="136">fulfilled</text>
+  <g class="tag new"><rect x="18" y="148" width="98" height="22" rx="6"/><text class="mono" x="24" y="163">.then() runs</text></g>
+</g>
+<g class="card ">
+  <rect class="body" x="184" y="112" width="168" height="66" rx="12"/>
+  <path class="face" d="M201 132v.01M215 132v.01"/><path class="line" d="M203 142q5 -5 10 0"/>
+  <text class="name" x="232" y="136">rejected</text>
+  <g class="tag"><rect x="194" y="148" width="106" height="22" rx="6"/><text class="mono" x="200" y="163">.catch() runs</text></g>
+</g>
+</svg></figure>

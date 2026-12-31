@@ -1,45 +1,54 @@
 ---
-icon: material/arrow-right
+title: "JavaScript execution contexts"
+description: "Follow a variable and a function through the two stages of script execution."
 ---
 
+# JavaScript execution contexts { #execution-context-in-javascript }
 
-# Execution Context in JavaScript
+Why does the first line print `undefined` even though the script assigns a number to `total`? Predict both lines, then run the example.
 
-- Everything in JavaScript happens inside an execution context.
-- Think of an execution context as a big box or container where the entire JavaScript code runs.
-- The execution context has two main components:
-    1. **Memory Component**
-    2. **Code Component**
+<div class="playground" markdown>
 
-## 1. Memory Component
-- This is where all variables and functions are stored as key-value pairs.
-- The memory component is also called the **variable environment**.
+```js title="Execution order"
+console.log(total);
+var total = 5;
+function double(value) {
+  return value * 2;
+}
+console.log(double(total));
+```
 
-## 2. Code Component
-- This is where the code is executed, one line at a time.
-- The code component is also known as the **thread of execution**.
-- The whole code is executed one line at a time.
+</div>
 
-## Visual Representation: Execution Context
+??? success "Reveal the output"
+    The first line prints `undefined`. The final line prints `10`.
 
-| Memory (Variable Environment)| Code (Thread of Execution)     |
-|------------------------------|---------------------------------|
-| key : value                  | ...                             |
-| a : 10                       | ....                             |
-| fn : { ... }                 | .....                          |
+## Follow the execution
 
-- **Memory**: Stores variables and functions as key-value pairs.
-- **Code**: Executes code one line at a time.
+An execution context tracks running code and the bindings it can access. For a classic script, picture two stages.
 
-*Memory is also called the Variable Environment. Code is also known as the Thread of Execution.*
+| Stage | What happens to `total` | What happens to `double` |
+| --- | --- | --- |
+| Set up | The `var` binding starts as `undefined`. | The function is available. |
+| Execute | The first log reads the initial value, then the assignment stores `5`. | The call creates a new context with `value` set to `5`. |
 
-!!! question "Is JavaScript Synchronous or Asynchronous?"
-    JavaScript is a **synchronous, single-threaded language** by default.
+The function returns `10`. Its context leaves the [call stack](javascript-call-stack.md) and the script resumes. Try moving the last line above the assignment. What does multiplying `undefined` by two produce?
 
-    - It executes one command at a time, in a specific order.
-    - Each line of code runs only after the previous line has finished.
-    - This means JavaScript moves to the next line **only when the current line is done**.
+!!! note "A different rule for let and const"
+    Replace `var` with `let` and the first read throws a `ReferenceError`. See the [temporal dead zone](temporal-dead-zone.md).
 
-!!! note
-    While JavaScript itself is synchronous, it can handle asynchronous operations (like callbacks, promises, and async/await) using its event loop and browser APIs. These features allow JavaScript to perform non-blocking operations, but the core execution model remains single-threaded and synchronous.
+## Where asynchronous work fits
 
+A running JavaScript job executes synchronously. A browser can handle a timer while that job runs. The [event loop](async-js-and-event-loop.md) lets the callback run later.
+
+## Check your understanding
+
+When does the assignment in `var total = 5` run?
+
+??? success "Show answer"
+    The binding starts as `undefined`. It gets the value `5` when execution reaches the assignment.
+
+## Continue learning
+
+- Next lesson · [The JavaScript call stack](javascript-call-stack.md)
+- All lessons · [JavaScript learning path](index.md)

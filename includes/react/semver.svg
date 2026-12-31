@@ -1,0 +1,17 @@
+<figure class="toon"><svg viewBox="0 0 360 174" role="img" aria-label="Version 3.9.2: 3 is the major version, for breaking changes. 9 is the minor version, for new features. 2 is the patch, for bug fixes. Caret allows versions below 4.0.0. Tilde allows versions below 3.10.0.">
+<g class="card awake"><rect class="body" x="24" y="4" width="68" height="60" rx="12"/><text class="digit" x="58" y="46" text-anchor="middle">3</text></g>
+<text class="name" x="58" y="84" text-anchor="middle">major</text>
+<text class="note" x="58" y="100" text-anchor="middle">breaking change</text>
+<text class="digit" x="119" y="60" text-anchor="middle">.</text>
+<g class="card awake"><rect class="body" x="146" y="4" width="68" height="60" rx="12"/><text class="digit" x="180" y="46" text-anchor="middle">9</text></g>
+<text class="name" x="180" y="84" text-anchor="middle">minor</text>
+<text class="note" x="180" y="100" text-anchor="middle">new feature</text>
+<text class="digit" x="241" y="60" text-anchor="middle">.</text>
+<g class="card awake"><rect class="body" x="268" y="4" width="68" height="60" rx="12"/><text class="digit" x="302" y="46" text-anchor="middle">2</text></g>
+<text class="name" x="302" y="84" text-anchor="middle">patch</text>
+<text class="note" x="302" y="100" text-anchor="middle">bug fix</text>
+<g class="tag"><rect x="4" y="120" width="55" height="22" rx="6"/><text class="mono" x="10" y="135">^3.9.2</text></g>
+<text class="note" x="76" y="135" text-anchor="start">caret: 3.9.2 up to, but not, 4.0.0</text>
+<g class="tag"><rect x="4" y="148" width="55" height="22" rx="6"/><text class="mono" x="10" y="163">~3.9.2</text></g>
+<text class="note" x="76" y="163" text-anchor="start">tilde: 3.9.2 up to, but not, 3.10.0</text>
+</svg></figure>

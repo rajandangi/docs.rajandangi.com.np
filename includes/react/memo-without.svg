@@ -1,0 +1,7 @@
+<figure class="toon"><svg viewBox="0 0 360 64" role="img" aria-label="Without useMemo, toggling the theme calculates the prime number again, and the page is slow.">
+<g class="card "><rect class="body" x="4" y="8" width="98" height="48" rx="12"/><path class="face" d="M16 28v.01M30 28v.01"/><path class="line" d="M18 33q5 5 10 0"/><text class="name" x="42" y="29">Theme</text><text class="note" x="42" y="46">toggled</text></g>
+<path class="line" d="M104 32h10m-5-5l5 5-5 5"/>
+<g class="card "><rect class="body" x="118" y="8" width="124" height="48" rx="12"/><path class="face" d="M130 28v.01M144 28v.01"/><path class="line" d="M132 38q5 -5 10 0"/><text class="name" x="156" y="29">Prime</text><text class="note" x="156" y="46">works it out</text></g>
+<path class="line" d="M244 32h10m-5-5l5 5-5 5"/>
+<g class="card "><rect class="body" x="258" y="8" width="98" height="48" rx="12"/><path class="face" d="M270 28v.01M284 28v.01"/><path class="line" d="M272 38q5 -5 10 0"/><text class="name" x="296" y="29">Page</text><text class="note" x="296" y="46">slow</text></g>
+</svg></figure>

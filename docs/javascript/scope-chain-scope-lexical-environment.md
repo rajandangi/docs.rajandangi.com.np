@@ -1,8 +1,11 @@
 ---
-icon: material/arrow-right
+title: "Lexical scope and the scope chain"
+description: "Follow JavaScript as it looks up a name across nested functions."
 ---
 
-# Scope Chain, Scope and Lexical Environment
+# Lexical scope and the scope chain { #scope-chain-scope-and-lexical-environment }
+
+*Background · [Function calls and local variables](function-invocation-and-variable-environment.md)*
 
 This article explores three fundamental concepts in JavaScript: Scope, Lexical Environment, and the Scope Chain. Understanding these is crucial for writing predictable and bug-free code.
 
@@ -112,7 +115,17 @@ When this program runs:
 7.  `a` finishes. Its context is popped from the stack.
 8.  The global `console.log(b)` executes. The engine looks for `b` in the GEC. It doesn't find it, resulting in the `ReferenceError`.
 
-![Diagram showing Call Stack with GEC, a(), and c() execution contexts](./assets/lexical-scope/image-1.png){ loading=lazy width=300 }
+=== "Step 5: c() runs"
+
+    --8<-- "includes/scope-chain/stack-1.svg"
+
+    All three contexts are on the stack. `b` belongs to `a()`.
+
+=== "Step 8: the error"
+
+    --8<-- "includes/scope-chain/stack-2.svg"
+
+    `a()` has left and taken `b` with it. The global context never had a `b`, so line 9 throws the error.
 
 ## What is Lexical Environment?
 
@@ -147,9 +160,9 @@ So:
 2.  The Lexical Environment for `a` contains its local memory (`b`, `c`) and a reference to the Lexical Environment of the Global Scope.
 3.  The Lexical Environment for the Global Scope contains its memory (`a`) and a reference to `null` (it has no outer lexical environment).
 
-Let's visualize the parent references **(represented by the orange box in the original description)**:
+Draw each function inside the place where it is written, and the parent is the box around it:
 
-![Diagram illustrating Lexical Environment references](./assets/lexical-scope/image-2.png){ loading=lazy }
+--8<-- "includes/scope-chain/nesting.svg"
 
 ## How the Scope Chain Works ⛓️
 
@@ -174,7 +187,7 @@ When `console.log(b)` runs inside `c`:
 3.  It looks for `b` in `a`'s local memory. It finds `b` with the value `10`.
 4.  The value `10` is retrieved and printed to the console.
 
-![Diagram showing scope chain](./assets/lexical-scope/image-3.png){ loading=lazy }
+--8<-- "includes/scope-chain/found-in-a.svg"
 
 What if `b` was defined globally instead?
 
@@ -197,8 +210,7 @@ Now, the lookup process is:
 3.  Follow the reference from `a`'s environment to the **Global Lexical Environment**. Look for `b`. Found! (`b = 10`).
 4.  The value `10` is retrieved and printed.
 
-![Diagram showing scope chain with global variable](./assets/lexical-scope/image-4.png){ loading=lazy }
-
+--8<-- "includes/scope-chain/found-in-global.svg"
 
 Finally, what if `b` is not defined anywhere?
 
@@ -221,7 +233,7 @@ Lookup process:
 4.  The engine has reached the end of the chain (`null` reference from Global LE) without finding `b`.
 5.  A `ReferenceError` is thrown.
 
-![Diagram showing scope chain with undefined variable](./assets/lexical-scope/image-5.png){ loading=lazy }
+--8<-- "includes/scope-chain/not-found.svg"
 
 ```console title="Console Output"
 Uncaught ReferenceError: b is not defined
@@ -245,10 +257,10 @@ You can observe the Scope Chain using browser developer tools. Set a breakpoint 
 ```javascript linenums="1"
 function a(){
     var b = 10;
+    c();
     function c(){
         console.log(b); // Set breakpoint here
     }
-    c();
 }
 a();
 ```
@@ -257,12 +269,24 @@ When paused at the breakpoint:
 
 1.  **Call Stack:** Shows the active execution contexts (`c`, `a`, `(anonymous)` for global).
 
-    ![Browser Debugger Call Stack view showing c, a, global](./assets/lexical-scope/image-6.png){ loading=lazy }
+    ![Browser Debugger Call Stack view showing c, a, global](./assets/lexical-scope/debugger-call-stack.webp){ loading=lazy width=1346 height=567 }
 
-2.  **Scope Panel (for `a` if inspected earlier):** Would show its Local scope (`b`, `c`) and its closure scope pointing to Global.
+2.  **Scope Panel (for `a`):** Click `a` in the Call Stack. It shows its Local scope (`b`, `c`) and then its parent, the Global scope.
 
-    ![Browser Debugger Scope Panel view for function a](./assets/lexical-scope/image-7.png){ loading=lazy }
+    ![Browser Debugger Scope Panel view for function a](./assets/lexical-scope/debugger-scope-a.webp){ loading=lazy width=1346 height=564 }
 
-3.  **Scope Panel (for `c`):** Shows its Local scope (empty), its Closure scope (containing `b` from `a`), and the Global scope. This visually represents the Scope Chain.
+3.  **Scope Panel (for `c`):** Shows its Local scope (no variables of its own), its Closure scope (containing `b` from `a`), and the Global scope. This visually represents the Scope Chain.
 
-    ![Browser Debugger Scope Panel view for function c, showing Local, Closure(a), Global](./assets/lexical-scope/image-8.png){ loading=lazy }
+    ![Browser Debugger Scope Panel view for function c, showing Local, Closure(a), Global](./assets/lexical-scope/debugger-scope-c.webp){ loading=lazy width=1344 height=518 }
+
+## Check your understanding
+
+Does a function inherit local variables from whoever calls it?
+
+??? success "Show answer"
+    It looks up names where it was defined. The caller’s local variables are outside that chain unless they are also in an enclosing scope.
+
+## Continue learning
+
+- Next lesson · [Let, const and the temporal dead zone](temporal-dead-zone.md)
+- Related · [JavaScript closures](closures.md)

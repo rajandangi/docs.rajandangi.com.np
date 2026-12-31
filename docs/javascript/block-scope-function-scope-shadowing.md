@@ -1,8 +1,11 @@
 ---
-icon: material/arrow-right
+title: "Block scope and shadowing"
+description: "Compare var, let and const when a block introduces a name that already exists."
 ---
 
-# Scope in JavaScript: Block, Function, and Shadowing
+# Block scope and shadowing { #scope-in-javascript-block-function-and-shadowing }
+
+*Background · [Lexical scope and the scope chain](scope-chain-scope-lexical-environment.md)*
 
 Ever wondered how JavaScript knows which variable you're referring to, especially when names are reused in different parts of your code? This boils down to the concept of **scope**. Let's explore how `block scope`, `function scope`, and a related idea called `shadowing` work in JS.
 
@@ -75,11 +78,23 @@ Uncaught ReferenceError: b is not defined
 
 ==}
 
+=== "Inside the block"
 
-<figure markdown="span">
-  ![Debugger view showing scopes](./assets/shadowing/block-and-global-scope.png)
-  <figcaption>Image illustrating 'b' and 'c' in Block scope, 'a' in Global scope</figcaption>
-</figure>
+    --8<-- "includes/block-scope/inside.svg"
+
+    `b` and `c` live in the block. `var a` is written there too, but it hops out into the global scope.
+
+=== "After the block"
+
+    --8<-- "includes/block-scope/after.svg"
+
+    The block is gone, and `b` and `c` went with it. `a` is still there, so line 10 prints `10` and line 11 throws the error.
+
+??? example "See it in the browser debugger"
+
+    Paused on line 7. `b` and `c` are under **Block**, and `a` is under **Global**.
+
+    ![Chrome DevTools paused inside the block. The Scope panel lists b and c under Block and a under Global.](./assets/shadowing/debugger-block-scope.webp){ loading=lazy width=1600 height=1021 }
 
 !!! info
     This is a key reason why `let` and `const` (introduced in ES6) are generally preferred over `var`. They limit the variable's "lifespan" to the block where they are needed, reducing potential bugs.
@@ -97,7 +112,7 @@ Let's see how `var`, `let`, and `const` behave with shadowing.
 ```javascript title="index.js" linenums="1"
 var a = 12; // Outer 'a'
 {
-  var a = 10; // Inner 'a' - shadows the outer 'a'
+  var a = 10; // The same 'a' again, not a new one
   let b = 20;
   const c = 30;
   console.log("Inside Block a= ", a); // Output: 10
@@ -118,7 +133,7 @@ Outside Block a= 10
 
 {==
 
-Because `var` is not block-scoped, both `var a = 12` and `var a = 10` refer to the *same* variable in the outer (in this case, global) scope. The inner declaration **shadows** the outer one *and* **modifies its value**.
+Because `var` is not block-scoped, both `var a = 12` and `var a = 10` refer to the *same* variable in the outer (in this case, global) scope. So nothing is shadowed here. Line 3 **changes the value** of the outer `a`.
 
 ==}
 
@@ -152,11 +167,23 @@ This is different! The inner `let b = 20` creates a *completely new variable* `b
 
 ==}
 
-<figure markdown="span">
-  ![Debugger view showing different scopes for 'let'](./assets/shadowing/shadowing-2.png)
-  <figcaption>Image illustrating Global scope for 'a', Script scope for outer 'b', Block scope for inner 'b' and 'c'
-  </figcaption>
-</figure>
+=== "Inside the block"
+
+    --8<-- "includes/block-scope/let-inside.svg"
+
+    The search for `b` starts in the block and stops there, so line 7 prints `20`. The outer `b` is in the shadow, unchanged.
+
+=== "After the block"
+
+    --8<-- "includes/block-scope/let-after.svg"
+
+    The inner `b` is gone, so line 10 finds the outer one and prints `12`.
+
+??? example "See it in the browser debugger"
+
+    Paused on line 4, just before the inner `b` gets its value. There are two separate `b` variables: one under **Block**, with no value yet, and one under **Script** with `12`.
+
+    ![Chrome DevTools paused on line 4. The Scope panel lists b and c without values under Block, b: 12 under Script and a: 10 under Global.](./assets/shadowing/debugger-let.webp){ loading=lazy width=1700 height=926 }
 
 ### Scenario 3: Shadowing `const` with `const`
 
@@ -186,11 +213,13 @@ Outside Block c= 12
 
 Again, the inner `const c` is a separate variable confined to the block scope.
 
-<figure markdown="span">
-  ![Debugger view showing different scopes for 'const'](./assets/shadowing/shadowing-3.png)
-  <figcaption>Image illustrating Global scope for 'a', Script scope for outer 'c', Block scope for 'b' and inner 'c'
-  </figcaption>
-</figure>
+--8<-- "includes/block-scope/const-inside.svg"
+
+??? example "See it in the browser debugger"
+
+    Paused on line 8. The inner `c` is under **Block** and the outer `c` is under **Script**.
+
+    ![Chrome DevTools paused on line 8. The Scope panel lists b: 20 and c: 30 under Block, c: 12 under Script and a: 10 under Global.](./assets/shadowing/debugger-const.webp){ loading=lazy width=1600 height=952 }
 
 ## 🏛️ Does Shadowing Work the Same in Functions?
 
@@ -331,3 +360,15 @@ Inside Block 1, a =  30                     shadowing-1.js:4
 Inside Block 2, a =  30                     shadowing-1.js:7
 Outside Block, a =  20                      shadowing-1.js:10
 ```
+
+## Check your understanding
+
+An inner block declares `let x = 2` over `let x = 1`. What is x after the block?
+
+??? success "Show answer"
+    The outer binding still holds `1`. The inner binding was visible only inside the block.
+
+## Continue learning
+
+- Next lesson · [JavaScript closures](closures.md)
+- Related · [Let, const and the temporal dead zone](temporal-dead-zone.md)

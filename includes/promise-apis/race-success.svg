@@ -1,0 +1,20 @@
+<figure class="toon"><svg viewBox="0 0 360 236" role="img" aria-label="p2 finishes first, after 1 second, so Promise.race gives its value.">
+<rect class="panel" x="8" y="8" width="344" height="30" rx="15"/>
+<text class="note" x="22" y="28"></text><text class="mono" x="22" y="28">Promise.race([p1, p2, p3])</text>
+<path class="finish" d="M128 64v128"/>
+<text class="note" x="128" y="58" text-anchor="middle">1s</text>
+<text class="note" x="216" y="58" text-anchor="middle">2s</text>
+<text class="note" x="304" y="58" text-anchor="middle">3s</text>
+<text class="mono" x="8" y="86" text-anchor="start">p1</text>
+<path class="lane late run t3" d="M36 82H289"/>
+<g class="card late-head"><circle class="body" cx="304" cy="82" r="15"/><path class="line" d="M293 77q4 4 8 0M307 77q4 4 8 0M301 85h6"/></g>
+<text class="mono" x="8" y="122" text-anchor="start">p2</text>
+<path class="lane run t1" d="M36 118H113"/>
+<g class="card awake pop t1"><circle class="body" cx="128" cy="118" r="15"/><path class="face" d="M121 114v.01M135 114v.01"/><path class="line" d="M123 119q5 5 10 0"/></g>
+<text class="mono" x="8" y="158" text-anchor="start">p3</text>
+<path class="lane late run t2" d="M36 154H201"/>
+<g class="card late-head"><circle class="body" cx="216" cy="154" r="15"/><path class="line" d="M205 149q4 4 8 0M219 149q4 4 8 0M213 157h6"/></g>
+<rect class="panel" x="8" y="196" width="344" height="32" rx="10"/>
+<text class="note" x="18" y="216" text-anchor="start">done at 1s</text>
+<text class="mono said" x="342" y="216" text-anchor="end">val2</text>
+</svg></figure>

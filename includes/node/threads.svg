@@ -1,0 +1,19 @@
+<figure class="toon"><svg viewBox="0 0 360 176" role="img" aria-label="Four files are being read, one on each of the four threads. The fifth waits until a thread is free.">
+<text class="name" x="8" y="20" text-anchor="start">Thread pool</text>
+<rect class="panel" x="8" y="34" width="80" height="66" rx="10"/>
+<text class="note" x="18" y="51" text-anchor="start">thread 1</text>
+<g class="card awake"><circle class="body" cx="48" cy="74" r="15"/><path class="face" d="M41 70v.01M55 70v.01"/><path class="line" d="M43 75q5 5 10 0"/></g>
+<rect class="panel" x="96" y="34" width="80" height="66" rx="10"/>
+<text class="note" x="106" y="51" text-anchor="start">thread 2</text>
+<g class="card awake"><circle class="body" cx="136" cy="74" r="15"/><path class="face" d="M129 70v.01M143 70v.01"/><path class="line" d="M131 75q5 5 10 0"/></g>
+<rect class="panel" x="184" y="34" width="80" height="66" rx="10"/>
+<text class="note" x="194" y="51" text-anchor="start">thread 3</text>
+<g class="card awake"><circle class="body" cx="224" cy="74" r="15"/><path class="face" d="M217 70v.01M231 70v.01"/><path class="line" d="M219 75q5 5 10 0"/></g>
+<rect class="panel" x="272" y="34" width="80" height="66" rx="10"/>
+<text class="note" x="282" y="51" text-anchor="start">thread 4</text>
+<g class="card awake"><circle class="body" cx="312" cy="74" r="15"/><path class="face" d="M305 70v.01M319 70v.01"/><path class="line" d="M307 75q5 5 10 0"/></g>
+<g class="card "><circle class="body" cx="48" cy="146" r="15"/><path class="line" d="M37 141q4 4 8 0M51 141q4 4 8 0M45 149h6"/></g>
+<text class="note" x="74" y="142" text-anchor="start">file 5 waits for a free thread</text>
+<path class="line" d="M48 126v-18m-5 5l5-5 5 5"/>
+<text class="note" x="74" y="158" text-anchor="start">zzz</text>
+</svg></figure>

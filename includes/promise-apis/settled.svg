@@ -1,0 +1,22 @@
+<figure class="toon"><svg viewBox="0 0 360 200" role="img" aria-label="A pending promise becomes settled. Settled means either fulfilled or rejected.">
+<g class="card ">
+  <rect class="body" x="108" y="4" width="144" height="40" rx="12"/>
+  <path class="face" d="M125 24v.01M139 24v.01"/><path class="line" d="M128 32h8"/>
+  <text class="name" x="156" y="28">pending</text>
+</g>
+<path class="line" d="M180 48v24m-5-5l5 5 5-5"/>
+<rect class="body group" x="8" y="80" width="344" height="114" rx="14"/>
+<text class="name" x="180" y="100" text-anchor="middle">settled</text>
+<g class="card awake">
+  <rect class="body" x="20" y="112" width="156" height="66" rx="12"/>
+  <path class="face" d="M37 132v.01M51 132v.01"/><path class="line" d="M39 137q5 5 10 0"/>
+  <text class="name" x="68" y="136">fulfilled</text>
+  <g class="tag"><rect x="30" y="148" width="77" height="22" rx="6"/><text class="mono" x="36" y="163">resolve()</text></g>
+</g>
+<g class="card ">
+  <rect class="body" x="184" y="112" width="156" height="66" rx="12"/>
+  <path class="face" d="M201 132v.01M215 132v.01"/><path class="line" d="M203 142q5 -5 10 0"/>
+  <text class="name" x="232" y="136">rejected</text>
+  <g class="tag"><rect x="194" y="148" width="70" height="22" rx="6"/><text class="mono" x="200" y="163">reject()</text></g>
+</g>
+</svg></figure>

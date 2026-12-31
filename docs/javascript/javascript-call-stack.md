@@ -1,8 +1,11 @@
 ---
-icon: material/arrow-right
+title: "The JavaScript call stack"
+description: "Trace nested calls and see how JavaScript returns to a paused function."
 ---
 
-# Execution Contexts and the Call Stack
+# The JavaScript call stack { #execution-contexts-and-the-call-stack }
+
+*Background · [JavaScript execution contexts](how-javascript-works.md)*
 
 ## What happens when you run JavaScript Code?
 
@@ -34,13 +37,13 @@ Here's an explanation of how the JavaScript code is executed:
 * The entire `square` function definition is stored in memory.
 * Memory is set aside for variables `square2` and `square4` (initially `undefined`).
 
-![Memory Phase](./assets/1-memory-creation.png){ loading=lazy width=600 }
+--8<-- "includes/call-stack/step-1.svg"
 
 #### Code Execution Phase
 * The code is executed line by line.
 * `var n = 2;`: The value `2` is assigned to the variable `n`.
 
-![Memory Phase](./assets/2-code-execution.png){ loading=lazy width=600 }
+--8<-- "includes/call-stack/step-2.svg"
 
 ### 2️⃣ First Function Call: `square(n)`
 * `var square2 = square(n);`: The `square` function is called with the current value of `n` (which is `2`).
@@ -57,7 +60,7 @@ Here's an explanation of how the JavaScript code is executed:
         * `var ans = num * num;`: `ans` is calculated as `2 * 2`, which is `4`.
         * `return ans;`: The value `4` is returned from the function.
 
-![Memory Phase](./assets/3-code-execution.png){ loading=lazy width=600 }
+--8<-- "includes/call-stack/step-3.svg"
 
 * **Context Deletion:** The Function Execution Context for `square(2)` is destroyed.
 * The returned value (`4`) is assigned to the variable `square2`.
@@ -79,10 +82,12 @@ Here's an explanation of how the JavaScript code is executed:
         * `var ans = num * num;`: `ans` is calculated as `4 * 4`, which is `16`.
         * `return ans;`: The value `16` is returned.
 
-![Memory Phase](./assets/4-code-execution.png){ loading=lazy width=600 }
+--8<-- "includes/call-stack/step-4.svg"
 
 - Function context is destroyed.
 - `square4` is assigned the returned value `16`.
+
+--8<-- "includes/call-stack/step-5.svg"
 
 ### 4️⃣ End of Script
 After all lines are executed, the Global Execution Context is deleted.
@@ -121,10 +126,7 @@ var square4 = square(4);
 
 Here's how the call stack manages execution:
 
-<figure markdown="span">
-  ![Call Stack](./assets/call-stack.png){ loading=lazy }
-  <figcaption>Call Stack</figcaption>
-</figure>
+--8<-- "includes/call-stack/strip.svg"
 
 * __Global Execution Context (GEC):__
 
@@ -164,3 +166,15 @@ Here's how the call stack manages execution:
 ## Further Reading
 
 Please refer to the :octicons-link-external-16: [Asynchronous JavaScript & Event Loop](./async-js-and-event-loop.md) for more details on how the call stack interacts with asynchronous operations.
+
+## Check your understanding
+
+If A calls B and B calls C, which function returns first?
+
+??? success "Show answer"
+    C returns to B, then B returns to A. The most recent call sits on top of the stack.
+
+## Continue learning
+
+- Next lesson · [Hoisting in JavaScript](hoisting.md)
+- Related · [Function calls and local variables](function-invocation-and-variable-environment.md)

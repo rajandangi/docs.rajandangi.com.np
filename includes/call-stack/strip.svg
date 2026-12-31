@@ -1,0 +1,30 @@
+<figure class="toon"><svg viewBox="0 0 360 152" role="img" aria-label="Seven moments of the call stack: empty, the global context alone, E1 on top at line 6, global alone, E2 on top at line 7, global alone, then empty again.">
+<rect class="panel" x="4" y="6" width="46" height="122" rx="10"/>
+<text class="note" x="27" y="146" text-anchor="middle">empty</text>
+<rect class="panel" x="55" y="6" width="46" height="122" rx="10"/>
+<text class="note" x="78" y="146" text-anchor="middle">start</text>
+<g class="card awake"><circle class="body" cx="78" cy="96" r="15"/><path class="face" d="M71 92v.01M85 92v.01"/><path class="line" d="M73 97q5 5 10 0"/></g>
+<text class="note" x="78" y="123" text-anchor="middle">Global</text>
+<rect class="panel" x="106" y="6" width="46" height="122" rx="10"/>
+<text class="note" x="129" y="146" text-anchor="middle">line 6</text>
+<g class="card "><circle class="body" cx="129" cy="96" r="15"/><path class="line" d="M118 91q4 4 8 0M132 91q4 4 8 0M126 99h6"/></g>
+<text class="note" x="129" y="123" text-anchor="middle">Global</text>
+<g class="card awake"><circle class="body" cx="129" cy="34" r="15"/><path class="face" d="M122 30v.01M136 30v.01"/><path class="line" d="M124 35q5 5 10 0"/></g>
+<text class="name" x="129" y="65" text-anchor="middle">E1</text>
+<rect class="panel" x="157" y="6" width="46" height="122" rx="10"/>
+<text class="note" x="180" y="146" text-anchor="middle">return</text>
+<g class="card awake"><circle class="body" cx="180" cy="96" r="15"/><path class="face" d="M173 92v.01M187 92v.01"/><path class="line" d="M175 97q5 5 10 0"/></g>
+<text class="note" x="180" y="123" text-anchor="middle">Global</text>
+<rect class="panel" x="208" y="6" width="46" height="122" rx="10"/>
+<text class="note" x="231" y="146" text-anchor="middle">line 7</text>
+<g class="card "><circle class="body" cx="231" cy="96" r="15"/><path class="line" d="M220 91q4 4 8 0M234 91q4 4 8 0M228 99h6"/></g>
+<text class="note" x="231" y="123" text-anchor="middle">Global</text>
+<g class="card awake"><circle class="body" cx="231" cy="34" r="15"/><path class="face" d="M224 30v.01M238 30v.01"/><path class="line" d="M226 35q5 5 10 0"/></g>
+<text class="name" x="231" y="65" text-anchor="middle">E2</text>
+<rect class="panel" x="259" y="6" width="46" height="122" rx="10"/>
+<text class="note" x="282" y="146" text-anchor="middle">return</text>
+<g class="card awake"><circle class="body" cx="282" cy="96" r="15"/><path class="face" d="M275 92v.01M289 92v.01"/><path class="line" d="M277 97q5 5 10 0"/></g>
+<text class="note" x="282" y="123" text-anchor="middle">Global</text>
+<rect class="panel" x="310" y="6" width="46" height="122" rx="10"/>
+<text class="note" x="333" y="146" text-anchor="middle">end</text>
+</svg></figure>

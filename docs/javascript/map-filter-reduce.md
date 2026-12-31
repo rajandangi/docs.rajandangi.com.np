@@ -1,8 +1,11 @@
 ---
-icon: material/arrow-right
+title: "Map, filter and reduce"
+description: "Transform arrays, select items and accumulate totals with examples using user records."
 ---
 
-# Higher-Order Functions: Filter, Map, Reduce
+# Map, filter and reduce { #higher-order-functions-filter-map-reduce }
+
+*Background · [Higher-order functions](higher-order-functions.md)*
 
 JavaScript offers powerful built-in methods called **higher-order functions** that operate on arrays.
 
@@ -214,3 +217,32 @@ console.log(youngUsersAgain); // Output: [ 'John', 'Jane', 'David' ]
 ```
 
 Mastering `filter`, `map`, and `reduce` unlocks a more functional and expressive way to work with arrays in JavaScript, often leading to cleaner and more maintainable code.
+
+## Predict the output
+
+What changes if you move the filter after the map?
+
+<div class="playground" markdown>
+
+```js title="Array transformations"
+const values = [1, 2, 3, 4];
+const result = values.filter(n => n % 2 === 0).map(n => n * 2);
+console.log(result);
+```
+
+</div>
+
+??? success "Reveal the output"
+    Filtering first produces `[4, 8]`. Doubling first makes every number even, so the filter keeps all four values.
+
+## Check your understanding
+
+How would you sum the even values in `[1, 2, 4]`?
+
+??? success "Show answer"
+    Use `[1, 2, 4].filter(n => n % 2 === 0).reduce((sum, n) => sum + n, 0)`. The result is `6`.
+
+## Continue learning
+
+- Next lesson · [Call, apply and bind](call-apply-bind.md)
+- Related · [Props and lists in React](../react/talk-is-cheap-show-me-the-code.md)

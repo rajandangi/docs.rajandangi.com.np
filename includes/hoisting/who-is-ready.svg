@@ -1,0 +1,23 @@
+<figure class="toon"><svg viewBox="0 0 360 236" role="img" aria-label="Before line 1 runs, a function declaration already holds its function. An arrow function and a function expression in a var are both undefined.">
+<g class="card awake">
+  <rect class="body" x="8" y="8" width="222" height="66" rx="12"/>
+  <path class="face" d="M25 28v.01M39 28v.01"/><path class="line" d="M27 33q5 5 10 0"/>
+  <text class="name" x="56" y="32">Function declaration</text>
+  <g class="tag new"><rect x="18" y="44" width="91" height="22" rx="6"/><text class="mono" x="24" y="59">getName: fn</text></g>
+</g>
+<g class="bubble in-1 "><path d="M256 25h86a10 10 0 0 1 10 10v12a10 10 0 0 1-10 10h-86a10 10 0 0 1-10-10l-9-6 9-6a10 10 0 0 1 10-10z"/><text x="299" y="45" text-anchor="middle">Call me!</text></g>
+<g class="card ">
+  <rect class="body" x="8" y="82" width="222" height="66" rx="12"/>
+  <path class="line" d="M21 101q4 4 8 0M35 101q4 4 8 0M29 109h6"/>
+  <text class="name" x="56" y="106">Arrow function</text>
+  <g class="tag"><rect x="18" y="118" width="142" height="22" rx="6"/><text class="mono" x="24" y="133">getName: undefined</text></g>
+</g>
+<g class="bubble in-2 "><path d="M256 99h86a10 10 0 0 1 10 10v12a10 10 0 0 1-10 10h-86a10 10 0 0 1-10-10l-9-6 9-6a10 10 0 0 1 10-10z"/><text x="299" y="119" text-anchor="middle">Not yet!</text></g>
+<g class="card ">
+  <rect class="body" x="8" y="156" width="222" height="66" rx="12"/>
+  <path class="line" d="M21 175q4 4 8 0M35 175q4 4 8 0M29 183h6"/>
+  <text class="name" x="56" y="180">Function expression</text>
+  <g class="tag"><rect x="18" y="192" width="142" height="22" rx="6"/><text class="mono" x="24" y="207">getName: undefined</text></g>
+</g>
+<g class="bubble in-3 "><path d="M256 173h86a10 10 0 0 1 10 10v12a10 10 0 0 1-10 10h-86a10 10 0 0 1-10-10l-9-6 9-6a10 10 0 0 1 10-10z"/><text x="299" y="193" text-anchor="middle">Not yet!</text></g>
+</svg></figure>

@@ -1,0 +1,34 @@
+<figure class="toon"><svg viewBox="0 0 360 206" role="img" aria-label="Process 1 uses number 3 for file 1. Process 2 uses number 3 for file 2 and number 4 for file 1. The numbers belong to each process, and both can lead to the same file.">
+<rect class="body group" x="4" y="4" width="104" height="82" rx="14"/>
+<text class="name" x="56.0" y="24" text-anchor="middle">Process 1</text>
+<g class="tag"><rect x="14" y="34" width="19" height="22" rx="6"/><text class="mono" x="20" y="49">0</text></g>
+<g class="tag"><rect x="37" y="34" width="19" height="22" rx="6"/><text class="mono" x="43" y="49">1</text></g>
+<g class="tag"><rect x="60" y="34" width="19" height="22" rx="6"/><text class="mono" x="66" y="49">2</text></g>
+<g class="tag new"><rect x="14" y="60" width="19" height="22" rx="6"/><text class="mono" x="20" y="75">3</text></g>
+<rect class="body group" x="4" y="96" width="104" height="106" rx="14"/>
+<text class="name" x="56.0" y="116" text-anchor="middle">Process 2</text>
+<g class="tag"><rect x="14" y="126" width="19" height="22" rx="6"/><text class="mono" x="20" y="141">0</text></g>
+<g class="tag"><rect x="37" y="126" width="19" height="22" rx="6"/><text class="mono" x="43" y="141">1</text></g>
+<g class="tag"><rect x="60" y="126" width="19" height="22" rx="6"/><text class="mono" x="66" y="141">2</text></g>
+<g class="tag new"><rect x="14" y="152" width="19" height="22" rx="6"/><text class="mono" x="20" y="167">3</text></g>
+<g class="tag new"><rect x="14" y="176" width="19" height="22" rx="6"/><text class="mono" x="20" y="191">4</text></g>
+<text class="name" x="180" y="20" text-anchor="middle">Open files</text>
+<text class="name" x="306" y="20" text-anchor="middle">On disk</text>
+<rect class="panel" x="138" y="44" width="84" height="40" rx="10"/>
+<text class="note" x="180" y="61" text-anchor="middle">opening A</text>
+<text class="note" x="180" y="76" text-anchor="middle">mode, offset</text>
+<rect class="panel" x="138" y="100" width="84" height="40" rx="10"/>
+<text class="note" x="180" y="117" text-anchor="middle">opening B</text>
+<text class="note" x="180" y="132" text-anchor="middle">mode, offset</text>
+<rect class="panel" x="138" y="156" width="84" height="40" rx="10"/>
+<text class="note" x="180" y="173" text-anchor="middle">opening C</text>
+<text class="note" x="180" y="188" text-anchor="middle">mode, offset</text>
+<g class="card awake"><rect class="body" x="258" y="66" width="98" height="48" rx="12"/><path class="face" d="M270 86v.01M284 86v.01"/><path class="line" d="M272 91q5 5 10 0"/><text class="name" x="296" y="95">File 1</text></g>
+<g class="card awake"><rect class="body" x="258" y="138" width="98" height="48" rx="12"/><path class="face" d="M270 158v.01M284 158v.01"/><path class="line" d="M272 163q5 5 10 0"/><text class="name" x="296" y="167">File 2</text></g>
+<path class="line" d="M38 71C80 71 100 64 132 64m-5-5l5 5-5 5"/>
+<path class="line" d="M38 163C80 163 100 120 132 120m-5-5l5 5-5 5"/>
+<path class="line" d="M38 187C80 187 100 176 132 176m-5-5l5 5-5 5"/>
+<path class="line" d="M226 64C240 64 238 82 252 82m-5-5l5 5-5 5"/>
+<path class="line" d="M226 120C240 120 238 162 252 162m-5-5l5 5-5 5"/>
+<path class="line" d="M226 176C246 176 232 100 252 98m-5-5l5 5-5 5"/>
+</svg></figure>

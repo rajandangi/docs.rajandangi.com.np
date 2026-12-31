@@ -1,0 +1,31 @@
+<figure class="toon"><svg viewBox="0 0 360 304" role="img" aria-label="Your code runs in V8. Bindings pass slow work to libuv. Its event loop sends file work to the thread pool and network work to the system. Finished work waits in the callback queue until the event loop picks it up.">
+<g class="card "><rect class="body" x="4" y="4" width="112" height="44" rx="12"/><path class="face" d="M16 22v.01M30 22v.01"/><path class="line" d="M18 27q5 5 10 0"/><text class="name" x="42" y="31">Your code</text></g>
+<path class="line" d="M118 26h10m-5-5l5 5-5 5"/>
+<g class="card "><rect class="body" x="132" y="4" width="80" height="44" rx="12"/><path class="face" d="M144 22v.01M158 22v.01"/><path class="line" d="M146 27q5 5 10 0"/><text class="name" x="170" y="31">V8</text></g>
+<path class="line" d="M214 26h10m-5-5l5 5-5 5"/>
+<g class="card "><rect class="body" x="228" y="4" width="124" height="44" rx="12"/><path class="face" d="M240 22v.01M254 22v.01"/><path class="line" d="M242 27q5 5 10 0"/><text class="name" x="266" y="31">Bindings</text></g>
+<path class="line" d="M290 50v16m-5-5l5 5 5-5"/>
+<rect class="body group" x="4" y="72" width="352" height="228" rx="14"/>
+<text class="name" x="180.0" y="92" text-anchor="middle">libuv</text>
+<g class="card awake"><rect class="body" x="180" y="102" width="164" height="44" rx="22"/><path class="line" d="M193 124a10 10 0 0 1 17-7m3-5v6h-6M213 124a10 10 0 0 1-17 7m-3 5v-6h6"/><text class="name" x="224" y="121">Event loop</text><text class="note" x="224" y="136">the dispatcher</text></g>
+<rect class="panel" x="16" y="102" width="142" height="44" rx="10"/>
+<text class="note" x="26" y="119" text-anchor="start">Callback queue</text>
+<rect class="blob" x="26" y="124" width="16" height="16" rx="4"/>
+<rect class="blob" x="48" y="124" width="16" height="16" rx="4"/>
+<rect class="blob" x="70" y="124" width="16" height="16" rx="4"/>
+<path class="line" d="M160 124h14m-5-5l5 5-5 5"/>
+<path class="line" d="M230 150C230 170 96 160 96 180m-5-5l5 5 5-5"/>
+<path class="line" d="M286 150v30m-5-5l5 5 5-5"/>
+<rect class="panel" x="16" y="186" width="176" height="72" rx="10"/>
+<text class="note" x="26" y="203" text-anchor="start">Thread pool</text>
+<g class="card awake"><circle class="body" cx="38" cy="228" r="15"/><path class="face" d="M31 224v.01M45 224v.01"/><path class="line" d="M33 229q5 5 10 0"/></g>
+<g class="card awake"><circle class="body" cx="74" cy="228" r="15"/><path class="face" d="M67 224v.01M81 224v.01"/><path class="line" d="M69 229q5 5 10 0"/></g>
+<g class="card awake"><circle class="body" cx="110" cy="228" r="15"/><path class="face" d="M103 224v.01M117 224v.01"/><path class="line" d="M105 229q5 5 10 0"/></g>
+<g class="card awake"><circle class="body" cx="146" cy="228" r="15"/><path class="face" d="M139 224v.01M153 224v.01"/><path class="line" d="M141 229q5 5 10 0"/></g>
+<text class="note" x="16" y="280" text-anchor="start">files, crypto, dns.lookup</text>
+<rect class="panel" x="204" y="186" width="140" height="72" rx="10"/>
+<text class="note" x="214" y="203" text-anchor="start">System kernel</text>
+<g class="card awake"><circle class="body" cx="232" cy="228" r="15"/><path class="face" d="M225 224v.01M239 224v.01"/><path class="line" d="M227 229q5 5 10 0"/></g>
+<text class="note" x="254" y="232" text-anchor="start">sockets</text>
+<text class="note" x="204" y="280" text-anchor="start">network</text>
+</svg></figure>

@@ -1,3 +1,7 @@
+---
+description: Point out an unclear explanation, typo or incorrect code example in a lesson.
+---
+
 # Reporting a Documentation Issue
 
 If you notice any errors, inconsistencies, or areas for improvement in our documentation, please follow these steps to help us address the issue effectively.

@@ -1,8 +1,11 @@
 ---
-icon: material/arrow-right
+title: "Creating an HTTP server with Node.js"
+description: "Listen on a local port and send different HTTP responses for different request paths."
 ---
 
-# Creating a Server
+# Creating an HTTP server with Node.js { #creating-a-server }
+
+*Background · [CommonJS and ES modules](commonjs-and-es-modules.md)*
 
 ## What is a Server :question:
 
@@ -41,7 +44,7 @@ When you create an HTTP server in Node.js, you’re building an application that
 
 ## Client-Server Architecture
 
-![Client-Server Architecture](./assets/client-server-architecture.png)
+--8<-- "includes/node/client-server.svg"
 
 The term "client" refers to someone accessing a server. Imagine a user sitting at a computer wanting to access a file from a server. For this, the client needs to open a socket connection (not to be confused with WebSocket). Every client has an IP address, and every server has an IP address as well. The client could be a web browser.
 
@@ -84,7 +87,7 @@ Yes, you can create multiple HTTP servers.
 
 Now, suppose a user is sending a request. How do we know which server it should go to?
 
-When I mention creating an HTTP server, it means we are setting up two different Node.js applications. The distinction between these servers is defined by a {++port++}, which is a 4-digit number (e.g., port `3000`).
+Two applications can listen on different TCP ports at the same IP address. Port numbers range from `0` to `65535`. Passing `0` to `server.listen` asks the operating system to choose an available port.
 
 For example, suppose an HTTP server with IP address `102.209.1.3` is running on port `3000`. This combination of IP address and port number (`102.209.1.3:3000`) indicates which specific HTTP server the request should be routed to.
 
@@ -131,15 +134,13 @@ This distributed approach helps large companies manage massive amounts of data a
 
 ## Socket vs WebSockets
 
-When a user makes a request to a website, a socket connection is established between the client and the server. This connection is typically used for a single request-response cycle: the client sends a request, the server processes it, sends back the response, and then the socket is closed. This process involves opening a new connection for each request.
-
-On the other hand, WebSockets introduce a more efficient method by allowing the connection to remain open. This means that after the initial connection is established, it stays active, allowing for continuous communication between the client and server. Both the client and server can send and receive data at any time without the need to re-establish the connection. This persistent connection is ideal for real-time applications, where continuous interaction is required, such as in chat applications, online gaming, or live updates.
+A socket is an endpoint for communication. HTTP can reuse connections across requests. A WebSocket connection allows either side to send messages independently, which is useful for chat and live updates.
 
 ## Creating a Server
 
 Now, I want to handle different responses for the URL `localhost:3000/getsecretdata`.
 
-Here's how you can create a basic HTTP server in Node.js to achieve this:
+Save the code as `server.cjs`, run `node server.cjs`, then visit `http://localhost:3000/getsecretdata`. Press Ctrl+C to stop the server.
 
 ```javascript linenums="1"
 const http = require('http');
@@ -174,3 +175,15 @@ In this example:
 This is a fundamental way to create a server. For more complex applications, frameworks can simplify this process.
 
 We use [Express](https://expressjs.com/) to create a server. [Express](https://expressjs.com/) is a framework built on top of Node.js that makes our lives easier.
+
+## Check your understanding
+
+What should an unknown path return in a server with a fixed set of routes?
+
+??? success "Show answer"
+    Set `res.statusCode = 404` before ending the response.
+
+## Continue learning
+
+- Related · [Callback functions](../javascript/callback-functions.md)
+- All lessons · [Node.js learning path](index.md)

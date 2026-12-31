@@ -1,30 +1,28 @@
 ---
-icon: material/arrow-right
+title: "JSX and function components"
+description: "Compare JSX with createElement and compose a view from smaller components."
 ---
 
-# 03 - Laying the foundation
+# JSX and function components { #03-laying-the-foundation }
 
-## React Element Creation: Two Approaches
-A comparison of creating React elements using the traditional `React.createElement` method versus JSX syntax.
+*03 - Laying the foundation*
 
-### React.createElement approach:
-1. React.createElement call
-2. Creates ReactElement (JS object)
-3. Converts to HTML Element
-4. Places in DOM
+## React elements and JSX
+
+Use the [Parcel setup](ignition.md). Both examples describe the same heading. Choose one, then use `createRoot(document.getElementById("root")).render(heading)` with `createRoot` imported from `react-dom/client`.
+
+### With createElement
 
 ```javascript
-const heading = React.createElement('h1', {id: 'heading'}, 'My First React Element!');
+import React from "react";
+const heading = React.createElement("h1", { id: "heading" }, "My First React Element!");
 ```
 
-### JSX approach:
-1. Write JSX
-2. [Babel](https://babeljs.io) transpiles to React.createElement
-3. Creates ReactElement (JS object)
-4. Converts to HTML Element
-5. Places in DOM
+### With JSX
 
-```javascript
+The build tool transforms JSX into JavaScript calls that create React elements. The automatic JSX runtime handles the imports for those calls.
+
+```jsx
 const heading = <h1 id="heading">My First React Element!</h1>;
 ```
 
@@ -227,3 +225,15 @@ The `type` attribute in the `<script>` tag:
     // TypeScript code here
 </script>
 ```
+
+## Check your understanding
+
+Why does a custom JSX component start with a capital letter?
+
+??? success "Show answer"
+    JSX treats a lowercase tag as a platform element and an uppercase name as a component reference.
+
+## Continue learning
+
+- Next lesson · [Props and lists in React](talk-is-cheap-show-me-the-code.md)
+- Related · [First-class functions](../javascript/first-class-functions.md)

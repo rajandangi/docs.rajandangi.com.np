@@ -1,0 +1,14 @@
+<figure class="toon"><svg viewBox="0 0 360 142" role="img" aria-label="Line 1 runs, and n becomes 2.">
+<rect class="panel" x="8" y="8" width="344" height="30" rx="15"/>
+<text class="note" x="22" y="28">line 1</text><text class="mono" x="72" y="28">var n = 2;</text>
+<g class="card awake">
+  <rect class="body" x="8" y="46" width="344" height="92" rx="12"/>
+  <path class="face" d="M25 66v.01M39 66v.01"/><path class="line" d="M27 71q5 5 10 0"/>
+  <text class="name" x="56" y="70">Global context</text>
+  <text class="note" x="340" y="70" text-anchor="end">running</text>
+  <g class="tag new"><rect x="18" y="82" width="41" height="22" rx="6"/><text class="mono" x="24" y="97">n: 2</text></g>
+  <g class="tag"><rect x="63" y="82" width="84" height="22" rx="6"/><text class="mono" x="69" y="97">square: fn</text></g>
+  <g class="tag"><rect x="18" y="108" width="142" height="22" rx="6"/><text class="mono" x="24" y="123">square2: undefined</text></g>
+  <g class="tag"><rect x="164" y="108" width="142" height="22" rx="6"/><text class="mono" x="170" y="123">square4: undefined</text></g>
+</g>
+</svg></figure>

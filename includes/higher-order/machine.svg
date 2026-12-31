@@ -1,0 +1,24 @@
+<figure class="toon"><svg viewBox="0 0 360 214" role="img" aria-label="calculate walks through the list 3, 1, 2, 4. You give it the function diameter, and out comes 6, 2, 4, 8. Swap in area or circumference and the machine stays the same.">
+<text class="note" x="8" y="20" text-anchor="start">pick a function</text>
+<g class="tag ghost"><rect x="108" y="5" width="41" height="22" rx="6"/><text class="mono" x="114" y="20">area</text></g>
+<g class="tag ghost"><rect x="153" y="5" width="106" height="22" rx="6"/><text class="mono" x="159" y="20">circumference</text></g>
+<g class="tag new"><rect x="108" y="33" width="70" height="22" rx="6"/><text class="mono" x="114" y="48">diameter</text></g>
+<path class="line" d="M150 58v18m-5-5l5 5 5-5"/>
+<g class="card awake">
+  <rect class="body" x="80" y="82" width="200" height="66" rx="12"/>
+  <path class="face" d="M97 102v.01M111 102v.01"/><path class="line" d="M99 107q5 5 10 0"/>
+  <text class="name" x="128" y="106">calculate()</text>
+  <g class="tag"><rect x="90" y="118" width="134" height="22" rx="6"/><text class="mono" x="96" y="133">logicFn: diameter</text></g>
+</g>
+<g class="tag"><rect x="8" y="176" width="19" height="22" rx="6"/><text class="mono" x="14" y="191">3</text></g>
+<g class="tag"><rect x="31" y="176" width="19" height="22" rx="6"/><text class="mono" x="37" y="191">1</text></g>
+<g class="tag"><rect x="54" y="176" width="19" height="22" rx="6"/><text class="mono" x="60" y="191">2</text></g>
+<g class="tag"><rect x="77" y="176" width="19" height="22" rx="6"/><text class="mono" x="83" y="191">4</text></g>
+<path class="line" d="M54 170v-34q0-12 12-12h8m-5-5l5 5-5 5"/>
+<path class="line" d="M284 124h10q12 0 12 12v32m-5-5l5 5 5-5"/>
+<g class="tag new"><rect x="256" y="176" width="19" height="22" rx="6"/><text class="mono" x="262" y="191">6</text></g>
+<g class="tag new"><rect x="279" y="176" width="19" height="22" rx="6"/><text class="mono" x="285" y="191">2</text></g>
+<g class="tag new"><rect x="302" y="176" width="19" height="22" rx="6"/><text class="mono" x="308" y="191">4</text></g>
+<g class="tag new"><rect x="325" y="176" width="19" height="22" rx="6"/><text class="mono" x="331" y="191">8</text></g>
+<text class="note" x="180" y="192" text-anchor="middle">one item at a time</text>
+</svg></figure>

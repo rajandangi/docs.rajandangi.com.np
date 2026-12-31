@@ -1,0 +1,11 @@
+<figure class="toon"><svg viewBox="0 0 360 100" role="img" aria-label="The page shows a skeleton at once. It fetches the data and then fills the skeleton in.">
+<g class="card awake"><rect class="body" x="4" y="4" width="104" height="48" rx="12"/><path class="face" d="M16 24v.01M30 24v.01"/><path class="line" d="M18 29q5 5 10 0"/><text class="name" x="42" y="25">Page</text><text class="note" x="42" y="42">skeleton</text></g>
+<path class="line" d="M110 28h14m-5-5l5 5-5 5"/>
+<g class="card "><rect class="body" x="129" y="4" width="104" height="48" rx="12"/><path class="face" d="M141 24v.01M155 24v.01"/><path class="line" d="M143 29q5 5 10 0"/><text class="name" x="167" y="25">Fetch</text><text class="note" x="167" y="42">data</text></g>
+<path class="line" d="M235 28h14m-5-5l5 5-5 5"/>
+<g class="card awake"><rect class="body" x="254" y="4" width="102" height="48" rx="12"/><path class="face" d="M266 24v.01M280 24v.01"/><path class="line" d="M268 29q5 5 10 0"/><text class="name" x="292" y="25">Show</text><text class="note" x="292" y="42">the page</text></g>
+<path class="lane soft" d="M12 74H244"/>
+<path class="lane" d="M262 74H348"/>
+<text class="note" x="128" y="92" text-anchor="middle">skeleton</text>
+<text class="note" x="305" y="92" text-anchor="middle">content</text>
+</svg></figure>

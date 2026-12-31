@@ -1,0 +1,9 @@
+<figure class="toon"><svg viewBox="0 0 360 112" role="img" aria-label="The closure holds the variable a. When line 6 changes a from 7 to 100, the closure sees 100.">
+<g class="card "><path class="line" d="M49 17c0-12 24-12 24 0"/><rect class="body" x="8" y="16" width="106" height="64" rx="16"/><path class="line" d="M10 40q51 10 102 0"/><text class="note" x="61" y="34" text-anchor="middle">y's closure</text><g class="tag"><rect x="40" y="50" width="41" height="22" rx="6"/><text class="mono" x="46" y="65">a: 7</text></g></g>
+<text class="mono" x="180" y="42" text-anchor="middle">a = 100;</text>
+<text class="note" x="180" y="74" text-anchor="middle">line 6</text>
+<path class="line" d="M126 54h106m-5-5l5 5-5 5"/>
+<g class="card awake"><path class="line" d="M287 17c0-12 24-12 24 0"/><rect class="body" x="246" y="16" width="106" height="64" rx="16"/><path class="line" d="M248 40q51 10 102 0"/><text class="note" x="299" y="34" text-anchor="middle">y's closure</text><g class="tag new"><rect x="271" y="50" width="55" height="22" rx="6"/><text class="mono" x="277" y="65">a: 100</text></g></g>
+<text class="note" x="61" y="102" text-anchor="middle">y is created</text>
+<text class="note" x="299" y="102" text-anchor="middle">z() runs</text>
+</svg></figure>

@@ -1,8 +1,11 @@
 ---
-icon: material/arrow-right
+title: "How Node.js loads modules"
+description: "Inspect the CommonJS wrapper, local scope and the cache used by require."
 ---
 
-# Diving into Node.js Modules
+# How Node.js loads modules { #diving-into-nodejs-modules }
+
+*Background · [CommonJS and ES modules](commonjs-and-es-modules.md)*
 
 In this section, we'll explore how Node.js modules work behind the scenes. We'll examine how modules are loaded, how Node.js handles multiple modules, and take a deep dive into the `module.exports` and `require` functions.
 
@@ -142,3 +145,15 @@ Node.js is open-source, and its codebase reveals how these mechanisms are implem
 ## Further Reading
 
 - [NodeJS: Ever Wondered How ‘require()’ works](https://medium.com/@nlfernando11/nodejs-ever-wondered-how-require-works-9aedf0c52128)
+
+## Check your understanding
+
+What happens when two calls to require resolve to the same cached module?
+
+??? success "Show answer"
+    They receive the cached exports. The module body usually runs once.
+
+## Continue learning
+
+- Next lesson · [libuv and asynchronous I/O](libuv-and-async-io.md)
+- Related · [Lexical scope and the scope chain](../javascript/scope-chain-scope-lexical-environment.md)

@@ -1,15 +1,20 @@
 ---
-icon: material/arrow-right
+title: "Redux Toolkit and store management"
+description: "Configure a store, write a slice and connect React components to Redux."
 ---
 
-# 12 - Let's Build Our Store
+# Redux Toolkit and store management { #12-lets-build-our-store }
+
+*12 - Let's Build Our Store*
+
+*Background · [State management and the Context API](data-is-the-new-oil.md)*
 
 ## 💡 What is Redux?
 
 Redux is a **JavaScript library** for managing and centralizing an application's state. The **state** represents the data that determines how a user interface (UI) looks and behaves at any given time. Centralizing the state means storing all of the application's state in a single location, typically called the **Store**, which makes it easier to manage, debug, and maintain. By using Redux, developers can ensure that the state remains consistent and predictable across the entire application, even as it grows in complexity.
 
 
-![ReduxDataFlowDiagram](assets/ReduxDataFlowDiagram.gif)
+--8<-- "includes/react/redux-flow.svg"
 
 !!! abstract "Key Concepts"
     - **State:** Data that controls how the UI looks and behaves.
@@ -37,7 +42,7 @@ To understand Redux in action, let's consider a food ordering application.
 
 ### 🖼 Diagram Representation
 
-![ReduxDataFlowDiagram](assets/Redux-in-foodie-app.png)
+--8<-- "includes/react/redux-cart.svg"
 
 ### 🔄 Step-by-Step Breakdown
 
@@ -372,3 +377,15 @@ Managing state in Redux has evolved over time. Here's how it has changed:
 8. **Faster Development**: Reduced setup time
 
 Redux Toolkit streamlines Redux development by providing essential tools and simplifying common tasks, making it an excellent choice for both new projects and existing applications.
+
+## Check your understanding
+
+How does a component request a change to a slice?
+
+??? success "Show answer"
+    Dispatch an action created by the slice. Its reducer describes how the state changes.
+
+## Continue learning
+
+- Next lesson · [React testing with Jest and Testing Library](time-for-test.md)
+- Related · [Map, filter and reduce](../javascript/map-filter-reduce.md)

@@ -1,0 +1,20 @@
+<figure class="toon"><svg viewBox="0 0 360 240" role="img" aria-label="After the block, b and c are gone. a is still in the global scope. Asking for b throws a ReferenceError.">
+<rect class="panel" x="8" y="8" width="344" height="30" rx="15"/>
+<text class="note" x="22" y="28">line 11</text><text class="mono" x="79" y="28">console.log(b);</text>
+<g class="card awake">
+  <rect class="body" x="8" y="48" width="344" height="156" rx="12"/>
+  <path class="face" d="M25 68v.01M39 68v.01"/><path class="line" d="M28 76h8"/>
+  <text class="name" x="56" y="72">Global</text>
+  <text class="note" x="340" y="72" text-anchor="end">running</text>
+  <g class="tag"><rect x="18" y="84" width="48" height="22" rx="6"/><text class="mono" x="24" y="99">a: 10</text></g>
+</g>
+<g class="card gone">
+  <rect class="body" x="28" y="118" width="304" height="74" rx="12"/>
+  <path class="face" d="M45 138v.01M59 138v.01"/><path class="line" d="M47 143q5 5 10 0"/>
+  <text class="name" x="76" y="142">Block</text>
+  <text class="note" x="320" y="142" text-anchor="end">gone</text>
+  <g class="tag"><rect x="38" y="154" width="48" height="22" rx="6"/><text class="mono" x="44" y="169">b: 20</text></g>
+  <g class="tag"><rect x="90" y="154" width="48" height="22" rx="6"/><text class="mono" x="96" y="169">c: 30</text></g>
+</g>
+<text class="mono oops" x="180" y="228" text-anchor="middle">ReferenceError: b is not defined</text>
+</svg></figure>

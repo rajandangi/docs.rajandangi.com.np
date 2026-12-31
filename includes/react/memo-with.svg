@@ -1,0 +1,7 @@
+<figure class="toon"><svg viewBox="0 0 360 64" role="img" aria-label="With useMemo, toggling the theme reuses the saved prime number, and the page is fast.">
+<g class="card "><rect class="body" x="4" y="8" width="98" height="48" rx="12"/><path class="face" d="M16 28v.01M30 28v.01"/><path class="line" d="M18 33q5 5 10 0"/><text class="name" x="42" y="29">Theme</text><text class="note" x="42" y="46">toggled</text></g>
+<path class="line" d="M104 32h10m-5-5l5 5-5 5"/>
+<g class="card awake"><rect class="body" x="118" y="8" width="124" height="48" rx="12"/><path class="line" d="M126 27q4 4 8 0M140 27q4 4 8 0M134 35h6"/><text class="name" x="156" y="29">Prime</text><text class="note" x="156" y="46">saved: reuse</text></g>
+<path class="line" d="M244 32h10m-5-5l5 5-5 5"/>
+<g class="card awake"><rect class="body" x="258" y="8" width="98" height="48" rx="12"/><path class="face" d="M270 28v.01M284 28v.01"/><path class="line" d="M272 33q5 5 10 0"/><text class="name" x="296" y="29">Page</text><text class="note" x="296" y="46">fast</text></g>
+</svg></figure>

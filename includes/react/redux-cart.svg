@@ -1,0 +1,27 @@
+<figure class="toon"><svg viewBox="0 0 360 250" role="img" aria-label="Clicking Add dispatches the action addItem. The cart reducer adds the item to the cart slice in the store. A selector reads the cart, and the count on the page goes from 3 to 4.">
+<rect class="body group" x="4" y="4" width="144" height="242" rx="14"/>
+<text class="name" x="76.0" y="24" text-anchor="middle">Foodie</text>
+<g class="card awake"><rect class="body" x="14" y="32" width="124" height="48" rx="12"/><path class="face" d="M26 52v.01M40 52v.01"/><path class="line" d="M28 57q5 5 10 0"/><text class="name" x="52" y="53">Cart: 4</text><text class="note" x="52" y="70">was 3</text></g>
+<rect class="panel" x="14" y="96" width="124" height="40" rx="10"/>
+<text class="note" x="24" y="121" text-anchor="start">Pizza</text>
+<g class="tag new"><rect x="88" y="105" width="34" height="22" rx="6"/><text class="mono" x="94" y="120">Add</text></g>
+<rect class="panel" x="14" y="144" width="124" height="40" rx="10"/>
+<text class="note" x="24" y="169" text-anchor="start">Momo</text>
+<g class="tag"><rect x="88" y="153" width="34" height="22" rx="6"/><text class="mono" x="94" y="168">Add</text></g>
+<rect class="panel" x="14" y="192" width="124" height="40" rx="10"/>
+<text class="note" x="24" y="217" text-anchor="start">Pasta</text>
+<g class="tag"><rect x="88" y="201" width="34" height="22" rx="6"/><text class="mono" x="94" y="216">Add</text></g>
+<rect class="body group" x="236" y="4" width="120" height="242" rx="14"/>
+<text class="name" x="296.0" y="24" text-anchor="middle">Store</text>
+<g class="card awake"><rect class="body" x="246" y="32" width="100" height="48" rx="12"/><path class="face" d="M258 52v.01M272 52v.01"/><path class="line" d="M260 57q5 5 10 0"/><text class="name" x="284" y="53">Cart</text><text class="note" x="284" y="70">4 items</text></g>
+<g class="card "><rect class="body" x="246" y="96" width="100" height="48" rx="12"/><path class="line" d="M254 115q4 4 8 0M268 115q4 4 8 0M262 123h6"/><text class="name" x="284" y="125">User</text></g>
+<g class="card "><rect class="body" x="246" y="152" width="100" height="48" rx="12"/><path class="line" d="M254 171q4 4 8 0M268 171q4 4 8 0M262 179h6"/><text class="name" x="284" y="181">Other</text></g>
+<g class="tag new"><rect x="158" y="105" width="62" height="22" rx="6"/><text class="mono" x="164" y="120">addItem</text></g>
+<path class="line" d="M136 116h16m-5-5l5 5-5 5"/>
+<path class="line" d="M190 134v14m-5-5l5 5 5-5"/>
+<rect class="panel" x="156" y="152" width="70" height="32" rx="10"/>
+<path class="line" d="M226 168C244 168 226 66 242 66m-5-4l5 4-5 4"/>
+<path class="line" d="M242 48H144m5-5l-5 5 5 5"/>
+<text class="note" x="192" y="38" text-anchor="middle">selector</text>
+<text class="note" x="191" y="172" text-anchor="middle">reducer</text>
+</svg></figure>

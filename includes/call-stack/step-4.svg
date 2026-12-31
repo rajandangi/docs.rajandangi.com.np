@@ -1,0 +1,24 @@
+<figure class="toon"><svg viewBox="0 0 360 236" role="img" aria-label="Line 9 calls square with 4. In its own context, num is 4 and ans is 16. square2 is already 4.">
+<rect class="panel" x="8" y="8" width="344" height="30" rx="15"/>
+<text class="note" x="22" y="28">line 9</text><text class="mono" x="72" y="28">square(4)</text>
+<g class="card awake drop">
+  <rect class="body" x="8" y="54" width="222" height="66" rx="12"/>
+  <path class="face" d="M25 74v.01M39 74v.01"/><path class="line" d="M27 79q5 5 10 0"/>
+  <text class="name" x="56" y="78">square(4)</text>
+  <text class="note" x="218" y="78" text-anchor="end">running</text>
+  <g class="tag"><rect x="18" y="90" width="55" height="22" rx="6"/><text class="mono" x="24" y="105">num: 4</text></g>
+  <g class="tag new"><rect x="77" y="90" width="62" height="22" rx="6"/><text class="mono" x="83" y="105">ans: 16</text></g>
+</g>
+<g class="bubble in-2 yes"><path d="M256 79h86a10 10 0 0 1 10 10v12a10 10 0 0 1-10 10h-86a10 10 0 0 1-10-10l-9-6 9-6a10 10 0 0 1 10-10z"/><text x="299" y="99" text-anchor="middle">return 16</text></g>
+<g class="card ">
+  <rect class="body" x="8" y="130" width="344" height="92" rx="12"/>
+  <path class="line" d="M21 149q4 4 8 0M35 149q4 4 8 0M29 157h6"/>
+  <text class="name" x="56" y="154">Global context</text>
+  <text class="note" x="340" y="154" text-anchor="end">zzz</text>
+  <g class="tag"><rect x="18" y="166" width="41" height="22" rx="6"/><text class="mono" x="24" y="181">n: 2</text></g>
+  <g class="tag"><rect x="63" y="166" width="84" height="22" rx="6"/><text class="mono" x="69" y="181">square: fn</text></g>
+  <g class="tag"><rect x="18" y="192" width="84" height="22" rx="6"/><text class="mono" x="24" y="207">square2: 4</text></g>
+  <g class="tag"><rect x="106" y="192" width="142" height="22" rx="6"/><text class="mono" x="112" y="207">square4: undefined</text></g>
+</g>
+<path class="line" d="M4 230h352"/>
+</svg></figure>

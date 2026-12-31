@@ -1,5 +1,4 @@
 ---
-icon: material/arrow-right
 slug: download-protected-pdf-from-google-drive
 date: 2025-03-07
 authors:

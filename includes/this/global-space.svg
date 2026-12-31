@@ -1,0 +1,16 @@
+<figure class="toon"><svg viewBox="0 0 360 188" role="img" aria-label="y and z belong to window. x is inside z, so nothing outside z can see it.">
+<g class="card awake">
+  <rect class="body" x="8" y="8" width="344" height="172" rx="12"/>
+  <path class="face" d="M25 28v.01M39 28v.01"/><path class="line" d="M27 33q5 5 10 0"/>
+  <text class="name" x="56" y="32">window</text>
+  <g class="tag new"><rect x="18" y="44" width="48" height="22" rx="6"/><text class="mono" x="24" y="59">y: 10</text></g>
+  <g class="tag"><rect x="70" y="44" width="48" height="22" rx="6"/><text class="mono" x="76" y="59">z: fn</text></g>
+</g>
+<g class="card ">
+  <rect class="body" x="28" y="88" width="304" height="74" rx="12"/>
+  <path class="line" d="M41 107q4 4 8 0M55 107q4 4 8 0M49 115h6"/>
+  <text class="name" x="76" y="112">z()</text>
+  <text class="note" x="320" y="112" text-anchor="end">never called</text>
+  <g class="tag ghost"><rect x="38" y="124" width="48" height="22" rx="6"/><text class="mono" x="44" y="139">x: 20</text></g>
+</g>
+</svg></figure>

@@ -1,3 +1,7 @@
+---
+description: Report a website bug with steps to reproduce it and details about your browser.
+---
+
 # Reporting a Bug
 
 If you encounter an issue or unexpected behavior in the documentation or the website, please follow these steps to help us resolve the problem efficiently.

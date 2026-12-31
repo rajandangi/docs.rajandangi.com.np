@@ -1,8 +1,13 @@
 ---
-icon: material/arrow-right
+title: "State management and the Context API"
+description: "Coordinate siblings by lifting state and share values through a context provider."
 ---
 
-# 11 - Data is the New Oil
+# State management and the Context API { #11-data-is-the-new-oil }
+
+*11 - Data is the New Oil*
+
+*Background · [React hooks and rendering](lets-get-hooked.md)*
 
 ## 🛠️ Higher-Order Components (HOC) 🛠️
 
@@ -101,13 +106,15 @@ export default function Accordion() {
 }
 ```
 
-![image](assets/Lifting State Up.png)
+--8<-- "includes/react/panels.svg"
 
 **Behavior:** Clicking "Show" on one panel doesn't affect the other; they operate independently.
 
 ## 📈 To coordinate these two panels, you need to “lift their state up” to a parent component
 
 To ensure only one panel is open at a time, follow these steps:
+
+--8<-- "includes/react/panels-lifted.svg"
 
 ### 1. Remove State from Child Components
 
@@ -436,3 +443,15 @@ class MyProvider extends React.Component {
 ```
 
 In this example, if no `value` is provided to `MyContext.Provider`, it will use the default value `"Default Value"`. Any component that consumes this context using `MyContext.Consumer` will receive the default value if there is no Provider higher up in the tree supplying a different value.
+
+## Check your understanding
+
+Two sibling panels must never be open together. Where should the active ID live?
+
+??? success "Show answer"
+    Keep one active ID in the common parent and pass each panel its open state.
+
+## Continue learning
+
+- Next lesson · [Redux Toolkit and store management](lets-build-our-store.md)
+- Related · [Props and lists in React](talk-is-cheap-show-me-the-code.md)

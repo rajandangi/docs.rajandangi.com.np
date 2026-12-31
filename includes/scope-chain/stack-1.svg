@@ -1,0 +1,30 @@
+<figure class="toon"><svg viewBox="0 0 360 310" role="img" aria-label="While c runs, three contexts are on the call stack: c on top, then a, which holds b and c, then the global context, which holds a.">
+<rect class="panel" x="8" y="8" width="344" height="30" rx="15"/>
+<text class="note" x="22" y="28">line 3</text><text class="mono" x="72" y="28">c();</text>
+<text class="note" x="8" y="62">Call stack</text>
+<path class="line" d="M4 302h230"/>
+<text class="note" x="246" y="62">Console</text>
+<rect class="panel" x="246" y="72" width="106" height="224" rx="10"/>
+<g class="card ">
+  <rect class="body" x="8" y="230" width="222" height="66" rx="12"/>
+  <path class="line" d="M21 249q4 4 8 0M35 249q4 4 8 0M29 257h6"/>
+  <text class="name" x="56" y="254">Global context</text>
+  <text class="note" x="218" y="254" text-anchor="end">zzz</text>
+  <g class="tag"><rect x="18" y="266" width="48" height="22" rx="6"/><text class="mono" x="24" y="281">a: fn</text></g>
+</g>
+<g class="card ">
+  <rect class="body" x="8" y="156" width="222" height="66" rx="12"/>
+  <path class="line" d="M21 175q4 4 8 0M35 175q4 4 8 0M29 183h6"/>
+  <text class="name" x="56" y="180">a()</text>
+  <text class="note" x="218" y="180" text-anchor="end">zzz</text>
+  <g class="tag"><rect x="18" y="192" width="48" height="22" rx="6"/><text class="mono" x="24" y="207">b: 10</text></g>
+  <g class="tag"><rect x="70" y="192" width="48" height="22" rx="6"/><text class="mono" x="76" y="207">c: fn</text></g>
+</g>
+<g class="card awake drop">
+  <rect class="body" x="8" y="82" width="222" height="66" rx="12"/>
+  <path class="face" d="M25 102v.01M39 102v.01"/><path class="line" d="M27 107q5 5 10 0"/>
+  <text class="name" x="56" y="106">c()</text>
+  <text class="note" x="218" y="106" text-anchor="end">running</text>
+  <text class="note" x="22" y="133">nothing of its own</text>
+</g>
+</svg></figure>

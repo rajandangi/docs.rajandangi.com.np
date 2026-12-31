@@ -1,0 +1,20 @@
+<figure class="toon"><svg viewBox="0 0 360 236" role="img" aria-label="The program has finished. The global context leaves and the stack is empty. The console shows 10, 100 and 1.">
+<rect class="panel" x="8" y="8" width="344" height="30" rx="15"/>
+<text class="note" x="22" y="28">the end</text><text class="mono" x="79" y="28">nothing left to run</text>
+<text class="note" x="8" y="62">Call stack</text><text class="note" x="246" y="62">Console</text>
+<rect class="panel" x="246" y="72" width="106" height="150" rx="10"/>
+<text class="mono" x="260" y="98">10</text>
+<text class="mono" x="260" y="122">100</text>
+<text class="mono" x="260" y="146">1</text>
+<path class="line" d="M4 228h230"/>
+<g class="card gone">
+  <rect class="body" x="8" y="156" width="222" height="66" rx="12"/>
+  <path class="face" d="M25 176v.01M39 176v.01"/><path class="line" d="M27 181q5 5 10 0"/>
+  <text class="name" x="56" y="180">Global context</text>
+  <text class="note" x="218" y="180" text-anchor="end">gone</text>
+  <g class="tag"><rect x="18" y="192" width="41" height="22" rx="6"/><text class="mono" x="24" y="207">x: 1</text></g>
+  <g class="tag"><rect x="63" y="192" width="48" height="22" rx="6"/><text class="mono" x="69" y="207">a: fn</text></g>
+  <g class="tag"><rect x="115" y="192" width="48" height="22" rx="6"/><text class="mono" x="121" y="207">b: fn</text></g>
+</g>
+<path class="confetti" d="M30 92l6 8M70 76l-4 9M112 96l8 4M150 74l2 10M190 94l-8 5M214 78l5 8M52 118l8 2M172 122l-4 8"/>
+</svg></figure>

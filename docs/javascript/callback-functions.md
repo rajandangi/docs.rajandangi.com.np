@@ -1,8 +1,11 @@
 ---
-icon: material/arrow-right
+title: "Callback functions"
+description: "Compare immediate calls, callbacks and wrappers when attaching event listeners."
 ---
 
-# 🔁 Callback Functions
+# Callback functions
+
+*Background · [First-class functions](first-class-functions.md)*
 
 Callbacks are ordinary functions with a particular job. You give a function to
 some other code, and that code decides when to call it.
@@ -332,12 +335,19 @@ setTimeout(later, 1000);
 If you can identify who owns each pair of parentheses and when that line runs, you
 can follow most callback code without guessing.
 
-## 📚 Continue Learning
+## Check your understanding
+
+Why can removing a listener with a new arrow function fail?
+
+??? success "Show answer"
+    The new function has a different identity. Keep the original listener and use the same capture setting.
+
+## Continue learning
 
 - [First-Class Functions](first-class-functions.md) for function forms and values
 - [Higher-Order Functions](higher-order-functions.md) for functions that receive or return functions
 - [Closures](closures.md) for variables remembered by callbacks
-- [`setTimeout` and Closures](setTimeout-and-closures.md) for timer loop questions
+- [`setTimeout` and Closures](timers-and-closures.md) for timer loop questions
 - [Asynchronous JavaScript and the Event Loop](async-js-and-event-loop.md) for scheduling
 - [Callback Hell](callback-hell.md) for nested asynchronous workflows
 - [Promises](promises.md) for future values and error propagation
