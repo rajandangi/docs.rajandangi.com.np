@@ -119,7 +119,7 @@ plugins:
       post_date_format: long
 
 # Repository
-repo_name: rajandangi/docs.rajandangi.com.np
+repo_name: GitHub
 repo_url: https://github.com/rajandangi/docs.rajandangi.com.np
 edit_uri: edit/main/docs/
 
