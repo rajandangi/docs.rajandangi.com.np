@@ -1,28 +1,39 @@
 ---
+title: Node.js learning path
+description: "Run JavaScript outside the browser, inspect the event loop and serve your first HTTP response."
 icon: simple/nodedotjs
 ---
 
 # Node.js
 
-!!! quote "Jeff Atwood"
-    Any application that can be written in JavaScript, will eventually be written in JavaScript.
+Run JavaScript outside the browser, inspect the event loop and serve your first HTTP response.
 
-## Introduction
+Install Node.js and check `node --version`. You will use a terminal and [JavaScript callbacks](../javascript/callback-functions.md).
 
-Node.js is a cross-platform, open-source JavaScript runtime environment that can run on Windows, Linux, Unix, MacOS, and more. Node.js runs on the V8 JavaScript engine and executes JavaScript code outside of a web browser.
+[Start the first lesson](js-on-server.md){ .md-button .md-button--primary }
 
-- Node.js is a JavaScript runtime environment built on Chrome's V8 JavaScript engine.
-- It is maintained by the OpenJS Foundation.
-- Node.js allows JavaScript to be executed outside of a web browser.
-  - This means that while JavaScript is traditionally associated with the web and
-  browsers, Node.js extends its reach, allowing you to run JavaScript code on
-  servers, desktops, and even embedded systems. This is why Node.js is often
-  described with the phrase "Run JavaScript Everywhere."
-- Node.js features an event-driven architecture and supports asynchronous I/O (non-blocking I/O).
+## Runtime and modules
 
-!!! note "JS Engine"
-    To run JavaScript, you always need a JS engine. Everywhere you write JS code, there is a JS engine that executes the code.
-    
+- **[JavaScript on the server](js-on-server.md)**<br>
+    Explore how Node.js combines V8 with file and networking APIs to serve clients.
+- **[The Node.js REPL and globals](nodejs-repl.md)**<br>
+    Try expressions in a terminal, reuse the last result and explore Node.js globals.
+- **[CommonJS and ES modules](commonjs-and-es-modules.md)**<br>
+    Export functions and share code with require, import and directory modules.
+- **[How Node.js loads modules](diving-into-nodejs-repo.md)**<br>
+    Inspect the CommonJS wrapper, local scope and the cache used by require.
+
+## Asynchronous work and servers
+
+- **[libuv and asynchronous I/O](libuv-and-async-io.md)**<br>
+    Follow asynchronous work from JavaScript through libuv to the operating system.
+- **[The Node.js event loop](libuv-and-event-loop.md)**<br>
+    Compare nextTick, promises, timers and I/O in CommonJS and ES modules.
+- **[The libuv thread pool](thread-pool-in-libuv.md)**<br>
+    Distinguish worker-pool tasks from socket I/O and JavaScript worker threads.
+- **[Creating an HTTP server with Node.js](creating-a-server.md)**<br>
+    Listen on a local port and send different HTTP responses for different request paths.
+
 ## History of Node.js
 
 - Node.js was created by Ryan Dahl in 2009.

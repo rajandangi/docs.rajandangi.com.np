@@ -1,4 +1,11 @@
-# Execution Contexts and the Call Stack
+---
+title: "The JavaScript call stack"
+description: "Trace nested calls and see how JavaScript returns to a paused function."
+---
+
+# The JavaScript call stack { #execution-contexts-and-the-call-stack }
+
+*Background · [JavaScript execution contexts](how-javascript-works.md)*
 
 ## What happens when you run JavaScript Code?
 
@@ -159,3 +166,15 @@ Here's how the call stack manages execution:
 ## Further Reading
 
 Please refer to the :octicons-link-external-16: [Asynchronous JavaScript & Event Loop](./async-js-and-event-loop.md) for more details on how the call stack interacts with asynchronous operations.
+
+## Check your understanding
+
+If A calls B and B calls C, which function returns first?
+
+??? success "Show answer"
+    C returns to B, then B returns to A. The most recent call sits on top of the stack.
+
+## Continue learning
+
+- Next lesson · [Hoisting in JavaScript](hoisting.md)
+- Related · [Function calls and local variables](function-invocation-and-variable-environment.md)

@@ -1,4 +1,11 @@
-# Function Invocation and Variable Environment in JavaScript
+---
+title: "Function calls and local variables"
+description: "Step through two functions that use the same variable name and keep separate values."
+---
+
+# Function calls and local variables { #function-invocation-and-variable-environment-in-javascript }
+
+*Background · [The JavaScript call stack](javascript-call-stack.md)*
 
 This program has three variables, and all of them are called `x`. Why don't they get mixed up?
 
@@ -113,3 +120,15 @@ Click through the steps and watch `x`.
 - When a function finishes, its context leaves the stack.
 
 > For video explanation, refer to [Namaste Javascript series](https://youtu.be/gSDncyuGw0s?list=PLlasXeu85E9cQ32gLCvAvr9vNaUccPVNP).
+
+## Check your understanding
+
+Two functions each declare a local `x`. Does assigning one change the other?
+
+??? success "Show answer"
+    Each call has its own binding. Assigning one leaves the other unchanged.
+
+## Continue learning
+
+- Next lesson · [How JavaScript sets this](this-keyword.md)
+- Related · [Lexical scope and the scope chain](scope-chain-scope-lexical-environment.md)

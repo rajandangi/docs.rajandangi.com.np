@@ -1,4 +1,5 @@
 ---
+description: Set up the docs locally, preview changes and send a pull request.
 title: Contributing to docs.rajandangi
 icon: material/hand-coin
 ---

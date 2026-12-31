@@ -1,4 +1,11 @@
+---
+title: "Hoisting in JavaScript"
+description: "Compare function declarations, expressions and variables before their declarations run."
+---
+
 # Hoisting in JavaScript
+
+*Background · [JavaScript execution contexts](how-javascript-works.md)*
 
 Hoisting is a JavaScript behavior where variable and function declarations are moved to the top of their scope during the compilation phase. This means you can reference variables and functions before they are defined in the code.
 
@@ -59,7 +66,7 @@ Uncaught ReferenceError: x is not defined    index.js:1
 - Now, `x` is not declared at all, so we get a ReferenceError.
 - The error stops the program at line 1, so `getName()` on line 2 never runs.
 
-!!! question "Is `undefined` and `not defined` are same thing?"
+??? question "Are `undefined` and `not defined` the same?"
     No, `undefined` means that the variable is declared but not initialised. `not defined` means the variable was never declared.
 
 ## 🔍 Inspecting Function Hoisting
@@ -160,7 +167,7 @@ JavaScript allocates memory to every variable and function before it runs the fi
 
 ## :warning: `undefined` vs `not defined`
 
-- If a variable is declared but not initialized, it is undefined.
+- A `var` binding starts as `undefined`. Reading a `let` or `const` binding before initialization throws a `ReferenceError`.
 - If a variable is never declared, it is not defined and accessing it throws a ReferenceError.
 
 ## :bow_and_arrow: Hoisting with Arrow Functions
@@ -203,3 +210,15 @@ Here is what each kind of function holds before line 1 runs:
 ---
 
 For more details, check out [this article on hoisting.](https://medium.com/swlh/hoisting-in-javascript-10729798a326)
+
+## Check your understanding
+
+Can you call a function assigned to `var run` before the assignment?
+
+??? success "Show answer"
+    No. At that point `run` is `undefined`, so calling it throws a `TypeError`.
+
+## Continue learning
+
+- Next lesson · [Function calls and local variables](function-invocation-and-variable-environment.md)
+- Related · [Let, const and the temporal dead zone](temporal-dead-zone.md)

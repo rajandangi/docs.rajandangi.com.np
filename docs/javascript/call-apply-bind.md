@@ -1,4 +1,11 @@
-# `call`, `apply`, and `bind`
+---
+title: "Call, apply and bind"
+description: "Choose how to supply a receiver and arguments when calling or saving a function."
+---
+
+# Call, apply and bind
+
+*Background · [How JavaScript sets this](this-keyword.md)*
 
 Have you ever needed to share a function between different objects, but found that `this` didn't refer to the object you expected? JavaScript provides three powerful tools, `call`, `apply`, and `bind`, to explicitly control the `this` context when invoking functions. Let's see how you can use them to solve this common problem.
 
@@ -100,3 +107,15 @@ fullNameBind2(); // Bhawana Dangi
 ## Related Topics
 
 :octicons-link-external-24: [Arrow Functions and `this`](this-keyword.md)
+
+## Check your understanding
+
+Which method returns a function you can invoke later?
+
+??? success "Show answer"
+    `bind` returns a new function. Both `call` and `apply` invoke immediately.
+
+## Continue learning
+
+- Next lesson · [Implementing a simplified bind](bind-polyfill.md)
+- Related · [Function currying](function-currying.md)

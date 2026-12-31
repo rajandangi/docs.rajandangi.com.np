@@ -1,18 +1,11 @@
-# Closures in JavaScript
-
-{==
-
-Have you ever wondered what happens to a function's local variables after the function has finished executing? Can inner functions still access them? This is where the powerful concept of closures comes into play in JavaScript.
-
-==}
-
+---
+title: "JavaScript closures"
+description: "Trace a returned function in the debugger and see which outer variables it can still read."
 ---
 
-:octicons-link-external-16: [Goto Scope Chain, Scope and Lexical Environment](scope-chain-scope-lexical-environment.md)
+# JavaScript closures { #closures-in-javascript }
 
----
-
-Let's start by understanding the foundation: **Lexical Scoping**.
+What can an inner function still read after its parent returns? Review the [scope chain](scope-chain-scope-lexical-environment.md) if you are new to variable lookup.
 
 Consider this simple example:
 
@@ -210,3 +203,36 @@ While powerful, closures should be used mindfully:
 *   **Memory Leaks:** If closures are inadvertently kept alive (e.g., circular references, uncleared event listeners), the memory they hold onto will never be released, leading to memory leaks.
 
 Understanding closures is key to mastering JavaScript, enabling you to write more elegant, efficient, and powerful code.
+
+## Predict the output
+
+Call the counter twice, then try creating a second counter.
+
+<div class="playground" markdown>
+
+```js title="Independent counters"
+function counter() {
+  let count = 0;
+  return () => ++count;
+}
+const next = counter();
+console.log(next());
+console.log(next());
+```
+
+</div>
+
+??? success "Reveal the output"
+    The calls print `1` and `2`. Both read and update the same binding.
+
+## Check your understanding
+
+What happens if two counters come from separate calls to the same factory?
+
+??? success "Show answer"
+    Each call creates its own binding. Incrementing one counter leaves the other unchanged.
+
+## Continue learning
+
+- Next lesson · [Closures and setTimeout in loops](timers-and-closures.md)
+- Review · [Block scope and shadowing](block-scope-function-scope-shadowing.md)

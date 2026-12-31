@@ -1,29 +1,14 @@
-# :question: Interview Questions: setTimeout and Closures
-
+---
+title: "Closures and setTimeout in loops"
+description: "Predict why five timers print the same number and fix the loop with let or a function."
 ---
 
-**Prerequisite:**
-If you don’t understand how Closures work, I highly recommend reading this first:
+# Closures and setTimeout in loops { #interview-questions-settimeout-and-closures }
 
-:octicons-link-external-16: [Closures in JavaScript](closures.md)
+If all five timers finish at different times, why do they print the same number? Review [closures](closures.md) before you try the loop.
 
----
-
-!!! answer "Basic Definition: `setTimeout`"
-
-    {==
-
-    The `setTimeout()` function executes a provided function or code snippet once after a specified delay (in milliseconds).
-
-    **Syntax:**
-    ```javascript
-    setTimeout(callbackFunction, delayInMilliseconds);
-    ```
-
-    *   `callbackFunction`: The function to run after the delay.
-    *   `delayInMilliseconds`: The time, in milliseconds, to wait before executing the function.
-
-    ==}
+!!! note "Timer delays"
+    With `setTimeout(callback, delay)` the delay is a minimum wait in milliseconds. The callback can run later if other work keeps the thread busy.
 
 Let's look at a simple example:
 
@@ -199,3 +184,15 @@ Hello
 
 For more examples and explanations of `setTimeout`, you might find this article helpful:
 [Playing with JavaScript setTimeout](https://medium.com/swlh/playing-with-javascript-settimeout-11201cd0d0c)
+
+## Check your understanding
+
+What does a loop from 0 through 2 log if all three timers read the same `var i` after the loop?
+
+??? success "Show answer"
+    Each prints `3`. Using `let i` in the loop header creates a binding per iteration.
+
+## Continue learning
+
+- Next lesson · [Closure interview questions](closure-interview-questions.md)
+- Review · [JavaScript closures](closures.md)

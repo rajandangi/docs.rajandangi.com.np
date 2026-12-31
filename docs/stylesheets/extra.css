@@ -387,3 +387,81 @@
     }
   }
 }
+
+.md-typeset h1:has(+ .lesson-info) {
+  margin-bottom: 0.35rem;
+}
+
+.md-typeset .lesson-info {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.7rem;
+  margin: 0 0 1.3rem;
+}
+
+.md-typeset .playground {
+  margin: 1rem 0;
+  padding: 0.8rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.3rem;
+}
+
+.playground textarea,
+.playground output:not(:empty) {
+  background: var(--md-code-bg-color);
+  color: var(--md-code-fg-color);
+  display: block;
+  font: 0.75rem/1.55 var(--md-code-font-family), monospace;
+  margin-top: 0.6rem;
+  overflow-wrap: anywhere;
+  padding: 0.6rem;
+  resize: vertical;
+  white-space: pre-wrap;
+  width: 100%;
+}
+
+.lesson-controls {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0.6rem 0;
+  font-size: 0.7rem;
+}
+
+.tabbed-set + .lesson-controls {
+  justify-content: space-between;
+  max-width: 26rem;
+}
+
+.lesson-controls button {
+  color: var(--md-accent-fg-color);
+  border: 1px solid currentColor;
+  border-radius: 0.25rem;
+  min-height: 2.2rem;
+  padding: 0.25rem 0.55rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.lesson-controls button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.playground button:first-child,
+.lesson-controls button:enabled:hover {
+  color: var(--md-accent-bg-color);
+  background: var(--md-accent-fg-color);
+}
+
+.playground textarea:focus-visible,
+.lesson-controls button:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+}
+
+@media print {
+  .lesson-controls {
+    display: none;
+  }
+}

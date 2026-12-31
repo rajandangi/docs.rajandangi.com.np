@@ -1,4 +1,9 @@
-# Function Currying
+---
+title: "Function currying"
+description: "Turn a multi-argument function into a sequence of calls and reuse a partially applied calculation."
+---
+
+# Function currying
 
 Ever needed to create specialized versions of a function without rewriting it? Function currying offers an elegant solution!
 
@@ -88,3 +93,15 @@ Here's how it works:
 Both `bind` and closures are effective ways to implement function currying in JavaScript, allowing you to create more flexible and reusable functions.
 
 ==}
+
+## Check your understanding
+
+How can you reuse `const add = a => b => a + b` to increment numbers?
+
+??? success "Show answer"
+    Save `const increment = add(1)`. Calling `increment(4)` returns `5`.
+
+## Continue learning
+
+- Next lesson · [The browser event loop](async-js-and-event-loop.md)
+- Review · [Implementing a simplified bind](bind-polyfill.md)

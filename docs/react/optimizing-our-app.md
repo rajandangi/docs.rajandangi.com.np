@@ -1,5 +1,13 @@
-# 09 - Optimizing our app
+---
+title: "Custom hooks and lazy loading"
+description: "Extract shared behavior into hooks and defer loading a component until it is needed."
+---
 
+# Custom hooks and lazy loading { #09-optimizing-our-app }
+
+*09 - Optimizing our app*
+
+*Background · [Fetching data with useEffect](exploring-the-world.md)*
 
 ## What is the Single Responsibility Principle?
 
@@ -36,7 +44,9 @@ Custom hooks help separate the logic from the UI, making your code easier to man
 ## 📁 File Naming Convention
 When creating custom hooks, it is a good practice to prefix the file name with `use`. For example, `useFetch.js`, `useLocalStorage.js`, etc.
 
-## 📦 Component Example: Fetch Data from API and Display It
+## Fetch data and display it
+
+These examples use a small JSON data URL so you can try the components without an API server. Render `Home` in the [Parcel project](ignition.md). You should see “Hello” followed by “Loaded”.
 
 ```jsx
 import React, { useState, useEffect } from 'react';
@@ -45,7 +55,7 @@ const Home = () => {
   const [data, setData] = useState(null);
 
   useEffect(() => {
-    fetch('https://api.example.com/data')
+    fetch('data:application/json,%7B%22title%22%3A%22Hello%22%2C%22body%22%3A%22Loaded%22%7D')
       .then((response) => response.json())
       .then((data) => {
         setData(data);
@@ -87,7 +97,7 @@ const useFetch = () => {
   }, []);
 
   const fetchData = async () => {
-    const response = await fetch('https://api.example.com/data');
+    const response = await fetch('data:application/json,%7B%22title%22%3A%22Hello%22%2C%22body%22%3A%22Loaded%22%7D');
     const data = await response.json();
     setData(data);
   };
@@ -317,3 +327,15 @@ function App() {
     - **Custom Hooks:** Reusable functions that encapsulate logic.
     - **Lazy Loading:** Loading parts of your application on demand.
     - **Suspense:** Displaying a fallback UI while components are loading.
+
+## Check your understanding
+
+What should a subscription hook return from its effect?
+
+??? success "Show answer"
+    A cleanup function that removes the subscription before the effect runs again or the component unmounts.
+
+## Continue learning
+
+- Next lesson · [Styling React components](show-it-to-the-world.md)
+- Related · [React useMemo and expensive calculations](use-memo.md)

@@ -1,6 +1,22 @@
-# Debouncing and Throttling
+---
+title: "Debouncing and throttling"
+description: "Control how often search and scroll handlers run during bursts of events."
+---
 
-Debouncing and throttling are two powerful techniques used to optimize performance in JavaScript applications, especially when dealing with events that can fire rapidly (like scrolling, resizing, or input events).
+# Debouncing and throttling
+
+*Background · [JavaScript closures](closures.md)*
+
+Should a search run on every keystroke? Try both strategies side by side. Save the four JavaScript blocks below as the named files in the same folder as this HTML, then open the page and watch the console.
+
+```html title="index.html"
+<label>Debounced search <input id="search"></label>
+<label>Throttled search <input id="search2"></label>
+<script src="debounce.js"></script>
+<script src="debounce-example.js"></script>
+<script src="throttle.js"></script>
+<script src="throttle-example.js"></script>
+```
 
 ## Debouncing
 
@@ -86,14 +102,26 @@ With throttling, the function executes immediately, then waits for the specified
 ## :thinking: When to Use Which?
 
 - **Use debouncing** when you want to wait for a pause in activity before taking action (search inputs, window resizing)
-- **Use throttling** when you want to ensure an action happens at a regular interval regardless of event frequency (infinite scrolling, game controls)
+- **Use throttling** to limit how often you respond to repeated events such as scrolling or dragging
 
 ## :bulb: Key Differences
 
 | Debouncing | Throttling |
 |------------|------------|
-| Delays function execution until after a period of inactivity | Executes function at a regular interval regardless of how many times the event is fired |
+| Delays function execution until after a period of inactivity | Limits execution to at most once per interval |
 | Ideal for search inputs, form validation | Ideal for scroll events, mousemove, game input |
-| Function might never execute if events keep firing | Function will execute at least once within the time interval |
+| Function might never execute if events keep firing | The first event runs immediately. Events during the cooldown are skipped |
 
 Both techniques are essential tools for frontend developers to create responsive and performant user interfaces.
+
+## Check your understanding
+
+Which strategy waits until typing pauses?
+
+??? success "Show answer"
+    A trailing debounce restarts the timer on each input and uses the latest value.
+
+## Continue learning
+
+- Next lesson · [Event delegation and propagation](event-delegation.md)
+- Related · [Closures and setTimeout in loops](timers-and-closures.md)

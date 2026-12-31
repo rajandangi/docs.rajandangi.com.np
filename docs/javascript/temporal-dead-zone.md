@@ -1,4 +1,11 @@
-# `let`, `const`, and the Temporal Dead Zone (TDZ)
+---
+title: "Let, const and the temporal dead zone"
+description: "See why reading a block binding too soon throws a ReferenceError."
+---
+
+# Let, const and the temporal dead zone { #let-const-and-the-temporal-dead-zone-tdz }
+
+*Background · [Hoisting in JavaScript](hoisting.md)*
 
 !!! summary "We’ll explore"
     1.  Why can we access `var` variables before declaration, but not `let` or `const`?
@@ -247,3 +254,15 @@ checkScope();
     *   **Scope Chain:** When JavaScript needs to find a variable, it first looks in the current scope. If it doesn't find it, it looks in the immediate outer scope, then the next outer scope, and so on, all the way up to the global scope.
 
     In the example above, when `let y = x;` is executed inside `checkScope`, JavaScript looks for `x` within `checkScope`. It doesn't find it, so it looks in the outer scope (the global scope), finds `var x = 34;`, and uses that value.
+
+## Check your understanding
+
+What does `typeof x` do just before `let x` in the same block?
+
+??? success "Show answer"
+    It throws a `ReferenceError` while the binding is uninitialized.
+
+## Continue learning
+
+- Next lesson · [Block scope and shadowing](block-scope-function-scope-shadowing.md)
+- Related · [Undefined values and undeclared names](undefined-vs-not-defined.md)

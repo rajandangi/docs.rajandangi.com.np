@@ -1,4 +1,13 @@
-# 08: Let's Get Classy
+---
+title: "Class components and lifecycle methods"
+description: "Trace mounting, updates and cleanup and compare class methods with effects."
+---
+
+# Class components and lifecycle methods { #08-lets-get-classy }
+
+*08: Let's Get Classy*
+
+*Background · [React hooks and rendering](lets-get-hooked.md)*
 
 ## Creating Class-Based Components
 
@@ -331,173 +340,178 @@ Child Component will unmount
 
 ## Questions and Answers
 ---
-# Q1. What is the order of lifecycle method calls in Class-Based Components?
+## Q1. What is the order of lifecycle method calls in Class-Based Components?
 
-1. **Constructor**
-   The constructor is the first method called when a component is created. It initializes the component's state and binds event handlers.
+??? success "Show answer"
+    1. **Constructor**
+       The constructor is the first method called when a component is created. It initializes the component's state and binds event handlers.
 
-2. **Render**
-   The render method generates the component's UI. It must return a React element (usually JSX) representing the component's structure.
+    2. **Render**
+       The render method generates the component's UI. It must return a React element (usually JSX) representing the component's structure.
 
-3. **componentDidMount**
-   This method is invoked immediately after the component is added to the DOM. It is commonly used for making AJAX requests, setting up subscriptions, or performing other initializations.
+    3. **componentDidMount**
+       This method is invoked immediately after the component is added to the DOM. It is commonly used for making AJAX requests, setting up subscriptions, or performing other initializations.
 
-4. **componentDidUpdate**
-   Called after the component updates (re-renders) due to changes in state or props. It's often used for side effects, such as updating the DOM in response to state or prop changes.
+    4. **componentDidUpdate**
+       Called after the component updates (re-renders) due to changes in state or props. It's often used for side effects, such as updating the DOM in response to state or prop changes.
 
-5. **componentWillUnmount**
-   This method is called just before the component is removed from the DOM. It's used to clean up resources, such as removing event listeners or canceling network requests.
+    5. **componentWillUnmount**
+       This method is called just before the component is removed from the DOM. It's used to clean up resources, such as removing event listeners or canceling network requests.
 
-_For more information, refer to [React Lifecycle Methods](https://reactjs.org/docs/react-component.html#the-component-lifecycle)._
+    _For more information, refer to [React Lifecycle Methods](https://reactjs.org/docs/react-component.html#the-component-lifecycle)._
 
----
+    ---
 
-# Q2. Why do we use `componentDidMount`?
+## Q2. Why do we use `componentDidMount`?
 
-The `componentDidMount` lifecycle method in React class-based components is used for tasks that need to occur after the component is inserted into the DOM. This is crucial for:
+??? success "Show answer"
+    The `componentDidMount` lifecycle method in React class-based components is used for tasks that need to occur after the component is inserted into the DOM. This is crucial for:
 
-- **Fetching Data**
-  Making asynchronous requests to APIs or external sources to retrieve dynamic content.
+    - **Fetching Data**
+      Making asynchronous requests to APIs or external sources to retrieve dynamic content.
 
-- **DOM Manipulation**
-  Interacting directly with the DOM, such as selecting elements, setting attributes, or integrating third-party libraries that require DOM elements to be present.
+    - **DOM Manipulation**
+      Interacting directly with the DOM, such as selecting elements, setting attributes, or integrating third-party libraries that require DOM elements to be present.
 
-#### Example:
+    #### Example:
 
-```jsx
-class MyComponent extends React.Component {
-  componentDidMount() {
-    // Fetch data from an API
-    fetch('https://api.example.com/data')
-      .then(response => response.json())
-      .then(data => {
-        // Update the component's state with the fetched data
-        this.setState({ data });
-      })
-      .catch(error => {
-        // Handle any errors
-        console.error(error);
-      });
-  }
+    ```jsx
+    class MyComponent extends React.Component {
+      state = { data: null };
 
-  render() {
-    // Render component based on state
-    return (
-      <div>{/* Display data from this.state.data */}</div>
-    );
-  }
-}
-```
-
-By using `componentDidMount`, data fetching or other side effects occur after the initial render, ensuring proper interaction with the DOM or external data sources.
-
----
-
-# Q3. Why do we use `componentWillUnmount`? Show with an example.
-
-The `componentWillUnmount` lifecycle method in React class-based components is used to perform cleanup tasks just before a component is removed from the DOM. This helps prevent memory leaks and ensures that resources are properly released.
-
-**Uses of `componentWillUnmount`:**
-
-1. **Cleanup Resources**
-   Release any resources the component has allocated, such as event listeners, subscriptions, or timers.
-
-2. **Cancel Pending Requests**
-   Abort any ongoing asynchronous operations like AJAX calls or timers to avoid unexpected behavior after the component is unmounted.
-
-#### Example:
-
-```jsx linenums="1" hl_lines="12-15"
-class MyComponent extends React.Component {
-  constructor() {
-    super();
-    this.handleResize = this.handleResize.bind(this);
-  }
-
-  componentDidMount() {
-    // Add a window resize event listener when the component mounts
-    window.addEventListener('resize', this.handleResize);
-  }
-
-  componentWillUnmount() {
-    // Remove the window resize event listener when the component unmounts
-    window.removeEventListener('resize', this.handleResize);
-  }
-
-  handleResize(event) {
-    // Handle the resize event
-    console.log('Window resized:', event);
-  }
-
-  render() {
-    return <div>My Component</div>;
-  }
-}
-```
-
-In this example, the component adds a resize event listener when it mounts and removes it just before unmounting, ensuring no memory leaks occur.
-
----
-
-# Q4. Why can't we have the callback function of `useEffect` async?
-
-In React, the `useEffect` hook manages side effects in functional components. However, its callback function cannot be asynchronous (i.e., it cannot return a Promise) for the following reasons:
-
-1. **Return Value Expectation**
-   The `useEffect` callback should return either nothing or a cleanup function. An async function returns a Promise, which doesn't align with what React expects.
-
-2. **Execution Order and Timing**
-   Async functions can complicate the control over the execution order of side effects and cleanup. React relies on the cleanup function to manage resources when components unmount or dependencies change. Returning a Promise disrupts this mechanism.
-
-#### Proper Pattern for Using Async Operations in `useEffect`:
-
-```javascript
-import React, { useEffect, useState } from 'react';
-
-function MyComponent() {
-  const [data, setData] = useState(null);
-
-  useEffect(() => {
-    // Define the async function inside useEffect
-    const fetchData = async () => {
-      try {
-        // Perform asynchronous operations
-        const response = await fetch('https://api.example.com/data');
-        const result = await response.json();
-        // Update the state with the fetched data
-        setData(result);
-      } catch (error) {
-        // Handle errors
-        console.error(error);
+      componentDidMount() {
+        // Fetch data from an API
+        fetch('data:application/json,%7B%22title%22%3A%22Hello%22%2C%22body%22%3A%22Loaded%22%7D')
+          .then(response => response.json())
+          .then(data => {
+            // Update the component's state with the fetched data
+            this.setState({ data });
+          })
+          .catch(error => {
+            // Handle any errors
+            console.error(error);
+          });
       }
-    };
 
-    fetchData(); // Call the async function
+      render() {
+        // Render component based on state
+        return (
+          <div>{this.state.data?.title ?? "Loading…"}</div>
+        );
+      }
+    }
+    ```
 
-    return () => {
-      // Cleanup code, if necessary
-      // This function runs when the component unmounts or dependencies change
-    };
-  }, []); // Dependency array
+    By using `componentDidMount`, data fetching or other side effects occur after the initial render, ensuring proper interaction with the DOM or external data sources.
 
-  return (
-    <div>
-      {/* Render your data here */}
-    </div>
-  );
-}
-```
+    ---
 
-In this pattern:
+## Q3. Why do we use `componentWillUnmount`? Show with an example.
 
-- An async function `fetchData` is defined within the `useEffect` callback.
-- The async function is invoked immediately.
-- A cleanup function is optionally returned to handle any necessary cleanup when the component unmounts or dependencies change.
+??? success "Show answer"
+    The `componentWillUnmount` lifecycle method in React class-based components is used to perform cleanup tasks just before a component is removed from the DOM. This helps prevent memory leaks and ensures that resources are properly released.
 
-This approach allows you to manage asynchronous operations effectively while adhering to React's expectations for the `useEffect` callback's return value.
+    **Uses of `componentWillUnmount`:**
 
+    1. **Cleanup Resources**
+       Release any resources the component has allocated, such as event listeners, subscriptions, or timers.
 
-# 🔄 What Are Lifecycle Hooks or Lifecycle Methods in React?
+    2. **Cancel Pending Requests**
+       Abort any ongoing asynchronous operations like AJAX calls or timers to avoid unexpected behavior after the component is unmounted.
+
+    #### Example:
+
+    ```jsx linenums="1" hl_lines="12-15"
+    class MyComponent extends React.Component {
+      constructor() {
+        super();
+        this.handleResize = this.handleResize.bind(this);
+      }
+
+      componentDidMount() {
+        // Add a window resize event listener when the component mounts
+        window.addEventListener('resize', this.handleResize);
+      }
+
+      componentWillUnmount() {
+        // Remove the window resize event listener when the component unmounts
+        window.removeEventListener('resize', this.handleResize);
+      }
+
+      handleResize(event) {
+        // Handle the resize event
+        console.log('Window resized:', event);
+      }
+
+      render() {
+        return <div>My Component</div>;
+      }
+    }
+    ```
+
+    In this example, the component adds a resize event listener when it mounts and removes it just before unmounting, ensuring no memory leaks occur.
+
+    ---
+
+## Q4. Why can't we have the callback function of `useEffect` async?
+
+??? success "Show answer"
+    In React, the `useEffect` hook manages side effects in functional components. However, its callback function cannot be asynchronous (i.e., it cannot return a Promise) for the following reasons:
+
+    1. **Return Value Expectation**
+       The `useEffect` callback should return either nothing or a cleanup function. An async function returns a Promise, which doesn't align with what React expects.
+
+    2. **Execution Order and Timing**
+       Async functions can complicate the control over the execution order of side effects and cleanup. React relies on the cleanup function to manage resources when components unmount or dependencies change. Returning a Promise disrupts this mechanism.
+
+    #### Proper Pattern for Using Async Operations in `useEffect`:
+
+    ```javascript
+    import React, { useEffect, useState } from 'react';
+
+    function MyComponent() {
+      const [data, setData] = useState(null);
+
+      useEffect(() => {
+        // Define the async function inside useEffect
+        const fetchData = async () => {
+          try {
+            // Perform asynchronous operations
+            const response = await fetch('data:application/json,%7B%22title%22%3A%22Hello%22%2C%22body%22%3A%22Loaded%22%7D');
+            const result = await response.json();
+            // Update the state with the fetched data
+            setData(result);
+          } catch (error) {
+            // Handle errors
+            console.error(error);
+          }
+        };
+
+        fetchData(); // Call the async function
+
+        return () => {
+          // Cleanup code, if necessary
+          // This function runs when the component unmounts or dependencies change
+        };
+      }, []); // Dependency array
+
+      return (
+        <div>
+          {data?.title ?? "Loading…"}
+        </div>
+      );
+    }
+    ```
+
+    In this pattern:
+
+    - An async function `fetchData` is defined within the `useEffect` callback.
+    - The async function is invoked immediately.
+    - A cleanup function is optionally returned to handle any necessary cleanup when the component unmounts or dependencies change.
+
+    This approach allows you to manage asynchronous operations effectively while adhering to React's expectations for the `useEffect` callback's return value.
+
+## 🔄 What Are Lifecycle Hooks or Lifecycle Methods in React?
 
 These are methods that allow you to run code at specific stages in a component's lifecycle, such as when it is created, updated, or destroyed. With the introduction of React Hooks in version 16.8, functional components gained the ability to manage side effects and lifecycle events using hooks like `useEffect`.
 
@@ -595,7 +609,7 @@ export default MyComponent;
 - In class components, lifecycle methods like `componentDidMount`, `componentDidUpdate`, and `componentWillUnmount` are used.
 - In functional components, the `useEffect` hook replaces these lifecycle methods, providing a more modern and flexible approach.
 
-# 🚫 **Why `useState` is Not a Lifecycle Hook**
+## 🚫 **Why `useState` is Not a Lifecycle Hook**
 
 1. **Purpose**:
     - `useState` manages **state**, not lifecycle events like mounting, updating, or unmounting.
@@ -659,7 +673,7 @@ export default MyComponent;
 - While `useState` interacts with the component's lifecycle indirectly (e.g., triggering re-renders), its primary role is state management, not lifecycle control.
 
 
-# 🔍 How React Detects Successful Component Rendering?
+## 🔍 How React Detects Successful Component Rendering?
 
 You're absolutely right! React relies on the **browser's rendering engine** to determine when a component has been successfully rendered and mounted into the DOM. This process involves a combination of React's internal mechanisms and the browser's rendering pipeline. Let’s explore how React and the browser work together to determine when a component is mounted and when to trigger lifecycle methods like `componentDidMount` or the equivalent `useEffect` hook.
 
@@ -751,3 +765,15 @@ function MyComponent() {
 
 ## 📝 Summary
 React determines that a component is mounted by successfully applying changes to the DOM using the browser's DOM API. Once the DOM is updated, React schedules lifecycle methods like `componentDidMount` or hooks like `useEffect` to run. The browser's rendering engine handles the actual rendering process, but React only ensures that the DOM nodes have been inserted without waiting for the rendering to finish. This collaboration between React's internal mechanisms and the browser's rendering pipeline ensures that lifecycle methods are triggered at the appropriate time.
+
+## Check your understanding
+
+Where should you stop an interval started in `componentDidMount`?
+
+??? success "Show answer"
+    Save the ID and call `clearInterval` in `componentWillUnmount`.
+
+## Continue learning
+
+- Next lesson · [Custom hooks and lazy loading](optimizing-our-app.md)
+- Related · [Fetching data with useEffect](exploring-the-world.md)

@@ -1,4 +1,11 @@
-# Scope in JavaScript: Block, Function, and Shadowing
+---
+title: "Block scope and shadowing"
+description: "Compare var, let and const when a block introduces a name that already exists."
+---
+
+# Block scope and shadowing { #scope-in-javascript-block-function-and-shadowing }
+
+*Background · [Lexical scope and the scope chain](scope-chain-scope-lexical-environment.md)*
 
 Ever wondered how JavaScript knows which variable you're referring to, especially when names are reused in different parts of your code? This boils down to the concept of **scope**. Let's explore how `block scope`, `function scope`, and a related idea called `shadowing` work in JS.
 
@@ -353,3 +360,15 @@ Inside Block 1, a =  30                     shadowing-1.js:4
 Inside Block 2, a =  30                     shadowing-1.js:7
 Outside Block, a =  20                      shadowing-1.js:10
 ```
+
+## Check your understanding
+
+An inner block declares `let x = 2` over `let x = 1`. What is x after the block?
+
+??? success "Show answer"
+    The outer binding still holds `1`. The inner binding was visible only inside the block.
+
+## Continue learning
+
+- Next lesson · [JavaScript closures](closures.md)
+- Related · [Let, const and the temporal dead zone](temporal-dead-zone.md)

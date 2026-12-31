@@ -1,4 +1,13 @@
-# 05 - Let's Get Hooked
+---
+title: "React hooks and rendering"
+description: "Update component state and follow React as it reconciles a changed view."
+---
+
+# React hooks and rendering { #05-lets-get-hooked }
+
+*05 - Let's Get Hooked*
+
+*Background · [Props and lists in React](talk-is-cheap-show-me-the-code.md)*
 
 ## Why Use React?
 
@@ -132,3 +141,15 @@ To understand React's efficiency, it's essential to grasp the interplay between 
 
 !!! info
     Learn more about the [React Fiber Architecture](https://github.com/acdlite/react-fiber-architecture).
+
+## Check your understanding
+
+How do you increment state twice in one click?
+
+??? success "Show answer"
+    Call `setCount(c => c + 1)` twice so each update receives the previous result.
+
+## Continue learning
+
+- Next lesson · [Fetching data with useEffect](exploring-the-world.md)
+- Related · [React useRef and DOM references](use-ref.md)

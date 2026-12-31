@@ -1,39 +1,40 @@
-# 01 - React Inception
+---
+title: "Introduction to React and React elements"
+description: "Create an element and render it into a browser page with React DOM."
+---
 
-## What is a CDN ?
-- A Content Delivery Network or Content Distribution Network
-(CDN) is a geographically distributed network of proxy servers
-and their data centers.
-- The goal is to provide high availability and performance by
-distributing the service spatially relative to end users.
-- CDNs have grown to serve a large portion of the internet content
-today, including web objects (text, graphics & scripts),
-downloadable objects (media files, software, documents),
-applications (e-commerce, portals), live streaming media,
-on-demand streaming media, and social media sites.
-- CDNs are a layer in the internet ecosystem. Content owners such
-as media companies and ecommerce vendors pay CDN operators to
-pay their content to their end users.
-- [We can add React into our project by injecting CDN links in it (in an .html file).](https://legacy.reactjs.org/docs/cdn-links.html)
+# Introduction to React and React elements { #01-react-inception }
 
+*01 - React Inception*
+
+*Background · [First-class functions](../javascript/first-class-functions.md)*
+
+## Render a heading in a browser
+
+Save this as `index.html` and open it in a browser with an internet connection. This first exercise uses the React 18 browser builds so you can start without a build tool. The [Parcel lesson](ignition.md) switches to React 19 and modules.
+
+```html title="index.html"
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8"><title>First React page</title></head>
+  <body>
+    <div id="root">Loading…</div>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script>
+      const heading = React.createElement("h1", { id: "title" }, "Hello from React");
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(heading);
+    </script>
+  </body>
+</html>
 ```
-<script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
-<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-```
 
-## Why do we use CDN ?
-- Improved scalability and connectivity.
-- In addition to facilitating end-users with faster load times, which translates into greater user -experience, a content delivery network also rewards web publishers with increased traffic, higher page views, etc.
-- Decreased bandwidth consumption.
-- Lower latency.
-- Latency is the lag between request and response.
-- Effective traffic spike management.
-- Enhanced cyber security.
-- A CDN employs automation and data analytics tools that help identify firewall issues, Man in the middle threat, Distributed Denial of Service attacks.
+When the scripts load, the heading “Hello from React” replaces the loading text.
 
-## What is crossorigin and why do we use it in React CDN ?
-- CORS or cross-origin resource sharing is a mechanism that allows memory resources (e.g., fonts, JavaScript, etc) on a webpage to be requested from another domain outside the domain from which the resource originated.
+### Why use a CDN?
 
+A content delivery network (CDN) serves files from distributed locations. Here it supplies the two scripts. The `crossorigin` attribute requests them using CORS so the browser can report detailed script errors when the server allows it.
 
 ## Difference between React and React-DOM
 
@@ -46,26 +47,22 @@ pay their content to their end users.
 !!! tip
     React defines *what* to render, while React-DOM handles *how* to render it in the browser.
 
-## First program in React
-```jsx
-const heading = React.createElement('div', { id: "parent" }, "Hello from React");
+## What does the first program do?
 
-const root= React.createRoot(document.getElementById('root'));
-root.render(heading)
-```
-
-- The costliest operation for a browser is when the browser needs to manipulate the DOM.
-- Any React element is nothing but a **JavaScript object.**
-- This object contains a key known as props which stores the children and other attributes of the React element in a key-value pair.
-- The `render()` function is responsible for taking the JavaScript object (React element) as an argument, converting it into an HTML tag and putting it in the DOM.
+1. `React.createElement` describes the heading, its attributes and its text.
+2. `ReactDOM.createRoot` connects React to the existing container.
+3. `root.render` asks React to display the heading there.
 
 ## Create nested elements (with sibling elements)
-```jsx
+
+Replace the contents of the final script with this example.
+
+```js
 const heading = React.createElement('div', { id: "parent" },
     React.createElement("div", { id: "child" },
         [
-            React.createElement("h1", {}, "Hello from React"),
-            React.createElement("h2", {}, "This is h2 title")
+            React.createElement("h1", { key: "intro" }, "Hello from React"),
+            React.createElement("h2", { key: "subtitle" }, "This is h2 title")
         ]
     )
 );
@@ -74,27 +71,9 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(heading);
 ```
 
-## What if there is already an HTML element inside the `<div>` which is rendered by React using `render()` function?
+## What happens to the loading text?
 
-```html
-<!-- index.html -->
-<div id="root">
-    <h1>Hello World</h1>
-</div>
-```
-
-```javascript
-// App.js
-const rootElement = ReactDOM.createRoot(document.getElementById('root'));
-rootElement.render(<App />);
-```
-- When we have both HTML inside `<div>` and React trying to render into that same `<div>`. First, the HTML content loads and appears on the page.
-- Then, when React loads, this javascript code tells React "replace whatever is in that div with our React app (`<App />`)."
-
-So while your React code is loading, users see the HTML content. Once React is ready, it swaps out the HTML content with your React app.
-
-It's like having a "Loading..." message that gets replaced by your actual app once it's ready!
-
+The first render into a root created by `createRoot` replaces the container’s existing children. If the server already rendered the React app and you want to reuse that markup, look into `hydrateRoot`.
 
 ## What is the difference between a framework and a library?
 
@@ -176,3 +155,15 @@ React follows a process called **reconciliation** to sync changes, which happens
 
 This process ensures efficient updates by minimizing direct manipulation of the Real DOM.
 
+## Check your understanding
+
+What should you check when the root container is missing?
+
+??? success "Show answer"
+    Match the HTML element’s ID to the selector and make sure the element exists before calling `createRoot`.
+
+## Continue learning
+
+- Next lesson · [Setting up React with Parcel](ignition.md)
+- All lessons · [React learning path](index.md)
+- Related · [JavaScript execution contexts](../javascript/how-javascript-works.md)

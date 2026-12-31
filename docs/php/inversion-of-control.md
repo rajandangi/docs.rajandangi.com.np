@@ -1,4 +1,11 @@
-In our previous section, we discussed Dependency Injection (DI), the practice of giving an object its dependencies from the outside instead of letting it create them internally. This is a great first step towards cleaner code.
+---
+title: "Inversion of control and PHP interfaces"
+description: "Define a payment contract and switch service implementations without editing the gateway."
+---
+
+# Inversion of control and PHP interfaces
+
+In the [dependency injection lesson](dependency-injection.md), we discussed constructor injection, the practice of giving an object its dependencies from the outside instead of letting it create them internally. This is a great first step towards cleaner code.
 
 However, look at this DI example again:
 
@@ -32,11 +39,13 @@ IoC is a broader design *principle*.
 
 One of the most common ways to achieve IoC for managing dependencies is by using **Interfaces** combined with **Dependency Injection**.
 
+Create a fresh folder. Save the four files below together and run `php example.php`. The earlier snippet illustrates the problem and stays outside this example.
+
 ### Step 1: Define a Contract (Interface)
 
 An interface defines *what* methods a class must have, without specifying *how* they are implemented. It's a contract.
 
-```php
+```php title="Contracts.php"
 <?php
 // The Contract: Any class implementing this MUST provide these methods
 interface PaymentContract {
@@ -57,7 +66,7 @@ This says: "Anything that wants to be considered a `PaymentContract` must be abl
 
 Now, modify `PaymentGateWay` to depend on the `PaymentContract` interface:
 
-```php
+```php title="PaymentGateWay.php"
 <?php
 class PaymentGateWay { // Our final, flexible version
     protected $paymentService; // Can hold ANY object that fulfills the PaymentContract
@@ -84,9 +93,9 @@ Now, `PaymentGateWay` is happy as long as it receives *something* that knows how
 
 ### Step 3: Fulfill the Contract
 
-Make our specific payment services (`ChargeBee`, and a new `Stripe` class) promise to fulfill the `PaymentContract`. Note they also implement the `SubscriptionContract` for their internal needs, demonstrating how interfaces can be composed.
+Make our specific payment services (`ChargeBee`, and a new `Stripe` class) promise to fulfill the `PaymentContract`. Each service receives a separate object that implements `SubscriptionContract`.
 
-```php
+```php title="Providers.php"
 <?php
 // --- Stripe Implementation ---
 class StripeSubscription implements SubscriptionContract {
@@ -136,8 +145,12 @@ class ChargeBee implements PaymentContract { // <-- Chargebee also promises to f
 
 The *control* of deciding *which specific implementation* (`ChargeBee` or `Stripe`) to use is now completely *outside* the `PaymentGateWay` class. It resides in the code that sets up the objects (often called the **Composition Root**).
 
-```php
+```php title="example.php"
 <?php
+require_once __DIR__ . '/Contracts.php';
+require_once __DIR__ . '/PaymentGateWay.php';
+require_once __DIR__ . '/Providers.php';
+
 // --- Setting up Chargebee ---
 echo "--- Using Chargebee ---\n";
 $chargebeeSub = new ChargeBeeSubscription();
@@ -163,6 +176,8 @@ $gatewayUsingStripe->charge();
 $gatewayUsingStripe->cancelUserSubscription();
 ?>
 ```
+
+The output should show a payment and cancellation for Chargebee, then a payment and cancellation for Stripe. Both use the same gateway class.
 
 !!! tip "This Shift is Inversion of Control!"
     The responsibility for deciding *which* `PaymentContract` implementation to use has been **inverted**. It moved from *inside* `PaymentGateWay` to the *outside* setup code.
@@ -245,3 +260,15 @@ The `PaymentGateWay` constructor is the hiring manager:
 When you pass the `ChargeBee` object (`$chargebeeService`), the hiring manager sees that `ChargeBee` meets the requirements (because it implements the interface), so it accepts it. It doesn't care that the worker's specific name is `ChargeBee`, only that it fulfills the `PaymentContract` role.
 
 This is the power of programming to interfaces. It allows for **polymorphism** (treating objects of different classes in a uniform way based on the interface) and **loose coupling**, enabling you to swap implementations easily.
+
+## Check your understanding
+
+Which class decides whether to use Stripe or ChargeBee after the refactor?
+
+??? success "Show answer"
+    The setup code chooses the implementation. The gateway depends on the contract.
+
+## Continue learning
+
+- Review · [Dependency injection in PHP](dependency-injection.md)
+- All lessons · [PHP learning path](index.md)

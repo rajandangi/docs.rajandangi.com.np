@@ -1,4 +1,11 @@
-# First-Class Functions
+---
+title: "First-class functions"
+description: "Pass functions as arguments, return them from other functions and distinguish parameters from arguments."
+---
+
+# First-class functions
+
+*Background · [Hoisting in JavaScript](hoisting.md)*
 
 Functions are fundamental building blocks in JavaScript. But have you ever wondered why sometimes you can call a function *before* you define it, and other times you can't? This difference often boils down to how the function is created. Let's dive in!
 
@@ -228,3 +235,15 @@ greetArrow();
 ```
 
 Arrow functions are very common in modern JavaScript due to their brevity.
+
+## Check your understanding
+
+How do you pass a function named `save` to a caller?
+
+??? success "Show answer"
+    Use `register(save)`. Writing `register(save())` passes the return value.
+
+## Continue learning
+
+- Next lesson · [Callback functions](callback-functions.md)
+- Related · [Higher-order functions](higher-order-functions.md)

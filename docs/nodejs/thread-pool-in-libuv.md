@@ -1,4 +1,11 @@
-# Thread pool in libuv
+---
+title: "The libuv thread pool"
+description: "Distinguish worker-pool tasks from socket I/O and JavaScript worker threads."
+---
+
+# The libuv thread pool { #thread-pool-in-libuv }
+
+*Background · [libuv and asynchronous I/O](libuv-and-async-io.md)*
 
 Many developers know Node.js as {++JavaScript on the server.++} But have you ever wondered:
 
@@ -266,3 +273,14 @@ Node.js is more than just {++JavaScript on the server.++} Its power comes from a
 ## Further Reading
 - [Node.js Event loop architecture (Medium Article by the original author)](https://medium.com/preezma/node-js-event-loop-architecture-go-deeper-node-core-c96b4cec7aa4)
 
+## Check your understanding
+
+Will increasing the thread pool speed up a long JavaScript loop on the main thread?
+
+??? success "Show answer"
+    The loop still runs on the main thread. Split the work or use a worker thread.
+
+## Continue learning
+
+- Next lesson · [Creating an HTTP server with Node.js](creating-a-server.md)
+- Related · [The Node.js event loop](libuv-and-event-loop.md)

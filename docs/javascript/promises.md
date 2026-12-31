@@ -1,4 +1,11 @@
+---
+title: "Promises in JavaScript"
+description: "Inspect pending, fulfilled and rejected promises and build a chain of asynchronous operations."
+---
+
 # Promises in JavaScript
+
+*Background · [Callback functions](callback-functions.md)*
 
 Promises offer a cleaner, more reliable way to handle asynchronous operations in JavaScript compared to traditional callbacks. Let's explore how they work and why they're beneficial.
 
@@ -226,7 +233,7 @@ When you inspect a Promise object (e.g., in browser developer tools), you'll typ
     *   If `rejected`, this holds the reason for failure (usually an `Error` object).
     *   The result is `undefined` while the promise is `pending`.
 
-**Immutability:** Once a Promise settles (becomes `fulfilled` or `rejected`), its state and result cannot change. This makes them reliable carriers of asynchronous outcomes. You can pass a settled promise around without worrying about its value being mutated.
+**Immutability:** Once a Promise settles (becomes `fulfilled` or `rejected`), its state and result cannot change. This makes them reliable carriers of asynchronous outcomes. If the result is an object, code that receives the object can still mutate its properties.
 
 ## Promise Chaining: Escaping Callback Hell
 
@@ -342,3 +349,15 @@ createOrderPromise(cart)
     *   **Control:** Promises solve the "Inversion of Control" problem seen with raw callbacks.
     *   **Chaining:** `.then()` allows chaining asynchronous operations sequentially, avoiding "Callback Hell" and improving readability. Remember to `return` promises within the chain.
     *   **Immutability:** Once settled, a promise's state and result cannot change.
+
+## Check your understanding
+
+What happens if a handler starts a request without returning it?
+
+??? success "Show answer"
+    The chain can advance before the request finishes. Return the request promise to make the next handler wait.
+
+## Continue learning
+
+- Next lesson · [Async and await in JavaScript](promises-async-await.md)
+- Related · [The browser event loop](async-js-and-event-loop.md)

@@ -1,12 +1,15 @@
-# JavaScript: Loosely Typed Language
-
-JavaScript is known as a **loosely typed** (or **weakly typed**) language. This means that variables in JavaScript are **not bound to any specific data type**. You can assign any type of value to a variable, and you can even change its type at any time during the program.
-
+---
+title: "Dynamic typing in JavaScript"
+description: "Reassign a variable across data types and inspect how its value changes."
 ---
 
-## :material-lock-open: Loosely Typed Explained
+# Dynamic typing in JavaScript { #javascript-loosely-typed-language }
 
-In strictly typed languages (like C or C++), you must declare the type of a variable, and it can only store values of that type:
+*Background · [Undefined values and undeclared names](undefined-vs-not-defined.md)*
+
+JavaScript is dynamically typed. Values have types, and a mutable binding can refer to values of different types over time. Type coercion is a separate behavior. For example, `"5" + 1` produces `"51"`.
+
+In statically typed languages (like C or C++), you must declare the type of a variable, and it can only store values of that type:
 
 ```c
 // C language example
@@ -53,6 +56,18 @@ Step 3, a =  Hello World
 
 
 !!! abstract "Key Takeaway"
-    - **Loosely typed** means you don't need to declare variable types.
+    - **Dynamically typed** means you don't need to declare variable types.
     - Variables can change their type at runtime.
     - This provides flexibility, but you need to be careful to avoid type-related bugs
+
+## Check your understanding
+
+After `let cost = 5` and `cost = "5"`, what does `typeof cost` return?
+
+??? success "Show answer"
+    It returns `"string"`. The quotes make the new value a string.
+
+## Continue learning
+
+- Next lesson · [Lexical scope and the scope chain](scope-chain-scope-lexical-environment.md)
+- Related · [Map, filter and reduce](map-filter-reduce.md)

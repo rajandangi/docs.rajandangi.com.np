@@ -1,4 +1,13 @@
-# 06 - Exploring the World
+---
+title: "Fetching data with useEffect"
+description: "Render a loading state and replace it with data when a request completes."
+---
+
+# Fetching data with useEffect { #06-exploring-the-world }
+
+*06 - Exploring the World*
+
+*Background · [React hooks and rendering](lets-get-hooked.md)*
 
 ## Q1: What Are Monolithic and Microservices Architectures?
 
@@ -276,3 +285,15 @@ console.log(phone); // Outputs: undefined
 -  Makes the code easier to read and maintain.
 
 Optional chaining is especially useful when dealing with complex data structures or responses from APIs where certain properties might be missing.
+
+## Check your understanding
+
+How can you keep an old request from overwriting newer data?
+
+??? success "Show answer"
+    Abort the earlier request or ignore its result in the effect cleanup.
+
+## Continue learning
+
+- Next lesson · [React Router and dynamic routes](finding-the-path.md)
+- Related · [Async and await in JavaScript](../javascript/promises-async-await.md)

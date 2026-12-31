@@ -1,25 +1,51 @@
-# 02 - Igniting our app
+---
+title: "Setting up React with Parcel"
+description: "Use npm, a package manifest and Parcel to run a local React project."
+---
 
-## Difference between NPM and NPX
-| NPM                 | NPX                          |
-| :-----------------: | :--------------------------: |
-| NPM is a package manager used to install, delete, and update JavaScript packages on your machine. | NPX is a package executor that allows you to run JavaScript packages directly without installing them.  |
-| NPM installs packages globally, which means your machine may accumulate packages that are no longer needed. | NPX does not install packages, so package pollution on the machine is not a concern. |
-| To use `create-react-app` with NPM, you must first install it globally and then run it, which can be redundant. | The most common use of NPX is the `create-react-app` command. Since it is only needed once to initialize the project, it does not require installation. |
+# Setting up React with Parcel { #02-igniting-our-app }
 
+*02 - Igniting our app*
 
-## What is a Bundler?
+## Set up a project
 
-- A JavaScript bundler is a tool that combines your code and all its dependencies into one JavaScript file.
-- It is a development tool that merges many JavaScript files into a single, production-ready file that can be loaded in the browser.
-- The top 5 bundlers in JavaScript are:
-  - Browserify
-  - ESbuild
-  - Parcel
-  - Rollup
-  - Webpack
+Use Node.js 22 or 24 with npm. In a new project directory run these commands.
 
-`package.json` is a configuration file for npm. Create React App uses the Webpack bundler behind the scenes.
+```bash
+npm init -y
+npm pkg delete main
+npm install react@19 react-dom@19
+npm install -D parcel@2
+```
+
+```html title="index.html"
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8"><title>React with Parcel</title></head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./app.jsx"></script>
+  </body>
+</html>
+```
+
+```jsx title="app.jsx"
+import { createRoot } from "react-dom/client";
+
+function App() {
+  return <h1>Hello from React</h1>;
+}
+
+createRoot(document.getElementById("root")).render(<App />);
+```
+
+Run `npx parcel index.html` and open the local URL printed by Parcel. Look for the heading “Hello from React”.
+
+| Tool | Role |
+| --- | --- |
+| npm | Installs dependencies locally by default and records versions in the project. |
+| npx | Runs a package executable, using a local copy when available. It can download missing packages. |
+| Parcel | Bundles application modules and assets into files for the browser. |
 
 ## Types of Dependencies
 
@@ -88,25 +114,9 @@ npx parcel index.html
     - If you specify a build option (e.g., `npx parcel build index.html`), Parcel will create an optimized, production-ready bundle.
     - It minifies the code and optimizes assets for better performance.
 
-## Why Should CDN Links Not Be Used to Bring React and React-DOM into the Project?
+## Loading modules
 
-- **Network Dependency**: Using CDN links requires a network call to bring React into the project.
-- **Version Management**: Currently, we use React version 18, which is specified in the CDN link. If React version 19 is released in the future, we will need to update the CDN links.
-- **Local Installation**: Installing React using `npm install react` stores React in `node_modules`, avoiding dependency issues.
-- **Internet Requirement**: To get React from a CDN link, an internet connection is necessary.
-
-## Browser Scripts Cannot Have Imports/Exports
-
-- **Error on Removal of CDN Links**: When React is installed and CDN links are removed, an error `Uncaught ReferenceError: React is not defined` occurs.
-- **Importing React**: This happens because React is installed but not imported into the JavaScript file.
-```javascript
-import React from 'react';
-```
-- **Import/Export Error**: Importing React this way results in an error `Browser scripts cannot have imports or exports`.
-- **Script Tag Modification**: Since `app.js` is imported in `index.html` using a `<script>` tag, the browser treats it as a normal JavaScript file. To indicate that it is a module, add an extra attribute to the `<script>` tag:
-```html
-<script type="module" src="./app.js"></script>
-```
+The [first lesson](inception.md) uses React 18 CDN scripts. In this project Parcel resolves imports from installed packages. Use `type="module"` on the entry script and import each API you need.
 
 ## HMR (Hot Module Replacement)
 
@@ -171,3 +181,15 @@ import React from 'react';
 ```
 - Parcel uses `browserslist` from `node_modules` to ensure compatibility.
 - **Reference**: Refer to [browserslist.dev](https://browserslist.dev)
+
+## Check your understanding
+
+Why install Parcel as a development dependency?
+
+??? success "Show answer"
+    It builds the app during development and packaging. The browser loads the resulting files.
+
+## Continue learning
+
+- Next lesson · [JSX and function components](laying-the-foundation.md)
+- Related · [CommonJS and ES modules](../nodejs/commonjs-and-es-modules.md)

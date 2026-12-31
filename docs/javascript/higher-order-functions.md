@@ -1,4 +1,11 @@
-# Higher-Order Functions in JavaScript
+---
+title: "Higher-order functions"
+description: "Extract repeated logic by passing the calculation into a reusable function."
+---
+
+# Higher-order functions { #higher-order-functions-in-javascript }
+
+*Background · [First-class functions](first-class-functions.md)*
 
 Imagine you have a list of numbers, say, the radii of different circles: `[3, 1, 2, 4]`. Now, what if you need to calculate the area for each circle? And then the circumference? And maybe the diameter too?
 
@@ -115,3 +122,15 @@ Using Higher-Order Functions leads to:
 4.  **Functional Programming:** HOFs are a cornerstone of functional programming, encouraging the use of pure functions and immutable data.
 
 By treating functions as first-class citizens (meaning they can be passed around like any other variable), JavaScript empowers you to write more modular, expressive, and maintainable code.
+
+## Check your understanding
+
+Is a function that returns another function higher-order?
+
+??? success "Show answer"
+    Yes. Accepting or returning a function is enough.
+
+## Continue learning
+
+- Next lesson · [Map, filter and reduce](map-filter-reduce.md)
+- Related · [Callback functions](callback-functions.md)

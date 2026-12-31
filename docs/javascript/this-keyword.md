@@ -1,4 +1,11 @@
-# 🪟 The `this` Keyword in JavaScript
+---
+title: "How JavaScript sets this"
+description: "Inspect the global object and compare the value of this in different calling contexts."
+---
+
+# How JavaScript sets this { #the-this-keyword-in-javascript }
+
+*Background · [Function calls and local variables](function-invocation-and-variable-environment.md)*
 
 Understanding the `this` keyword is essential for mastering JavaScript, as its value changes depending on **how** and **where** it is used. Let's break down its behavior in different contexts.
 
@@ -6,10 +13,10 @@ Understanding the `this` keyword is essential for mastering JavaScript, as its v
 
 ## :globe_with_meridians: Global Context
 
-Let’s start with an **empty JS file**. Even if there's no code, when you run the file:
+Start with a classic browser script. At the top level of an ES module, `this` is `undefined`. In Node.js CommonJS files, top-level `this` starts as `module.exports`.
 
 - The JavaScript engine creates a **Global Execution Context (GEC)**.
-- A **global object**, called `window` in browsers, is created.
+- The script runs in the page’s existing global environment.
 - The `this` keyword is initialized to refer to this global object.
 
 --8<-- "includes/this/empty-file.svg"
@@ -173,7 +180,7 @@ button.addEventListener('click', function () {
 
 
 !!! quote "Quick Reference"
-    - In a plain function call, `this` refers to the **global object** (`window` in browsers, `global` in Node.js).
+    - In a non-strict plain function call, `this` refers to the **global object** (`window` in browsers, `global` in Node.js).
     - Inside an object method, `this` refers to the **object**.
     - In arrow functions, `this` is inherited (lexical).
     - In DOM event handlers, `this` is the element on which the handler is placed.
@@ -182,3 +189,15 @@ button.addEventListener('click', function () {
 
 !!! tip
     An empty JS file is the shortest possible JS program, since it still sets up the global context (`window`, `this`, etc.).
+
+## Check your understanding
+
+What is `this` at the top level of a browser ES module?
+
+??? success "Show answer"
+    It is `undefined`. A classic browser script uses the window proxy instead.
+
+## Continue learning
+
+- Next lesson · [Undefined values and undeclared names](undefined-vs-not-defined.md)
+- Related · [Call, apply and bind](call-apply-bind.md)

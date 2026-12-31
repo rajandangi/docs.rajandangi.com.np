@@ -1,4 +1,11 @@
-# JavaScript on Server
+---
+title: "JavaScript on the server"
+description: "Explore how Node.js combines V8 with file and networking APIs to serve clients."
+---
+
+# JavaScript on the server { #javascript-on-server }
+
+*Background · [The browser event loop](../javascript/async-js-and-event-loop.md)*
 
 !!! question "What is a Server?"
 
@@ -30,7 +37,7 @@ Key features of V8 include:
 - Written in C++ with the ability to be embedded into any C++ application
 - Implements ECMAScript and WebAssembly standards
 - Runs on various operating systems (Windows, macOS, Linux) and processors (x64, IA-32, ARM)
-- Compiles JavaScript directly to native machine code before execution, rather than interpreting it
+- Interprets bytecode and can compile frequently executed code to optimized machine code
 
 ## JavaScript Runtime and Node.js
 
@@ -63,3 +70,16 @@ Low-level code refers to programming languages that are closer to machine langua
 
 1. **Assembly Language**: Uses symbolic representations for operations, making it somewhat more readable for humans while still maintaining a direct correlation to machine instructions
 2. **Machine Language**: The most basic form, consisting of binary (0s and 1s) instructions that CPUs directly execute
+
+## Check your understanding
+
+Which part executes your JavaScript in Node.js?
+
+??? success "Show answer"
+    V8 executes JavaScript. Node.js provides APIs for working with files and network connections.
+
+## Continue learning
+
+- Next lesson · [The Node.js REPL and globals](nodejs-repl.md)
+- All lessons · [Node.js learning path](index.md)
+- Related · [JavaScript engines and runtimes](../javascript/js-engine-architecture.md)

@@ -1,4 +1,12 @@
-# 14 - useRef hook
+---
+title: "React useRef and DOM references"
+description: "Focus inputs, store mutable values and decide when a component needs state."
+---
+
+# React useRef and DOM references { #14-useref-hook }
+
+*Background · [React hooks and rendering](lets-get-hooked.md)*
+
 ----
 
 ## 🔗 Understanding `useRef` in React
@@ -544,11 +552,9 @@ const ManagedMemoryLeakComponent = () => {
 export default ManagedMemoryLeakComponent;
 ```
 
-### 5. **Refs Not Updating Immediately**
+### 5. Reading a ref after a change
 
-!!! bug
-    Updates to refs are synchronous, but accessing them immediately after setting can sometimes lead to unexpected behaviors, especially within event handlers.
-
+A write to `ref.current` is synchronous. Read it in the same event handler to see the new value. Use state when the change should update the displayed UI.
 
 **Example: Immediate Access After Update**
 
@@ -579,11 +585,7 @@ const ImmediateAccessRef = () => {
 export default ImmediateAccessRef;
 ```
 
-While this example works as expected, issues can arise in more complex scenarios where multiple updates happen in quick succession or within nested events, leading to potential inconsistencies.
-
-!!! success "Solution"
-    To ensure the latest value is accessed, use the updated ref value within the next render cycle or within a `useEffect` hook to guarantee the value is up-to-date.
-
+Try removing the change handler. The input still changes on screen, but the ref keeps its initial value.
 
 ### 6. **Server-Side Rendering (SSR) Considerations**
 
@@ -679,3 +681,15 @@ export default SafeSSRComponent;
 The `useRef` hook is a powerful tool in React for managing mutable values and interacting directly with DOM elements without the overhead of state management. In the provided `Login` component example, `useRef` simplifies form handling by providing direct access to input values, enhancing both performance and code readability. However, it's crucial to use `useRef` judiciously to avoid bypassing React's declarative patterns and to prevent potential issues like memory leaks or inconsistent UI states.
 
 Understanding the **caveats and pitfalls** of `useRef`, such as memory leaks and inconsistent UI states, is essential for building efficient and maintainable React applications. By adhering to best practices and being mindful of potential issues, you can leverage `useRef` effectively without compromising the integrity of your components.
+
+## Check your understanding
+
+Does assigning to `ref.current` redraw the screen?
+
+??? success "Show answer"
+    The assignment is immediate but does not schedule a render. Use state for visible changes.
+
+## Continue learning
+
+- Next lesson · [React useMemo and expensive calculations](use-memo.md)
+- Related · [Fetching data with useEffect](exploring-the-world.md)

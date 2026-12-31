@@ -1,4 +1,13 @@
-# 10 - Jo Dikhta Hai, Vo Bikta Hai
+---
+title: "Styling React components"
+description: "Compare inline styles, CSS Modules, stylesheets and conditional classes."
+---
+
+# Styling React components { #10-jo-dikhta-hai-vo-bikta-hai }
+
+*10 - Jo Dikhta Hai, Vo Bikta Hai*
+
+*Background · [Props and lists in React](talk-is-cheap-show-me-the-code.md)*
 
 ## Exploring Ways to Style React Components with CSS
 
@@ -147,3 +156,14 @@ function App() {
     - For larger projects, CSS Modules or Styled Components can help maintain organized and scalable styles.
     - Conditional styling enhances interactivity and user experience by dynamically changing styles based on state or props.
 
+## Check your understanding
+
+How can two components each use a local `.button` class?
+
+??? success "Show answer"
+    Give each a CSS Module and import the generated class name from its own file.
+
+## Continue learning
+
+- Next lesson · [State management and the Context API](data-is-the-new-oil.md)
+- Related · [JSX and function components](laying-the-foundation.md)

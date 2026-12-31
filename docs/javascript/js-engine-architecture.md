@@ -1,4 +1,11 @@
-# JavaScript Engine Architecture
+---
+title: "JavaScript engines and runtimes"
+description: "Follow parsing, compilation, execution and garbage collection inside a JavaScript runtime."
+---
+
+# JavaScript engines and runtimes { #javascript-engine-architecture }
+
+*Background · [The JavaScript call stack](javascript-call-stack.md)*
 
 :thinking: Ever wondered how the JavaScript code you write actually *runs*? It's not magic! It happens inside something called a **JavaScript Runtime Environment**, and at the heart of it lies the JavaScript Engine. Let's peel back the layers and see what's going on under the hood, focusing on Google's powerful V8 engine.
 
@@ -249,3 +256,15 @@ Callback
 So, `setTimeout(0)` is a useful trick to **defer** the execution of a function until the Call Stack is clear. It essentially says, "Run this function as soon as possible, but *after* the current synchronous code finishes."
 
 Understanding the JRE, the engine, the call stack, and the event loop is crucial for writing efficient and predictable JavaScript, especially when dealing with asynchronous operations!
+
+## Check your understanding
+
+Why can a zero-delay timer run late?
+
+??? success "Show answer"
+    Synchronous work occupies the thread. The callback waits for the current task and queued microtasks to finish.
+
+## Continue learning
+
+- Next lesson · [Nested callbacks and error handling](callback-hell.md)
+- Related · [JavaScript on the server](../nodejs/js-on-server.md)

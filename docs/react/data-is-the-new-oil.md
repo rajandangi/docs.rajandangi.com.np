@@ -1,4 +1,13 @@
-# 11 - Data is the New Oil
+---
+title: "State management and the Context API"
+description: "Coordinate siblings by lifting state and share values through a context provider."
+---
+
+# State management and the Context API { #11-data-is-the-new-oil }
+
+*11 - Data is the New Oil*
+
+*Background · [React hooks and rendering](lets-get-hooked.md)*
 
 ## 🛠️ Higher-Order Components (HOC) 🛠️
 
@@ -434,3 +443,15 @@ class MyProvider extends React.Component {
 ```
 
 In this example, if no `value` is provided to `MyContext.Provider`, it will use the default value `"Default Value"`. Any component that consumes this context using `MyContext.Consumer` will receive the default value if there is no Provider higher up in the tree supplying a different value.
+
+## Check your understanding
+
+Two sibling panels must never be open together. Where should the active ID live?
+
+??? success "Show answer"
+    Keep one active ID in the common parent and pass each panel its open state.
+
+## Continue learning
+
+- Next lesson · [Redux Toolkit and store management](lets-build-our-store.md)
+- Related · [Props and lists in React](talk-is-cheap-show-me-the-code.md)

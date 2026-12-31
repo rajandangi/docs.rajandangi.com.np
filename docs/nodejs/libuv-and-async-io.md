@@ -1,4 +1,12 @@
-# libuv and Async I/O
+---
+title: "libuv and asynchronous I/O"
+description: "Follow asynchronous work from JavaScript through libuv to the operating system."
+---
+
+# libuv and asynchronous I/O { #libuv-and-async-io }
+
+*Background · [The browser event loop](../javascript/async-js-and-event-loop.md)*
+
 The Node.js Wikipedia page mentions that **Node.js has an event-driven architecture capable of asynchronous I/O.** This is a key feature of Node.js, made possible by the underlying library called **libuv**.
 
 In this section, we will explore this concept in detail, including how Node.js handles asynchronous I/O operations and the role of [libuv](https://docs.libuv.org/en/v1.x/) in this process.
@@ -216,3 +224,15 @@ Blocking I/O tasks make the CPU sit idle until a response is received, wasting r
 ---
 ## Further Reading
 - [Trust Issue with setTimeout](../javascript/async-js-and-event-loop.md)
+
+## Check your understanding
+
+Why can JavaScript keep running while a file read is pending?
+
+??? success "Show answer"
+    The runtime schedules the I/O and delivers its result to a callback later.
+
+## Continue learning
+
+- Next lesson · [The Node.js event loop](libuv-and-event-loop.md)
+- Related · [The libuv thread pool](thread-pool-in-libuv.md)

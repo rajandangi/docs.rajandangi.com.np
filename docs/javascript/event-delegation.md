@@ -1,4 +1,11 @@
-# Event Delegation
+---
+title: "Event delegation and propagation"
+description: "Trace capture, target and bubbling phases and handle clicks with a parent listener."
+---
+
+# Event delegation and propagation { #event-delegation }
+
+*Background · [Callback functions](callback-functions.md)*
 
 Event propagation is how events travel through the DOM tree. When an event occurs on an element, it doesn't just affect that element but also travels through its ancestors in the DOM hierarchy. There are two main phases of event propagation:
 
@@ -54,6 +61,8 @@ Event delegation is a technique that leverages event bubbling to handle events e
 
 ### Example
 
+Use the HTML above with this listener alone. Remove the earlier child handler because `stopPropagation()` would prevent the parent from seeing the click.
+
 ```javascript
 document.querySelector('#parent').addEventListener('click', function (e) {
     if (e.target.id === 'child') {
@@ -87,8 +96,20 @@ This pattern is particularly useful when working with lists, tables, or any UI w
 
 ## Further Reading
 
-1. Event Deligation:
+1. Event delegation:
 <iframe width="90%" height="380" src="https://www.youtube.com/embed/cOoP8-NPLSo" title="Learn Event Delegation In 10 Minutes" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 2. JavaScript Event Listeners:
 <iframe width="90%" height="380" src="https://www.youtube.com/embed/XF1_MlZ5l6M" title="Learn JavaScript Event Listeners In 18 Minutes" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+## Check your understanding
+
+A button contains a span. How can a parent recognize a click on either element?
+
+??? success "Show answer"
+    Use `event.target.closest("button")` and check that the button belongs to the parent.
+
+## Continue learning
+
+- Related · [The browser event loop](async-js-and-event-loop.md)
+- All lessons · [JavaScript learning path](index.md)

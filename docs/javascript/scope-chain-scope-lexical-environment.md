@@ -1,4 +1,11 @@
-# Scope Chain, Scope and Lexical Environment
+---
+title: "Lexical scope and the scope chain"
+description: "Follow JavaScript as it looks up a name across nested functions."
+---
+
+# Lexical scope and the scope chain { #scope-chain-scope-and-lexical-environment }
+
+*Background · [Function calls and local variables](function-invocation-and-variable-environment.md)*
 
 This article explores three fundamental concepts in JavaScript: Scope, Lexical Environment, and the Scope Chain. Understanding these is crucial for writing predictable and bug-free code.
 
@@ -271,3 +278,15 @@ When paused at the breakpoint:
 3.  **Scope Panel (for `c`):** Shows its Local scope (no variables of its own), its Closure scope (containing `b` from `a`), and the Global scope. This visually represents the Scope Chain.
 
     ![Browser Debugger Scope Panel view for function c, showing Local, Closure(a), Global](./assets/lexical-scope/debugger-scope-c.webp){ loading=lazy width=1344 height=518 }
+
+## Check your understanding
+
+Does a function inherit local variables from whoever calls it?
+
+??? success "Show answer"
+    It looks up names where it was defined. The caller’s local variables are outside that chain unless they are also in an enclosing scope.
+
+## Continue learning
+
+- Next lesson · [Let, const and the temporal dead zone](temporal-dead-zone.md)
+- Related · [JavaScript closures](closures.md)

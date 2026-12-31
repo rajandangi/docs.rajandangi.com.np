@@ -7,11 +7,11 @@ hide:
 
 # How does it work?
 
-I write these docs while I learn how a language or a tool works. Most have code you can run.
+I write these docs while I learn how a language or a tool works. Choose a learning path or jump straight to a question. Try the editable examples in the JavaScript lessons.
 
 My projects, articles and contact details are on my main site, [rajandangi.com.np](https://rajandangi.com.np/).
 
-## Topics
+## Learning paths
 
 <div class="grid cards" markdown>
 
@@ -39,8 +39,9 @@ My projects, articles and contact details are on my main site, [rajandangi.com.n
 
 ## Where to start
 
-- [Closures and timers](javascript/setTimeout-and-closures.md): why a loop that starts five timers prints the same number five times.
+- [Run your first example](javascript/how-javascript-works.md): predict two console messages, then change the code and try again.
+- [Closures and timers](javascript/timers-and-closures.md): why a loop that starts five timers prints the same number five times.
 - [Promise APIs](javascript/promise-apis-all-allsettled-race-any.md): when to use `all`, `allSettled`, `race` or `any`.
 - [Libuv and the event loop](nodejs/libuv-and-event-loop.md): which callback Node.js runs first.
-- [useMemo](react/useMemo.md): how to stop React repeating a slow calculation on every render.
+- [useMemo](react/use-memo.md): how to stop React repeating a slow calculation on every render.
 - [Dependency injection](php/dependency-injection.md): why a class shouldn't create the services it needs.

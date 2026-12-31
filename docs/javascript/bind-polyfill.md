@@ -1,4 +1,9 @@
-# Polyfill for `bind()`
+---
+title: "Implementing a simplified bind"
+description: "Build a teaching version of bind that combines preset arguments with later ones."
+---
+
+# Implementing a simplified bind { #polyfill-for-bind }
 
 Sometimes, you want to use modern JavaScript features, but not all environments support them. For example, some older browsers might not have the `bind()` method. So how do you ensure your functions still work as expected?
 
@@ -76,4 +81,16 @@ printMyName2('Karnali');
 // Output: John Doe from Salyan, Karnali
 ```
 
-Just like the built-in `bind()`, the polyfill creates a new function with the desired `this` context and preset arguments.
+This exercise covers ordinary calls and partial application. It omits constructor behavior with `new`, function metadata and other details of native `bind`. Keep it in a practice file.
+
+## Check your understanding
+
+If you bind the first argument to 2 and later pass 3, what arguments arrive?
+
+??? success "Show answer"
+    The original function receives `2, 3` in that order.
+
+## Continue learning
+
+- Next lesson · [Function currying](function-currying.md)
+- Review · [Call, apply and bind](call-apply-bind.md)

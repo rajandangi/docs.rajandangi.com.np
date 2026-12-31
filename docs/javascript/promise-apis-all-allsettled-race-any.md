@@ -1,4 +1,11 @@
-# Promise APIs
+---
+title: "Promise.all, allSettled, race and any"
+description: "Choose a promise combinator by comparing completion times, failures and result order."
+---
+
+# Promise.all, allSettled, race and any { #promise-apis }
+
+*Background · [Promises in JavaScript](promises.md)*
 
 Ever scrambled to manage several asynchronous tasks in JavaScript, such as fetching data from different APIs all at once? JavaScript’s Promise APIs give you powerful tools to coordinate these operations, regardless of whether you’re waiting for everything, just need the first result, or want to know every outcome.
 
@@ -482,3 +489,15 @@ Think of it like this:
 *   Settling can result in *fulfillment* (success) or *rejection* (failure).
 *   `resolve()` is the function you call to move a promise to the *fulfilled* state.
 *   `reject()` is the function you call to move a promise to the *rejected* state.
+
+## Check your understanding
+
+Which method keeps every outcome even when two requests fail?
+
+??? success "Show answer"
+    `Promise.allSettled` returns a record for each input in input order.
+
+## Continue learning
+
+- Next lesson · [Debouncing and throttling](debouncing-throttling.md)
+- Related · [Async and await in JavaScript](promises-async-await.md)

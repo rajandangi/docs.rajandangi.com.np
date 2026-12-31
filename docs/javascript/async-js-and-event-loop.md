@@ -1,12 +1,11 @@
-# Asynchronous JavaScript & The Event Loop
-
-Ever wondered how JavaScript, known for being single-threaded, handles tasks that take time, like fetching data or waiting for a timer, without freezing everything else? This is where the magic of the asynchronous model, powered by the browser environment and the Event Loop, comes into play.
-
 ---
-## Prerequisite:
-If you don’t understand how the Call Stack works, I highly recommend reading this first:
-:octicons-link-external-16: [JavaScript Call Stack](javascript-call-stack.md)
+title: "The browser event loop"
+description: "Trace browser timers, events and promise reactions through tasks and microtasks."
 ---
+
+# The browser event loop { #asynchronous-javascript-the-event-loop }
+
+How can a browser wait for a timer and still handle a click? Start with the [JavaScript call stack](javascript-call-stack.md), then trace when each callback gets its turn.
 
 ## :thinking: The Puzzle: JavaScript's Synchronous Nature
 
@@ -292,3 +291,15 @@ JavaScript achieves asynchronicity not through multi-threading within the JS Eng
 3.  The **Callback Queue** holds callbacks from less urgent async operations (timers, clicks).
 4.  The **Microtask Queue** holds callbacks from more urgent async operations (Promises).
 5.  The **Event Loop** constantly monitors the Call Stack and the Queues, moving callbacks from the queues (Microtasks first!) onto the stack when the stack is empty, allowing asynchronous operations to integrate back into the synchronous flow without blocking.
+
+## Check your understanding
+
+Which runs first when a script queues a resolved promise reaction and a zero-delay timer?
+
+??? success "Show answer"
+    The promise reaction runs at the microtask checkpoint before the timer task.
+
+## Continue learning
+
+- Next lesson · [JavaScript engines and runtimes](js-engine-architecture.md)
+- Review · [Function currying](function-currying.md)

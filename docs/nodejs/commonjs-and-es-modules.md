@@ -1,4 +1,11 @@
-# Module Export & Require
+---
+title: "CommonJS and ES modules"
+description: "Export functions and share code with require, import and directory modules."
+---
+
+# CommonJS and ES modules { #module-export-require }
+
+*Background · [The Node.js REPL and globals](nodejs-repl.md)*
 
 Splitting code into multiple files keeps a Node.js project organized and maintainable. In this chapter, we'll explore how to share functionality between files using CommonJS (CJS) and ES Modules (ESM).
 
@@ -205,3 +212,15 @@ Overall, ES Modules offer non‑blocking loading and built‑in strict mode, mak
 - ES Modules use `import` and `export`.
 - Organize with folders, `index.js`, or JSON imports.
 - Choose CJS for legacy, ESM for modern codebases.
+
+## Check your understanding
+
+How can you mark two files as different module types in the same folder?
+
+??? success "Show answer"
+    Use `.cjs` for CommonJS and `.mjs` for ES modules.
+
+## Continue learning
+
+- Next lesson · [How Node.js loads modules](diving-into-nodejs-repo.md)
+- Related · [First-class functions](../javascript/first-class-functions.md)

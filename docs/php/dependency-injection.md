@@ -1,4 +1,9 @@
-# Dependency Injection in PHP
+---
+title: "Dependency injection in PHP"
+description: "Move payment service construction outside a class and pass the service through its constructor."
+---
+
+# Dependency injection in PHP
 
 Ever found yourself writing a class, and inside one of its methods, you suddenly need functionality from *another* class? The quick solution is often to just create an instance of that other class right there: `$helper = new HelperClass();`. While easy, this seemingly small decision can lead to headaches down the road, making your code rigid and hard to test.
 
@@ -81,9 +86,12 @@ class PaymentGateWay_Better {
 ?>
 ```
 
-```php title="Usage Example (Injecting the Dependency)"
+Save the two classes above in separate files with the names shown. Put this script beside them and run `php example.php`. The final line should say `Processing via Chargebee...`.
+
+```php title="example.php"
 <?php
-// --- How we use it NOW ---
+require_once __DIR__ . '/ChargeBee.php';
+require_once __DIR__ . '/PaymentGateWay_Better.php';
 echo "Setting up the Better Payment Gateway:\n";
 
 // Step 1: Create the dependency *outside* the consuming class
@@ -112,4 +120,16 @@ Dependency Injection, especially Constructor Injection, is a huge step forward. 
 
 However, notice our `PaymentGateWay_Better` *still demands a specific concrete class*: `ChargeBee`. We've improved visibility and testability, but we still have **tight coupling** to that specific implementation. What if we want to seamlessly swap `ChargeBee` for `Stripe` *without* changing `PaymentGateWay_Better` at all?
 
-This is where **programming to interfaces** and the **Inversion of Control (IoC)** principle come into play. Stay tuned as we explore how to achieve truly flexible and decoupled components!
+This is where **programming to interfaces** and the **Inversion of Control (IoC)** principle come into play. Continue to [inversion of control](inversion-of-control.md) to make the payment service replaceable.
+
+## Check your understanding
+
+How can a test avoid contacting a payment provider?
+
+??? success "Show answer"
+    Inject a fake with the required type and record calls to its payment method.
+
+## Continue learning
+
+- Next lesson · [Inversion of control and PHP interfaces](inversion-of-control.md)
+- All lessons · [PHP learning path](index.md)

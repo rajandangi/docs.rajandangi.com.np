@@ -1,4 +1,13 @@
-# 12 - Let's Build Our Store
+---
+title: "Redux Toolkit and store management"
+description: "Configure a store, write a slice and connect React components to Redux."
+---
+
+# Redux Toolkit and store management { #12-lets-build-our-store }
+
+*12 - Let's Build Our Store*
+
+*Background · [State management and the Context API](data-is-the-new-oil.md)*
 
 ## 💡 What is Redux?
 
@@ -368,3 +377,15 @@ Managing state in Redux has evolved over time. Here's how it has changed:
 8. **Faster Development**: Reduced setup time
 
 Redux Toolkit streamlines Redux development by providing essential tools and simplifying common tasks, making it an excellent choice for both new projects and existing applications.
+
+## Check your understanding
+
+How does a component request a change to a slice?
+
+??? success "Show answer"
+    Dispatch an action created by the slice. Its reducer describes how the state changes.
+
+## Continue learning
+
+- Next lesson · [React testing with Jest and Testing Library](time-for-test.md)
+- Related · [Map, filter and reduce](../javascript/map-filter-reduce.md)
