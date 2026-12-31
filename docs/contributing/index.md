@@ -31,14 +31,11 @@ git clone git@github.com:<YOUR_USERNAME>/docs.rajandangi.com.np.git
 
 ### Locally building and serving
 
-Install `mkdocs` using any of the methods specified in the
-[official documentation](http://www.mkdocs.org/#installation).
-
-The current theme used for mkdocs is `material`. You will need to
-install the theme as well.
+Install MkDocs and its theme, Material for MkDocs. `requirements.txt` sets
+the versions, and the live site uses the same ones.
 
 ```bash
-pip install mkdocs-material
+pip install -r requirements.txt
 ```
 
 To serve the docs locally, run:
