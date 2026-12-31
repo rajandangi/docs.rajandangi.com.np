@@ -65,7 +65,7 @@
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
-         <loc>https://docs.rajandangi.com.np/javascript/event-deligation/</loc>
+         <loc>https://docs.rajandangi.com.np/javascript/event-delegation/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
@@ -101,10 +101,6 @@
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
-         <loc>https://docs.rajandangi.com.np/javascript/let-const-and-Temporal-Dead-Zone/</loc>
-         <lastmod>2026-12-31</lastmod>
-    </url>
-    <url>
          <loc>https://docs.rajandangi.com.np/javascript/loosely-typed-language/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
@@ -129,11 +125,15 @@
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
-         <loc>https://docs.rajandangi.com.np/javascript/setTimeout-and-closures/</loc>
+         <loc>https://docs.rajandangi.com.np/javascript/temporal-dead-zone/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
          <loc>https://docs.rajandangi.com.np/javascript/this-keyword/</loc>
+         <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.rajandangi.com.np/javascript/timers-and-closures/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
@@ -142,6 +142,10 @@
     </url>
     <url>
          <loc>https://docs.rajandangi.com.np/nodejs/</loc>
+         <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.rajandangi.com.np/nodejs/commonjs-and-es-modules/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
@@ -157,15 +161,11 @@
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
-         <loc>https://docs.rajandangi.com.np/nodejs/libuv-%26-async-io/</loc>
+         <loc>https://docs.rajandangi.com.np/nodejs/libuv-and-async-io/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
          <loc>https://docs.rajandangi.com.np/nodejs/libuv-and-event-loop/</loc>
-         <lastmod>2026-12-31</lastmod>
-    </url>
-    <url>
-         <loc>https://docs.rajandangi.com.np/nodejs/module-export-%26-require/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
@@ -245,15 +245,11 @@
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
-         <loc>https://docs.rajandangi.com.np/react/useMemo/</loc>
+         <loc>https://docs.rajandangi.com.np/react/use-memo/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
-         <loc>https://docs.rajandangi.com.np/react/useRef-hook/</loc>
-         <lastmod>2026-12-31</lastmod>
-    </url>
-    <url>
-         <loc>https://docs.rajandangi.com.np/reference/</loc>
+         <loc>https://docs.rajandangi.com.np/react/use-ref/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>

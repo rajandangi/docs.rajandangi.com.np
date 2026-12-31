@@ -1,201 +1,519 @@
 /*
-  The colours and type of rajandangi.com.np, applied to Material for MkDocs. The values come from
-  DESIGN.md in that site's repository. Change them there first, so the two sites stay the same.
+  The colours of rajandangi.com.np, set through the theme's own variables:
+  https://squidfunk.github.io/mkdocs-material/setup/changing-the-colors/#custom-colors
+  Fonts and the logo are in mkdocs.yml. Anything not set here keeps the theme's default, including
+  the code and admonition colours, which the theme tunes for reading.
 */
 
-@font-face {
-  font-family: 'Geist';
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('../assets/fonts/geist-latin-wght-normal.woff2') format('woff2');
-}
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #fafaf7;
+  --md-primary-fg-color--light: #fafaf7;
+  --md-primary-fg-color--dark: #eaede9;
+  --md-primary-bg-color: #202522;
+  --md-primary-bg-color--light: #57615a;
 
-@font-face {
-  font-family: 'Geist';
-  font-style: italic;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('../assets/fonts/geist-latin-wght-italic.woff2') format('woff2');
-}
+  --md-accent-fg-color: #16624f;
+  --md-accent-fg-color--transparent: #16624f1a;
+  --md-accent-bg-color: #fafaf7;
+  --md-typeset-a-color: #16624f;
+  --md-typeset-mark-color: #16624f24;
 
-:root {
-  --md-text-font: 'Geist', system-ui;
-  --md-code-font: 'Geist Mono', ui-monospace;
-}
+  --md-default-bg-color: #fafaf7;
+  --md-default-fg-color: #202522;
+  --md-default-fg-color--light: #57615a;
+  --md-default-fg-color--lighter: #57615ab3;
+  --md-default-fg-color--lightest: #2025221f;
 
-/* 1. The colour roles. The theme puts the scheme on <body>. */
-:root,
-[data-md-color-scheme='default'] {
-  --canvas: #fafaf7;
-  --surface: #eaede9;
-  --ink: #202522;
-  --muted: #57615a;
-  --primary: #16624f;
-  --on-primary: #fafaf7;
-  --graphite: #293b34;
-  --shade: #b6c9be;
-}
+  /* Any darker and the theme's code colours fall below 4.5:1. */
+  --md-code-bg-color: #f4f5f1;
+  --md-code-fg-color: #202522;
 
-[data-md-color-scheme='slate'] {
-  --canvas: #151917;
-  --surface: #202923;
-  --ink: #f0f3ed;
-  --muted: #b8c3bb;
-  --primary: #85d7b7;
-  --on-primary: #151917;
-  --graphite: #d6e3da;
-  --shade: #465f54;
-}
-
-/* 2. The theme's own variables, set from those roles. */
-[data-md-color-scheme] {
-  --md-primary-fg-color: var(--primary);
-  --md-primary-fg-color--light: var(--primary);
-  --md-primary-fg-color--dark: var(--primary);
-  --md-primary-bg-color: var(--on-primary);
-  --md-primary-bg-color--light: var(--on-primary);
-  --md-accent-fg-color: var(--primary);
-  --md-accent-fg-color--transparent: color-mix(in srgb, var(--primary) 10%, transparent);
-  --md-accent-bg-color: var(--on-primary);
-  --md-accent-bg-color--light: var(--on-primary);
-
-  --md-default-fg-color: var(--ink);
-  --md-default-fg-color--light: var(--muted);
-  --md-default-fg-color--lighter: var(--shade);
-  --md-default-fg-color--lightest: color-mix(in srgb, var(--shade) 45%, transparent);
-  --md-default-bg-color: var(--canvas);
-  --md-default-bg-color--light: color-mix(in srgb, var(--canvas) 70%, transparent);
-  --md-default-bg-color--lighter: color-mix(in srgb, var(--canvas) 30%, transparent);
-  --md-default-bg-color--lightest: color-mix(in srgb, var(--canvas) 12%, transparent);
-
-  --md-typeset-a-color: var(--primary);
-  --md-typeset-mark-color: color-mix(in srgb, var(--primary) 18%, transparent);
-  --md-typeset-ins-color: color-mix(in srgb, var(--primary) 18%, transparent);
-  --md-typeset-table-color: var(--shade);
-  --md-typeset-table-color--light: color-mix(in srgb, var(--surface) 50%, transparent);
-
-  /* Code is ink on surface. Only keywords are green, and comments are muted. */
-  --md-code-fg-color: var(--ink);
-  --md-code-bg-color: var(--surface);
-  --md-code-bg-color--light: color-mix(in srgb, var(--surface) 70%, transparent);
-  --md-code-bg-color--lighter: color-mix(in srgb, var(--surface) 30%, transparent);
-  --md-code-hl-color: var(--primary);
-  --md-code-hl-color--light: color-mix(in srgb, var(--primary) 14%, transparent);
-  --md-code-hl-keyword-color: var(--primary);
-  --md-code-hl-number-color: var(--ink);
-  --md-code-hl-special-color: var(--ink);
-  --md-code-hl-function-color: var(--ink);
-  --md-code-hl-constant-color: var(--ink);
-  --md-code-hl-string-color: var(--ink);
-  --md-code-hl-name-color: var(--ink);
-  --md-code-hl-operator-color: var(--ink);
-  --md-code-hl-punctuation-color: var(--ink);
-  --md-code-hl-variable-color: var(--ink);
-  --md-code-hl-generic-color: var(--muted);
-  --md-code-hl-comment-color: var(--muted);
-
-  /* The footer uses the dark values in both schemes, like the end of a page on the main site. */
-  --md-footer-fg-color: #f0f3ed;
-  --md-footer-fg-color--light: #b8c3bb;
-  --md-footer-fg-color--lighter: #b8c3bb;
   --md-footer-bg-color: #202923;
-  --md-footer-bg-color--dark: #202923;
+  --md-footer-bg-color--dark: #151917;
 }
 
-/* 3. The header, tabs and menu title are ink on canvas instead of a coloured bar. */
-.md-header,
-.md-tabs,
-.md-nav--primary .md-nav__title,
-.md-nav__source {
-  --md-primary-fg-color: var(--canvas);
-  --md-primary-fg-color--dark: var(--canvas);
-  --md-primary-bg-color: var(--ink);
-  --md-primary-bg-color--light: var(--muted);
+[data-md-color-scheme="slate"] {
+  /* Tints every dark shade that isn't set below. */
+  --md-hue: 150;
+
+  --md-primary-fg-color: #151917;
+  --md-primary-fg-color--light: #151917;
+  --md-primary-fg-color--dark: #202923;
+  --md-primary-bg-color: #f0f3ed;
+  --md-primary-bg-color--light: #b8c3bb;
+
+  --md-accent-fg-color: #85d7b7;
+  --md-accent-fg-color--transparent: #85d7b71a;
+  --md-accent-bg-color: #151917;
+  --md-typeset-a-color: #85d7b7;
+  --md-typeset-mark-color: #85d7b72e;
+
+  --md-default-bg-color: #151917;
+  --md-default-fg-color: #f0f3ed;
+  --md-default-fg-color--light: #b8c3bb;
+  --md-default-fg-color--lighter: #b8c3bb99;
+  --md-default-fg-color--lightest: #f0f3ed1f;
+
+  --md-code-bg-color: #202923;
+  --md-code-fg-color: #f0f3ed;
+
+  --md-footer-bg-color: #202923;
+  --md-footer-bg-color--dark: #151917;
 }
 
-.md-search__form,
-.md-search__form:hover {
-  background-color: var(--surface);
+/* The theme's search box expects a dark header. */
+[data-md-color-scheme="default"] .md-search__form {
+  background-color: #eaede9;
 }
 
-[data-md-toggle='search']:checked ~ .md-header .md-search__form {
-  background-color: var(--canvas);
+/* Green alone doesn't set a link apart from the text around it. */
+.md-typeset p a,
+.md-typeset li > a {
+  text-decoration: underline;
 }
 
-.md-tabs__link {
-  opacity: 1;
+/* The theme's headings are thin and grey, so they look weaker than the text below them. */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  color: var(--md-default-fg-color);
+  font-weight: 700;
+}
+
+/* 14px. The theme's 12.8px is small for whole paragraphs. */
+.md-typeset .admonition,
+.md-typeset details {
+  font-size: 0.7rem;
 }
 
 .md-tabs__item--active .md-tabs__link {
-  color: var(--primary);
-  text-decoration: underline 2px;
-  text-underline-offset: 6px;
+  color: var(--md-accent-fg-color);
+  font-weight: 700;
 }
 
+/* A quiet strip. The theme's banner is as dark as the footer. */
 .md-banner {
-  color: var(--ink);
-  background-color: var(--surface);
+  color: var(--md-default-fg-color);
+  background-color: var(--md-primary-fg-color--dark);
 }
 
-.wordmark {
+.md-banner a {
+  color: inherit;
+}
+
+/*
+  Drawings, in includes/. They are inline SVG, so they use the page's fonts and colours and follow
+  the light and dark switch. A card is an execution context: green and awake while it runs, plain
+  and asleep while it's paused, dashed once it has left the stack.
+  Don't use a word from includes/abbreviations.md in a drawing. The site turns it into HTML, which
+  SVG can't show.
+*/
+.md-typeset .toon {
+  width: 100%;
+  max-width: 26rem;
+}
+
+.toon svg {
   display: block;
-  color: var(--graphite);
-  font-size: 1.4rem;
-  font-weight: 800;
-  line-height: 1.2rem;
-  letter-spacing: -0.075em;
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
 
-/* The edit, view and copy icons. The theme's own shade is too faint on these colours. */
-.md-typeset .md-content__button,
-.md-code__button:not(:hover, :focus) {
-  color: var(--muted);
+.toon text {
+  fill: var(--md-default-fg-color);
+  font-size: 12px;
 }
 
-/* 4. Type. */
-body {
-  font-size-adjust: from-font;
+.toon .mono {
+  font-family: var(--md-code-font-family);
 }
 
-.md-header__topic:first-child,
-.md-typeset :is(h1, h2, h3, h4) {
-  font-weight: 650;
-  letter-spacing: -0.035em;
+.toon .name {
+  font-size: 14px;
+  font-weight: 700;
 }
 
-.md-typeset :is(h1, h2, h3, h4) {
-  color: var(--ink);
+.toon .note {
+  fill: var(--md-default-fg-color--light);
 }
 
-.md-typeset h1 {
-  font-weight: 680;
-  letter-spacing: -0.05em;
+.toon .panel,
+.toon .tag rect {
+  fill: var(--md-code-bg-color);
 }
 
-.md-content .md-typeset :is(p, li, td) a:not(.md-button, .headerlink, .highlighttable *) {
-  text-decoration: underline 1px;
-  text-underline-offset: 0.2em;
+.toon .body {
+  fill: var(--md-default-bg-color);
+  stroke: var(--md-default-fg-color--light);
+  stroke-width: 2;
 }
 
-:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 3px;
+.toon .line,
+.toon .face,
+.toon .confetti {
+  fill: none;
+  stroke: var(--md-default-fg-color);
+  stroke-linecap: round;
+  stroke-width: 2;
 }
 
-/* 5. Notes and tips share the green. Warnings, bugs and dangers keep the theme's colours. */
-.md-typeset :is(.admonition, details):not(.warning, .danger, .bug, .failure) {
-  border-color: var(--shade);
+.toon .face {
+  stroke-width: 5;
+}
 
-  > :is(.admonition-title, summary) {
-    background-color: var(--surface);
+.toon .awake .body,
+.toon .confetti {
+  stroke: var(--md-accent-fg-color);
+}
 
-    &::before {
-      background-color: var(--primary);
+.toon .confetti {
+  stroke-width: 3;
+}
+
+.toon .new rect {
+  fill: var(--md-accent-fg-color);
+}
+
+.toon .new text {
+  fill: var(--md-accent-bg-color);
+}
+
+.toon .said {
+  fill: var(--md-accent-fg-color);
+  font-weight: 700;
+}
+
+.toon .gone {
+  opacity: 0.6;
+  transform: translate(8px, -4px) rotate(1.5deg);
+}
+
+.toon .gone .body {
+  stroke-dasharray: 5 5;
+}
+
+.toon .card,
+.toon .tag,
+.toon .said,
+.toon .oops,
+.toon .bubble,
+.toon .confetti {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* What a card says. `in-1` to `in-3` set the order they speak in. */
+.toon .bubble path {
+  fill: var(--md-code-bg-color);
+}
+
+.toon .yes path {
+  fill: var(--md-accent-fg-color);
+}
+
+.toon .yes text {
+  fill: var(--md-accent-bg-color);
+  font-weight: 700;
+}
+
+.toon .oops {
+  fill: var(--md-code-hl-number-color);
+  font-weight: 700;
+}
+
+.toon .gone-quiet .body {
+  stroke-dasharray: 5 5;
+}
+
+/* A variable you can't reach from here: hidden by another one, or declared in another scope. */
+.toon .ghost rect {
+  fill: none;
+  stroke: var(--md-default-fg-color--light);
+  stroke-dasharray: 3 3;
+}
+
+.toon .ghost text {
+  fill: var(--md-default-fg-color--light);
+}
+
+.toon .page {
+  fill: var(--md-code-bg-color);
+  stroke: var(--md-default-fg-color--light);
+  stroke-width: 2;
+}
+
+/* A lane's length is time. A late lane finishes after the result is already known. */
+.toon .lane {
+  fill: none;
+  stroke: var(--md-accent-fg-color);
+  stroke-linecap: round;
+  stroke-width: 6;
+}
+
+.toon .late {
+  stroke: var(--md-default-fg-color--light);
+  stroke-dasharray: 1 10;
+}
+
+.toon .late-head {
+  opacity: 0.6;
+}
+
+.toon .busy {
+  stroke-width: 22;
+}
+
+.toon .on-lane {
+  fill: var(--md-accent-bg-color);
+}
+
+.toon .finish {
+  fill: none;
+  stroke: var(--md-default-fg-color);
+  stroke-dasharray: 4 4;
+  stroke-width: 1.5;
+}
+
+.toon .group {
+  stroke-dasharray: 6 5;
+}
+
+.toon .blob {
+  fill: var(--md-accent-fg-color);
+  opacity: 0.55;
+}
+
+.toon .solid {
+  opacity: 1;
+}
+
+.toon .soft {
+  opacity: 0.4;
+}
+
+.toon .digit {
+  font-family: var(--md-code-font-family);
+  font-size: 34px;
+  font-weight: 700;
+}
+
+/* A tab's drawing plays each time the tab opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .toon .drop {
+    animation: toon-drop 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .toon .gone {
+    animation: toon-leave 500ms ease-out;
+  }
+
+  .toon .new,
+  .toon .said,
+  .toon .confetti,
+  .toon .oops,
+  .toon .bubble {
+    animation: toon-pop 350ms 150ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+
+  .toon .run {
+    animation: toon-run linear backwards;
+  }
+
+  .toon .pop {
+    animation: toon-pop 300ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+
+  .toon .run.t1 {
+    animation-duration: 500ms;
+  }
+
+  .toon .run.t2 {
+    animation-duration: 1s;
+  }
+
+  .toon .run.t3 {
+    animation-duration: 1500ms;
+  }
+
+  .toon .pop.t1 {
+    animation-delay: 500ms;
+  }
+
+  .toon .pop.t2 {
+    animation-delay: 1s;
+  }
+
+  .toon .pop.t3 {
+    animation-delay: 1500ms;
+  }
+
+  .toon .in-2 {
+    animation-delay: 650ms;
+  }
+
+  .toon .in-3 {
+    animation-delay: 1150ms;
+  }
+
+  @keyframes toon-run {
+    from {
+      clip-path: inset(-20px 100% -20px 0);
     }
 
-    &::after {
-      color: var(--primary);
+    to {
+      clip-path: inset(-20px 0 -20px 0);
     }
+  }
+
+  @keyframes toon-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-48px);
+    }
+  }
+
+  @keyframes toon-leave {
+    from {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes toon-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+  }
+}
+
+.md-typeset h1:has(+ .lesson-info) {
+  margin-bottom: 0.35rem;
+}
+
+.md-typeset .lesson-info {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.7rem;
+  margin: 0 0 1.3rem;
+}
+
+.md-typeset .playground {
+  margin: 1rem 0;
+  padding: 0.8rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.3rem;
+}
+
+.playground textarea,
+.playground output:not(:empty) {
+  background: var(--md-code-bg-color);
+  color: var(--md-code-fg-color);
+  display: block;
+  font: 0.75rem/1.55 var(--md-code-font-family), monospace;
+  margin-top: 0.6rem;
+  overflow-wrap: anywhere;
+  padding: 0.6rem;
+  resize: vertical;
+  white-space: pre-wrap;
+  width: 100%;
+}
+
+.lesson-controls {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0.6rem 0;
+  font-size: 0.7rem;
+}
+
+.tabbed-set + .lesson-controls {
+  justify-content: space-between;
+  max-width: 26rem;
+}
+
+.lesson-controls button {
+  color: var(--md-accent-fg-color);
+  border: 1px solid currentColor;
+  border-radius: 0.25rem;
+  min-height: 2.2rem;
+  padding: 0.25rem 0.55rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.lesson-controls button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.playground button:first-child,
+.lesson-controls button:enabled:hover {
+  color: var(--md-accent-bg-color);
+  background: var(--md-accent-fg-color);
+}
+
+.playground textarea:focus-visible,
+.lesson-controls button:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+}
+
+@media print {
+  .lesson-controls {
+    display: none;
+  }
+}
+
+/* Homepage drawing uses the same paper, green ink and mint as the lesson diagrams. */
+.home-hero {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.md-typeset .home-hero h1 {
+  margin: 0 0 0.8rem;
+  font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+  letter-spacing: -0.04em;
+}
+
+.home-hero p:last-child {
+  margin-bottom: 0;
+}
+
+.home-art {
+  --paper: var(--md-default-bg-color);
+  --green: var(--md-accent-fg-color);
+  --wash: var(--md-accent-fg-color--transparent);
+}
+
+[data-md-color-scheme="slate"] .home-art {
+  --ink: #b8e7d3;
+  --mint: #286451;
+  --shadow: #254739;
+}
+
+.home-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 44em) {
+  /* Let the floating page actions share only the heading row. */
+  .home-hero {
+    display: block;
+  }
+
+  .md-typeset .home-hero h1 {
+    font-size: clamp(1.25rem, 8vw, 1.6rem);
+  }
+
+  .home-art {
+    width: min(100%, 16rem);
+    margin: 0.7rem auto 0;
   }
 }

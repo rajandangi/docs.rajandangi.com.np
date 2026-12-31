@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Rajan Dangi's notes on JavaScript, React, Node.js and PHP.">
+        <meta name="description" content="Trace browser timers, events and promise reactions through tasks and microtasks.">
       
       
         <meta name="author" content="Rajan Dangi">
@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://docs.rajandangi.com.np/javascript/async-js-and-event-loop/">
       
       
-        <link rel="prev" href="../callback-functions/">
+        <link rel="prev" href="../function-currying/">
       
       
         <link rel="next" href="../js-engine-architecture/">
@@ -28,10 +28,11 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
-      
-        <title>Asynchronous JavaScript & The Event Loop - Rajan Dangi's notes</title>
-      
-    
+  
+  
+    <title>The browser event loop - Rajan Dangi's docs</title>
+  
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -112,6 +113,12 @@
     
     
       
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Geist:300,300i,400,400i,700,700i%7CGeist+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Geist";--md-code-font:"Geist Mono"}</style>
+      
     
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
@@ -122,6 +129,20 @@
 
     
     
+  
+  
+    
+    
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Rajan Dangi’s docs">
+    <meta property="og:title" content="The browser event loop">
+    <meta property="og:description" content="Trace browser timers, events and promise reactions through tasks and microtasks.">
+    <meta property="og:url" content="https://docs.rajandangi.com.np/javascript/async-js-and-event-loop/">
+    <meta property="og:image" content="https://docs.rajandangi.com.np/assets/share.png">
+    <meta property="og:image:alt" content="Rajan Dangi’s programming docs">
+    <meta name="twitter:card" content="summary_large_image">
+  
+
   </head>
   
   
@@ -152,9 +173,9 @@
           <div class="md-banner__inner md-grid md-typeset">
             
             
-  <a href="https://rajandangi.com.np/" style="color: inherit">
+  <a href="https://rajandangi.com.np/">
     <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg></span>
-    <u>Back to rajandangi.com.np</u>
+    Back to rajandangi.com.np
   </a>
 
           </div>
@@ -168,9 +189,10 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="Rajan Dangi&#39;s notes" class="md-header__button md-logo" aria-label="Rajan Dangi's notes" data-md-component="logo">
+    <a href="../.." title="Docs" class="md-header__button md-logo" aria-label="Docs" data-md-component="logo">
       
-<span class="wordmark" aria-hidden="true">rd.</span>
+  <img src="../../assets/favicon.svg" alt="logo">
+
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
@@ -180,13 +202,13 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Rajan Dangi's notes
+            Docs
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Asynchronous JavaScript &amp; The Event Loop
+              The browser event loop
             
           </span>
         </div>
@@ -289,7 +311,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    rajandangi/docs.rajandangi.com.np
+    GitHub
   </div>
 </a>
       </div>
@@ -395,7 +417,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11.998 24c-.321 0-.641-.084-.922-.247L8.14 22.016c-.438-.245-.224-.332-.08-.383.585-.203.703-.25 1.328-.604.065-.037.151-.023.218.017l2.256 1.339a.29.29 0 0 0 .272 0l8.795-5.076a.28.28 0 0 0 .134-.238V6.921a.28.28 0 0 0-.137-.242l-8.791-5.072a.28.28 0 0 0-.271 0L3.075 6.68a.28.28 0 0 0-.139.241v10.15a.27.27 0 0 0 .139.235l2.409 1.392c1.307.654 2.108-.116 2.108-.89V7.787c0-.142.114-.253.256-.253h1.115c.139 0 .255.112.255.253v10.021c0 1.745-.95 2.745-2.604 2.745-.508 0-.909 0-2.026-.551L2.28 18.675a1.86 1.86 0 0 1-.922-1.604V6.921c0-.659.353-1.275.922-1.603L11.075.236a1.93 1.93 0 0 1 1.848 0l8.794 5.082c.57.329.924.944.924 1.603v10.15a1.86 1.86 0 0 1-.924 1.604l-8.794 5.078c-.28.163-.599.247-.925.247m7.101-10.007c0-1.9-1.284-2.406-3.987-2.763-2.731-.361-3.009-.548-3.009-1.187 0-.528.235-1.233 2.258-1.233 1.807 0 2.473.389 2.747 1.607a.254.254 0 0 0 .247.199h1.141a.26.26 0 0 0 .186-.081.26.26 0 0 0 .067-.196c-.177-2.098-1.571-3.076-4.388-3.076-2.508 0-4.004 1.058-4.004 2.833 0 1.925 1.488 2.457 3.895 2.695 2.88.282 3.103.703 3.103 1.269 0 .983-.789 1.402-2.642 1.402-2.327 0-2.839-.584-3.011-1.742a.255.255 0 0 0-.253-.215h-1.137a.25.25 0 0 0-.254.253c0 1.482.806 3.248 4.655 3.248 2.788.001 4.386-1.096 4.386-3.013"/></svg>
     
   
-  NodeJS
+  Node.js
 
         </a>
       </li>
@@ -485,30 +507,6 @@
   
 
       
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../reference/" class="md-tabs__link">
-          
-  
-  
-    
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 1c-1.11 0-2 .89-2 2v11c0 1.11.89 2 2 2h2v-2H3V3h11v2h2V3c0-1.11-.89-2-2-2zm6 6c-1.11 0-2 .89-2 2v2h2V9h2V7zm4 0v2h1v1h2V7zm5 0v2h2v11H9v-2H7v2c0 1.11.89 2 2 2h11c1.11 0 2-.89 2-2V9c0-1.11-.89-2-2-2zm-4 5v2h-2v2h2c1.11 0 2-.89 2-2v-2zm-7 1v3h3v-2H9v-1z"/></svg>
-    
-  
-  Reference
-
-        </a>
-      </li>
-    
-  
-
-      
     </ul>
   </div>
 </nav>
@@ -531,11 +529,12 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="Rajan Dangi&#39;s notes" class="md-nav__button md-logo" aria-label="Rajan Dangi's notes" data-md-component="logo">
+    <a href="../.." title="Docs" class="md-nav__button md-logo" aria-label="Docs" data-md-component="logo">
       
-<span class="wordmark" aria-hidden="true">rd.</span>
+  <img src="../../assets/favicon.svg" alt="logo">
+
     </a>
-    Rajan Dangi's notes
+    Docs
   </label>
   
     <div class="md-nav__source">
@@ -545,7 +544,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    rajandangi/docs.rajandangi.com.np
+    GitHub
   </div>
 </a>
     </div>
@@ -594,16 +593,6 @@
       
         
           
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -681,17 +670,86 @@
   
   
   
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution and values
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Execution and values
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../how-javascript-works/" class="md-nav__link">
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    How JavaScript Works
+    JavaScript execution contexts
   
 
     
@@ -716,12 +774,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Execution Context & Call Stack
+    The JavaScript call stack
   
 
     
@@ -746,12 +802,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Hoisting
+    Hoisting in JavaScript
   
 
     
@@ -776,12 +830,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Function invocation and Variable Environment
+    Function calls and local variables
   
 
     
@@ -806,12 +858,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    this Keyword
+    How JavaScript sets this
   
 
     
@@ -836,12 +886,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    undefined vs not defined
+    Undefined values and undeclared names
   
 
     
@@ -866,12 +914,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    JavaScript: Loosely Typed Language
+    Dynamic typing in JavaScript
   
 
     
@@ -885,6 +931,14 @@
 
               
             
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
               
                 
   
@@ -893,6 +947,12 @@
   
     
     
+      
+        
+      
+        
+      
+        
       
         
       
@@ -916,17 +976,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
         
           
-          <label class="md-nav__link" for="__nav_2_9" id="__nav_2_9_label" tabindex="">
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="">
             
   
   
   <span class="md-ellipsis">
     
   
-    JavaScript Scopes
+    Scope and closures
   
 
     
@@ -937,12 +997,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_9">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
             <span class="md-nav__icon md-icon"></span>
             
   
-    JavaScript Scopes
+    Scope and closures
   
 
           </label>
@@ -959,12 +1019,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Scope Chain, Scope and Lexical Environment
+    Lexical scope and the scope chain
   
 
     
@@ -985,16 +1043,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../let-const-and-Temporal-Dead-Zone/" class="md-nav__link">
+      <a href="../temporal-dead-zone/" class="md-nav__link">
         
   
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
   
   <span class="md-ellipsis">
     
   
-    let, const, and the Temporal Dead Zone (TDZ)
+    Let, const and the temporal dead zone
   
 
     
@@ -1019,12 +1075,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Scope in JavaScript: Block, Function, and Shadowing
+    Block scope and shadowing
   
 
     
@@ -1037,77 +1091,6 @@
   
 
               
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-          
-          
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_10" >
-        
-          
-          <label class="md-nav__link" for="__nav_2_10" id="__nav_2_10_label" tabindex="">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Closures in JavaScript
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_10">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Closures in JavaScript
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -1120,12 +1103,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Foundation
+    JavaScript closures
   
 
     
@@ -1146,16 +1127,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../setTimeout-and-closures/" class="md-nav__link">
+      <a href="../timers-and-closures/" class="md-nav__link">
         
   
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
   
   <span class="md-ellipsis">
     
   
-    ❓ Interview Questions: setTimeout and Closures
+    Closures and setTimeout in loops
   
 
     
@@ -1180,12 +1159,285 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+  <span class="md-ellipsis">
+    
+  
+    Closure interview questions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="">
+            
+  
   
   <span class="md-ellipsis">
     
   
-    ❓ Interview Questions: Closures
+    Functions and arrays
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Functions and arrays
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../first-class-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First-class functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../callback-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Callback functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../higher-order-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Higher-order functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-filter-reduce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Map, filter and reduce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../call-apply-bind/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call, apply and bind
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bind-polyfill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Implementing a simplified bind
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../function-currying/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Function currying
   
 
     
@@ -1217,24 +1469,6 @@
   
     
     
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
         
       
@@ -1264,17 +1498,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_11" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" checked>
         
           
-          <label class="md-nav__link" for="__nav_2_11" id="__nav_2_11_label" tabindex="">
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="">
             
   
   
   <span class="md-ellipsis">
     
   
-    Advanced JS Concepts
+    Asynchronous JavaScript
   
 
     
@@ -1285,76 +1519,16 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_11_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_2_11">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_5">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Advanced JS Concepts
+    Asynchronous JavaScript
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../first-class-functions/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-    First-Class Functions
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../callback-functions/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-    Callback & Anonymous Functions
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
             
               
                 
@@ -1376,12 +1550,10 @@
           
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Asynchronous JavaScript &amp; The Event Loop
+    The browser event loop
   
 
     
@@ -1396,12 +1568,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Asynchronous JavaScript &amp; The Event Loop
+    The browser event loop
   
 
     
@@ -1425,17 +1595,6 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#prerequisite" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Prerequisite:
-      
-    </span>
-  </a>
-  
-</li>
       
         <li class="md-nav__item">
   <a href="#the-puzzle-javascripts-synchronous-nature" class="md-nav__link">
@@ -1547,6 +1706,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check your understanding
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#continue-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Continue learning
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1567,72 +1748,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    JavaScript Engine Architecture
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../higher-order-functions/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-    Higher-Order Functions in JavaScript
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../map-filter-reduce/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-    Higher-Order Functions: Filter, Map, Reduce
+    JavaScript engines and runtimes
   
 
     
@@ -1657,12 +1776,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Callback Hell in JavaScript
+    Nested callbacks and error handling
   
 
     
@@ -1686,8 +1803,6 @@
       <a href="../promises/" class="md-nav__link">
         
   
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
   
   <span class="md-ellipsis">
     
@@ -1717,12 +1832,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Promises, Async, and Await
+    Async and await in JavaScript
   
 
     
@@ -1747,12 +1860,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Promise APIs
+    Promise.all, allSettled, race and any
   
 
     
@@ -1766,31 +1877,9 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../call-apply-bind/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-    call, apply, and bind
-  
-
-    
-  </span>
-  
-  
-
-      </a>
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1802,47 +1891,40 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../bind-polyfill/" class="md-nav__link">
+    
+    
+      
         
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
-  <span class="md-ellipsis">
+      
+        
+      
     
-  
-    Polyfill for bind()
-  
-
     
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="">
             
-              
-                
   
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../function-currying/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
   
   <span class="md-ellipsis">
     
   
-    Function Currying
+    Browser events
   
 
     
@@ -1850,11 +1932,19 @@
   
   
 
-      </a>
-    </li>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Browser events
   
 
-              
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -1867,12 +1957,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Debouncing and Throttling
+    Debouncing and throttling
   
 
     
@@ -1893,16 +1981,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../event-deligation/" class="md-nav__link">
+      <a href="../event-delegation/" class="md-nav__link">
         
   
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
   
   <span class="md-ellipsis">
     
   
-    Event Delegation
+    Event delegation and propagation
   
 
     
@@ -1942,26 +2028,6 @@
       
         
           
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -2034,17 +2100,77 @@
   
   
   
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build your first components
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Build your first components
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../react/inception/" class="md-nav__link">
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Inception
+    Introduction to React and React elements
   
 
     
@@ -2069,12 +2195,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Igniting our app
+    Setting up React with Parcel
   
 
     
@@ -2099,12 +2223,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Laying the foundation
+    JSX and function components
   
 
     
@@ -2129,12 +2251,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Talk is cheap, show me the code
+    Props and lists in React
   
 
     
@@ -2148,6 +2268,78 @@
 
               
             
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State, effects and navigation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    State, effects and navigation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
               
                 
   
@@ -2159,12 +2351,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Let's Get Hooked
+    React hooks and rendering
   
 
     
@@ -2189,12 +2379,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Exploring the World
+    Fetching data with useEffect
   
 
     
@@ -2219,12 +2407,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Finding the Path
+    React Router and dynamic routes
   
 
     
@@ -2249,12 +2435,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Let's Get Classy
+    Class components and lifecycle methods
   
 
     
@@ -2279,12 +2463,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Optimizing our app
+    Custom hooks and lazy loading
   
 
     
@@ -2298,6 +2480,76 @@
 
               
             
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Styling, shared state and tests
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Styling, shared state and tests
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
               
                 
   
@@ -2309,12 +2561,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Show it to the world
+    Styling React components
   
 
     
@@ -2339,12 +2589,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Data is the new oil
+    State management and the Context API
   
 
     
@@ -2369,12 +2617,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Let's Build Our Store
+    Redux Toolkit and store management
   
 
     
@@ -2399,12 +2645,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Time for Test
+    React testing with Jest and Testing Library
   
 
     
@@ -2413,6 +2657,14 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -2444,17 +2696,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_15" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
         
           
-          <label class="md-nav__link" for="__nav_3_15" id="__nav_3_15_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Hooks
+    Hooks in practice
   
 
     
@@ -2465,12 +2717,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_15_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_15">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Hooks
+    Hooks in practice
   
 
           </label>
@@ -2483,16 +2735,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../react/useRef-hook/" class="md-nav__link">
+      <a href="../../react/use-ref/" class="md-nav__link">
         
   
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
   
   <span class="md-ellipsis">
     
   
-    useRef Hook
+    React useRef and DOM references
   
 
     
@@ -2513,16 +2763,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../react/useMemo/" class="md-nav__link">
+      <a href="../../react/use-memo/" class="md-nav__link">
         
   
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
   
   <span class="md-ellipsis">
     
   
-    useMemo
+    React useMemo and expensive calculations
   
 
     
@@ -2562,18 +2810,6 @@
       
         
           
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -2606,7 +2842,7 @@
   <span class="md-ellipsis">
     
   
-    NodeJS
+    Node.js
   
 
     
@@ -2628,7 +2864,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    NodeJS
+    Node.js
   
 
           </label>
@@ -2642,17 +2878,77 @@
   
   
   
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime and modules
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Runtime and modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../nodejs/js-on-server/" class="md-nav__link">
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    JS on Server
+    JavaScript on the server
   
 
     
@@ -2677,12 +2973,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    NodeJS REPL
+    The Node.js REPL and globals
   
 
     
@@ -2703,16 +2997,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../nodejs/module-export-%26-require/" class="md-nav__link">
+      <a href="../../nodejs/commonjs-and-es-modules/" class="md-nav__link">
         
   
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
   
   <span class="md-ellipsis">
     
   
-    Module Export & Require
+    CommonJS and ES modules
   
 
     
@@ -2737,12 +3029,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Diving into NodeJS
+    How Node.js loads modules
   
 
     
@@ -2756,6 +3046,76 @@
 
               
             
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchronous work and servers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Asynchronous work and servers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
               
                 
   
@@ -2763,16 +3123,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../nodejs/libuv-%26-async-io/" class="md-nav__link">
+      <a href="../../nodejs/libuv-and-async-io/" class="md-nav__link">
         
   
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
   
   <span class="md-ellipsis">
     
   
-    libuv & async IO
+    libuv and asynchronous I/O
   
 
     
@@ -2797,12 +3155,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    libuv & Event Loop
+    The Node.js event loop
   
 
     
@@ -2827,12 +3183,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Thread pool in libuv
+    The libuv thread pool
   
 
     
@@ -2857,12 +3211,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Creating a Server
+    Creating an HTTP server with Node.js
   
 
     
@@ -2871,6 +3223,14 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -2967,12 +3327,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Dependency Injection (DI)
+    Dependency injection in PHP
   
 
     
@@ -2997,12 +3355,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Inversion of Control (IoC)
+    Inversion of control and PHP interfaces
   
 
     
@@ -3034,8 +3390,6 @@
       
         
           
-        
-      
         
       
         
@@ -3104,36 +3458,6 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../blog/tutorial/download-protected-pdf-from-google-drive/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-    Download protected pdf from google drive
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
     
     
       
@@ -3152,10 +3476,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
         
           
-          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
             
   
   
@@ -3173,8 +3497,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3250,10 +3574,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
         
           
-          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
             
   
   
@@ -3271,8 +3595,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3587,77 +3911,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../reference/" class="md-nav__link ">
-              
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 1c-1.11 0-2 .89-2 2v11c0 1.11.89 2 2 2h2v-2H3V3h11v2h2V3c0-1.11-.89-2-2-2zm6 6c-1.11 0-2 .89-2 2v2h2V9h2V7zm4 0v2h1v1h2V7zm5 0v2h2v11H9v-2H7v2c0 1.11.89 2 2 2h11c1.11 0 2-.89 2-2V9c0-1.11-.89-2-2-2zm-4 5v2h-2v2h2c1.11 0 2-.89 2-2v-2zm-7 1v3h3v-2H9v-1z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-    Reference
-  
-
-    
-  </span>
-  
-  
-
-            </a>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Reference
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -3683,17 +3936,6 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#prerequisite" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Prerequisite:
-      
-    </span>
-  </a>
-  
-</li>
       
         <li class="md-nav__item">
   <a href="#the-puzzle-javascripts-synchronous-nature" class="md-nav__link">
@@ -3805,6 +4047,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check your understanding
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#continue-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Continue learning
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3838,13 +4102,8 @@
   
 
 
-<h1 id="asynchronous-javascript-the-event-loop">Asynchronous JavaScript &amp; The Event Loop</h1>
-<p>Ever wondered how JavaScript, known for being single-threaded, handles tasks that take time, like fetching data or waiting for a timer, without freezing everything else? This is where the magic of the asynchronous model, powered by the browser environment and the Event Loop, comes into play.</p>
-<hr />
-<h2 id="prerequisite">Prerequisite:</h2>
-<p>If you don’t understand how the Call Stack works, I highly recommend reading this first:
-<span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span> <a href="../javascript-call-stack/">JavaScript Call Stack</a></p>
-<hr />
+<h1 id="asynchronous-javascript-the-event-loop">The browser event loop</h1><p class="lesson-info">10 min read · Updated <time datetime="2026-12-31">Dec 31, 2026</time></p>
+<p>How can a browser wait for a timer and still handle a click? Start with the <a href="../javascript-call-stack/">JavaScript call stack</a>, then trace when each callback gets its turn.</p>
 <h2 id="the-puzzle-javascripts-synchronous-nature"><img alt="🤔" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f914.svg" title=":thinking:" /> The Puzzle: JavaScript's Synchronous Nature</h2>
 <p>First, let's establish the baseline:</p>
 <ul>
@@ -3935,7 +4194,40 @@
 <li><strong>What happens to <code>cb</code> now?</strong> It doesn't go directly back to the Call Stack. It needs a place to wait until the Call Stack is free.</li>
 </ol>
 <h2 id="the-waiting-room-callback-queue-the-gatekeeper-event-loop"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 .64 8.23 3H5v2L2.97 6.29C2.39 6.64 2 7.27 2 8v10a2 2 0 0 0 2 2h16c1.11 0 2-.89 2-2V8c0-.73-.39-1.36-.97-1.71L19 5V3h-3.23M7 5h10v4.88L12 13 7 9.88M8 6v1.5h8V6M5 7.38v1.25L4 8m15-.62L20 8l-1 .63M8 8.5V10h8V8.5Z"/></svg></span> The Waiting Room: <ins class="critic">Callback Queue</ins> &amp; The Gatekeeper: <ins class="critic">Event Loop</ins></h2>
-<p><img alt="JavaScript Runtime Environment" loading="lazy" src="../assets/javascript-runtime-architecture.png" /></p>
+<figure class="toon"><svg viewBox="0 0 360 296" role="img" aria-label="The runtime. The engine has a memory heap and a call stack. The browser runs timers and requests. When they finish, promise callbacks go to the microtask queue and other callbacks go to the callback queue. The event loop moves them to the call stack when it is empty.">
+<rect class="body group" x="8" y="8" width="158" height="212" rx="14"/>
+<text class="name" x="87" y="28" text-anchor="middle">Engine</text>
+<rect class="panel" x="18" y="38" width="64" height="166" rx="10"/>
+<text class="note" x="28" y="55" text-anchor="start">Memory</text>
+<rect class="panel" x="90" y="38" width="66" height="166" rx="10"/>
+<text class="note" x="100" y="55" text-anchor="start">Stack</text>
+<rect class="blob" x="28" y="66" width="16" height="16" rx="4"/>
+<rect class="blob" x="54" y="84" width="16" height="16" rx="4"/>
+<rect class="blob" x="34" y="110" width="16" height="16" rx="4"/>
+<rect class="blob" x="56" y="136" width="16" height="16" rx="4"/>
+<rect class="blob" x="28" y="158" width="16" height="16" rx="4"/>
+<rect class="blob" x="54" y="178" width="16" height="16" rx="4"/>
+<g class="card awake"><circle class="body" cx="123" cy="92" r="15"/><path class="face" d="M116 88v.01M130 88v.01"/><path class="line" d="M118 93q5 5 10 0"/></g>
+<text class="note" x="123" y="124" text-anchor="middle">square()</text>
+<g class="card "><circle class="body" cx="123" cy="156" r="15"/><path class="line" d="M112 151q4 4 8 0M126 151q4 4 8 0M120 159h6"/></g>
+<text class="note" x="123" y="188" text-anchor="middle">Global</text>
+<rect class="body group" x="196" y="8" width="156" height="88" rx="14"/>
+<text class="name" x="274" y="28" text-anchor="middle">Browser</text>
+<g class="tag"><rect x="206" y="38" width="62" height="22" rx="6"/><text class="mono" x="212" y="53">fetch()</text></g>
+<g class="tag"><rect x="206" y="66" width="98" height="22" rx="6"/><text class="mono" x="212" y="81">setTimeout()</text></g>
+<path class="line" d="M330 98v10m-5-5l5 5 5-5"/>
+<rect class="panel" x="196" y="112" width="156" height="52" rx="10"/>
+<text class="note" x="206" y="129" text-anchor="start">Microtask queue</text>
+<g class="tag new"><rect x="206" y="136" width="62" height="22" rx="6"/><text class="mono" x="212" y="151">.then()</text></g>
+<rect class="panel" x="196" y="168" width="156" height="52" rx="10"/>
+<text class="note" x="206" y="185" text-anchor="start">Callback queue</text>
+<g class="tag"><rect x="206" y="192" width="48" height="22" rx="6"/><text class="mono" x="212" y="207">timer</text></g>
+<g class="tag"><rect x="258" y="192" width="48" height="22" rx="6"/><text class="mono" x="264" y="207">click</text></g>
+<g class="card awake"><rect class="body" x="84" y="246" width="192" height="44" rx="22"/><path class="line" d="M97 268a10 10 0 0 1 17-7m3-5v6h-6M117 268a10 10 0 0 1-17 7m-3 5v-6h6"/><text class="name" x="128" y="265">Event loop</text><text class="note" x="128" y="280">when the stack is empty</text></g>
+<path class="line" d="M308 222v34q0 12-12 12h-14m5-5l-5 5 5 5"/>
+<path class="line" d="M123 244v-36m-5 5l5-5 5 5"/>
+</svg></figure>
+
 <p>This is where two more crucial pieces come in:</p>
 <ol>
 <li>
@@ -3951,6 +4243,123 @@
 </li>
 </ol>
 <p><strong>Continuing the <code>setTimeout</code> example:</strong></p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:5"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><input id="__tabbed_1_5" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Start</label><label for="__tabbed_1_2">Set the timer</label><label for="__tabbed_1_3">End</label><label for="__tabbed_1_4">5 seconds later</label><label for="__tabbed_1_5">cb runs</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><figure class="toon"><svg viewBox="0 0 360 248" role="img" aria-label="The script logs Start.">
+<rect class="panel" x="8" y="8" width="344" height="30" rx="15"/>
+<text class="note" x="22" y="28"></text><text class="mono" x="22" y="28">console.log("Start");</text>
+<text class="note" x="8" y="60" text-anchor="start">Call stack</text>
+<path class="line" d="M4 240h158"/>
+<g class="card awake">
+  <rect class="body" x="8" y="168" width="150" height="66" rx="12"/>
+  <path class="face" d="M25 188v.01M39 188v.01"/><path class="line" d="M27 193q5 5 10 0"/>
+  <text class="name" x="56" y="192">Global</text>
+  <text class="note" x="22" y="219">the script</text>
+</g>
+<rect class="panel" x="176" y="48" width="176" height="50" rx="10"/>
+<text class="note" x="186" y="65" text-anchor="start">Browser</text>
+<rect class="panel" x="176" y="104" width="176" height="50" rx="10"/>
+<text class="note" x="186" y="121" text-anchor="start">Callback queue</text>
+<rect class="panel" x="176" y="160" width="176" height="80" rx="10"/>
+<text class="note" x="186" y="177" text-anchor="start">Console</text>
+<text class="mono said" x="186" y="195">Start</text>
+</svg></figure></p>
+<p>The script is on the call stack and logs <code>Start</code>.</p>
+</div>
+<div class="tabbed-block">
+<p><figure class="toon"><svg viewBox="0 0 360 248" role="img" aria-label="setTimeout hands cb to the browser, which starts a 5 second timer. The script does not wait.">
+<rect class="panel" x="8" y="8" width="344" height="30" rx="15"/>
+<text class="note" x="22" y="28"></text><text class="mono" x="22" y="28">setTimeout(cb, 5000);</text>
+<text class="note" x="8" y="60" text-anchor="start">Call stack</text>
+<path class="line" d="M4 240h158"/>
+<g class="card awake">
+  <rect class="body" x="8" y="168" width="150" height="66" rx="12"/>
+  <path class="face" d="M25 188v.01M39 188v.01"/><path class="line" d="M27 193q5 5 10 0"/>
+  <text class="name" x="56" y="192">Global</text>
+  <text class="note" x="22" y="219">the script</text>
+</g>
+<rect class="panel" x="176" y="48" width="176" height="50" rx="10"/>
+<text class="note" x="186" y="65" text-anchor="start">Browser</text>
+<g class="tag new"><rect x="186" y="70" width="91" height="22" rx="6"/><text class="mono" x="192" y="85">cb: 5s left</text></g>
+<rect class="panel" x="176" y="104" width="176" height="50" rx="10"/>
+<text class="note" x="186" y="121" text-anchor="start">Callback queue</text>
+<rect class="panel" x="176" y="160" width="176" height="80" rx="10"/>
+<text class="note" x="186" y="177" text-anchor="start">Console</text>
+<text class="mono" x="186" y="195">Start</text>
+</svg></figure></p>
+<p><code>setTimeout</code> hands <code>cb</code> to the browser. The browser does the waiting, so the script moves on.</p>
+</div>
+<div class="tabbed-block">
+<p><figure class="toon"><svg viewBox="0 0 360 248" role="img" aria-label="The script logs End and leaves the stack. The timer is still running.">
+<rect class="panel" x="8" y="8" width="344" height="30" rx="15"/>
+<text class="note" x="22" y="28"></text><text class="mono" x="22" y="28">console.log("End");</text>
+<text class="note" x="8" y="60" text-anchor="start">Call stack</text>
+<path class="line" d="M4 240h158"/>
+<g class="card gone">
+  <rect class="body" x="8" y="168" width="150" height="66" rx="12"/>
+  <path class="face" d="M25 188v.01M39 188v.01"/><path class="line" d="M27 193q5 5 10 0"/>
+  <text class="name" x="56" y="192">Global</text>
+  <text class="note" x="22" y="219">the script</text>
+</g>
+<rect class="panel" x="176" y="48" width="176" height="50" rx="10"/>
+<text class="note" x="186" y="65" text-anchor="start">Browser</text>
+<g class="tag"><rect x="186" y="70" width="106" height="22" rx="6"/><text class="mono" x="192" y="85">cb: 4.9s left</text></g>
+<rect class="panel" x="176" y="104" width="176" height="50" rx="10"/>
+<text class="note" x="186" y="121" text-anchor="start">Callback queue</text>
+<rect class="panel" x="176" y="160" width="176" height="80" rx="10"/>
+<text class="note" x="186" y="177" text-anchor="start">Console</text>
+<text class="mono" x="186" y="195">Start</text>
+<text class="mono said" x="186" y="213">End</text>
+</svg></figure></p>
+<p>The script logs <code>End</code> and leaves the stack. The timer has hardly started.</p>
+</div>
+<div class="tabbed-block">
+<p><figure class="toon"><svg viewBox="0 0 360 248" role="img" aria-label="After 5 seconds the browser puts cb in the callback queue. The event loop sees that the stack is empty.">
+<rect class="panel" x="8" y="8" width="344" height="30" rx="15"/>
+<text class="note" x="22" y="28"></text><text class="mono" x="22" y="28">5 seconds later</text>
+<text class="note" x="8" y="60" text-anchor="start">Call stack</text>
+<path class="line" d="M4 240h158"/>
+<g class="card awake"><rect class="body" x="8" y="130" width="150" height="44" rx="22"/><path class="line" d="M21 152a10 10 0 0 1 17-7m3-5v6h-6M41 152a10 10 0 0 1-17 7m-3 5v-6h6"/><text class="name" x="52" y="149">Event loop</text><text class="note" x="52" y="164">"Empty? Go, cb!"</text></g>
+<rect class="panel" x="176" y="48" width="176" height="50" rx="10"/>
+<text class="note" x="186" y="65" text-anchor="start">Browser</text>
+<rect class="panel" x="176" y="104" width="176" height="50" rx="10"/>
+<text class="note" x="186" y="121" text-anchor="start">Callback queue</text>
+<g class="tag new"><rect x="186" y="126" width="26" height="22" rx="6"/><text class="mono" x="192" y="141">cb</text></g>
+<rect class="panel" x="176" y="160" width="176" height="80" rx="10"/>
+<text class="note" x="186" y="177" text-anchor="start">Console</text>
+<text class="mono" x="186" y="195">Start</text>
+<text class="mono" x="186" y="213">End</text>
+</svg></figure></p>
+<p>The timer is done, so the browser puts <code>cb</code> in the callback queue. The event loop checks the stack, and it is empty.</p>
+</div>
+<div class="tabbed-block">
+<p><figure class="toon"><svg viewBox="0 0 360 248" role="img" aria-label="The event loop has moved cb to the stack. It runs and logs its line.">
+<rect class="panel" x="8" y="8" width="344" height="30" rx="15"/>
+<text class="note" x="22" y="28"></text><text class="mono" x="22" y="28">cb();</text>
+<text class="note" x="8" y="60" text-anchor="start">Call stack</text>
+<path class="line" d="M4 240h158"/>
+<g class="card awake drop">
+  <rect class="body" x="8" y="168" width="150" height="66" rx="12"/>
+  <path class="face" d="M25 188v.01M39 188v.01"/><path class="line" d="M27 193q5 5 10 0"/>
+  <text class="name" x="56" y="192">cb()</text>
+  <text class="note" x="22" y="219">from the queue</text>
+</g>
+<rect class="panel" x="176" y="48" width="176" height="50" rx="10"/>
+<text class="note" x="186" y="65" text-anchor="start">Browser</text>
+<rect class="panel" x="176" y="104" width="176" height="50" rx="10"/>
+<text class="note" x="186" y="121" text-anchor="start">Callback queue</text>
+<rect class="panel" x="176" y="160" width="176" height="80" rx="10"/>
+<text class="note" x="186" y="177" text-anchor="start">Console</text>
+<text class="mono" x="186" y="195">Start</text>
+<text class="mono" x="186" y="213">End</text>
+<text class="mono said" x="186" y="231">Callback after 5s</text>
+</svg></figure></p>
+<p>The event loop moves <code>cb</code> to the stack, and its line is logged.</p>
+</div>
+</div>
+</div>
+<p>The same steps in words:</p>
 <ul>
 <li>After 5 seconds, the Timer <abbr title="Application Programming Interface">API</abbr> places <code>cb</code> into the Callback Queue: <code>[ cb ]</code>.</li>
 <li>The Event Loop sees the Call Stack is empty (our main script finished) and sees <code>cb</code> in the queue.</li>
@@ -4014,12 +4423,34 @@
 <li>If the Microtask Queue has tasks, the Event Loop runs <strong>ALL</strong> tasks in the Microtask Queue, one by one, until it's empty.</li>
 <li><em>Only then</em> does the Event Loop check the <strong>Callback Queue</strong> and move <em>one</em> task from there to the Call Stack (if the stack is empty).</li>
 </ul>
+<figure class="toon"><svg viewBox="0 0 360 176" role="img" aria-label="The microtask queue goes first, and all of it runs. Then one callback from the callback queue runs.">
+<rect class="panel" x="8" y="8" width="232" height="72" rx="10"/>
+<text class="note" x="18" y="25" text-anchor="start">Microtask queue</text>
+<text class="note" x="230" y="25" text-anchor="end">all of them</text>
+<g class="card awake"><circle class="body" cx="36" cy="50" r="15"/><path class="face" d="M29 46v.01M43 46v.01"/><path class="line" d="M31 51q5 5 10 0"/></g>
+<text class="name" x="56" y="55" text-anchor="start">1</text>
+<g class="card awake"><circle class="body" cx="88" cy="50" r="15"/><path class="face" d="M81 46v.01M95 46v.01"/><path class="line" d="M83 51q5 5 10 0"/></g>
+<text class="name" x="108" y="55" text-anchor="start">2</text>
+<g class="card awake"><circle class="body" cx="140" cy="50" r="15"/><path class="face" d="M133 46v.01M147 46v.01"/><path class="line" d="M135 51q5 5 10 0"/></g>
+<text class="name" x="160" y="55" text-anchor="start">3</text>
+<rect class="panel" x="8" y="92" width="232" height="72" rx="10"/>
+<text class="note" x="18" y="109" text-anchor="start">Callback queue</text>
+<text class="note" x="230" y="109" text-anchor="end">then one</text>
+<g class="card "><circle class="body" cx="36" cy="134" r="15"/><path class="line" d="M25 129q4 4 8 0M39 129q4 4 8 0M33 137h6"/></g>
+<text class="name" x="56" y="139" text-anchor="start">4</text>
+<g class="card "><circle class="body" cx="88" cy="134" r="15"/><path class="line" d="M77 129q4 4 8 0M91 129q4 4 8 0M85 137h6"/></g>
+<text class="name" x="108" y="139" text-anchor="start">5</text>
+<path class="line" d="M244 44h30m-5-5l5 5-5 5"/>
+<path class="line" d="M244 128h58q14 0 14-14v-8m-5 5l5-5 5 5"/>
+<g class="card awake"><rect class="body" x="280" y="20" width="72" height="80" rx="12"/><path class="face" d="M309 48v.01M323 48v.01"/><path class="line" d="M311 53q5 5 10 0"/><text class="name" x="316" y="78" text-anchor="middle">Stack</text></g>
+</svg></figure>
+
 <div class="admonition note">
 <p class="admonition-title">Revisiting the <code>fetch</code> example</p>
 </div>
 <ol>
 <li><code>console.log("Start")</code> runs.</li>
-<li><code>setTimeout(cbT, 0)</code>: The <abbr title="JavaScript">JS</abbr> Engine hands <code>cbT</code> to the Timer <abbr title="Application Programming Interface">API</abbr>. The Timer <abbr title="Application Programming Interface">API</abbr> almost immediately (after ~4ms minimum delay in browsers typically, not truly 0) places <code>cbT</code> into the <strong>Callback Queue</strong>.</li>
+<li><code>setTimeout(cbT, 0)</code>: The <abbr title="JavaScript">JS</abbr> Engine hands <code>cbT</code> to the Timer <abbr title="Application Programming Interface">API</abbr>. The Timer <abbr title="Application Programming Interface">API</abbr> almost immediately places <code>cbT</code> into the <strong>Callback Queue</strong>.</li>
 <li><code>fetch()</code>: The <abbr title="JavaScript">JS</abbr> Engine initiates the network request via the browser's Fetch <abbr title="Application Programming Interface">API</abbr>. <code>fetch</code> returns a Promise immediately. The <code>.then(cbF)</code> part registers <code>cbF</code> to run when the Promise resolves.</li>
 <li><code>console.log("End")</code> runs. The main script finishes. Call Stack is empty.</li>
 <li><strong>Now the Event Loop checks:</strong><ul>
@@ -4034,13 +4465,35 @@
 <li><strong>Event Loop Action:</strong> It pushes <code>cbT</code> onto the Call Stack.</li>
 <li><code>console.log("Timeout Callback")</code> runs. <code>cbT</code> finishes and is popped.</li>
 </ol>
-<p><strong>Output:</strong>
+<p><strong>Output, if the response is already there when the script ends:</strong>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Start
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>End
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>Fetch Callback (Promise resolved)
 </span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>Timeout Callback
 </span></code></pre></div>
 Even with a 0ms delay, the <code>setTimeout</code> callback runs <em>after</em> the Promise callback because of the Microtask Queue's priority.</p>
+<div class="admonition warning">
+<p class="admonition-title">Try it, and you'll probably see the timeout first</p>
+<p>A real request takes longer than 0ms. When the script ends, <code>cbF</code> isn't in the Microtask Queue yet, so <code>cbT</code> runs first. Priority only matters when both callbacks are waiting.</p>
+</div>
+<p>To see the priority every time, use a promise that is already resolved:</p>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"Start"</span><span class="p">);</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nx">setTimeout</span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="nx">cbT</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"Timeout Callback"</span><span class="p">);</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="p">},</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="nb">Promise</span><span class="p">.</span><span class="nx">resolve</span><span class="p">().</span><span class="nx">then</span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="nx">cbP</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"Promise Callback"</span><span class="p">);</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="p">});</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"End"</span><span class="p">);</span>
+</span></code></pre></div>
+<div class="language-console highlight"><span class="filename">Console Output</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="go">Start</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="go">End</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="go">Promise Callback</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="go">Timeout Callback</span>
+</span></code></pre></div>
 <h2 id="a-potential-problem-starvation"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /> A Potential Problem: Starvation</h2>
 <p>Because the Event Loop processes <em>all</em> microtasks before moving to the next task from the Callback Queue, it's possible to "starve" the Callback Queue. If a microtask keeps adding <em>more</em> microtasks, the Event Loop might never get a chance to process tasks waiting in the Callback Queue (like <code>setTimeout</code> or rendering updates). This is generally something to be aware of but less common in typical application code unless dealing with recursive Promise resolutions or complex MutationObserver scenarios.</p>
 <h2 id="putting-it-all-together"><img alt="🗒" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f5d2.svg" title=":notepad_spiral:" /> Putting It All Together</h2>
@@ -4052,6 +4505,17 @@ Even with a 0ms delay, the <code>setTimeout</code> callback runs <em>after</em> 
 <li>The <strong>Microtask Queue</strong> holds callbacks from more urgent async operations (Promises).</li>
 <li>The <strong>Event Loop</strong> constantly monitors the Call Stack and the Queues, moving callbacks from the queues (Microtasks first!) onto the stack when the stack is empty, allowing asynchronous operations to integrate back into the synchronous flow without blocking.</li>
 </ol>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<p>Which runs first when a script queues a resolved promise reaction and a zero-delay timer?</p>
+<details class="success">
+<summary>Show answer</summary>
+<p>The promise reaction runs at the microtask checkpoint before the timer task.</p>
+</details>
+<h2 id="continue-learning">Continue learning</h2>
+<ul>
+<li>Next lesson · <a href="../js-engine-architecture/">JavaScript engines and runtimes</a></li>
+<li>Review · <a href="../function-currying/">Function currying</a></li>
+</ul>
 
 
 
@@ -4090,7 +4554,7 @@ Even with a 0ms delay, the <code>setTimeout</code> callback runs <em>after</em> 
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../callback-functions/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Callback &amp; Anonymous Functions">
+          <a href="../function-currying/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Function currying">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -4100,20 +4564,20 @@ Even with a 0ms delay, the <code>setTimeout</code> callback runs <em>after</em> 
                 Previous
               </span>
               <div class="md-ellipsis">
-                Callback & Anonymous Functions
+                Function currying
               </div>
             </div>
           </a>
         
         
           
-          <a href="../js-engine-architecture/" class="md-footer__link md-footer__link--next" aria-label="Next: JavaScript Engine Architecture">
+          <a href="../js-engine-architecture/" class="md-footer__link md-footer__link--next" aria-label="Next: JavaScript engines and runtimes">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                JavaScript Engine Architecture
+                JavaScript engines and runtimes
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -4130,7 +4594,7 @@ Even with a 0ms delay, the <code>setTimeout</code> callback runs <em>after</em> 
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2025 <a href="https://rajandangi.com.np/">Rajan Dangi</a>
+      Copyright &copy; 2025–2026 <a href="https://rajandangi.com.np/">Rajan Dangi</a>
     </div>
   
   
@@ -4187,6 +4651,8 @@ Even with a 0ms delay, the <code>setTimeout</code> callback runs <em>after</em> 
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/lessons.js"></script>
       
     
   </body>

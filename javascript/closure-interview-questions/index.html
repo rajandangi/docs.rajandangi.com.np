@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Rajan Dangi's notes on JavaScript, React, Node.js and PHP.">
+        <meta name="description" content="Practice explaining nested functions, captured parameters and garbage collection.">
       
       
         <meta name="author" content="Rajan Dangi">
@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://docs.rajandangi.com.np/javascript/closure-interview-questions/">
       
       
-        <link rel="prev" href="../setTimeout-and-closures/">
+        <link rel="prev" href="../timers-and-closures/">
       
       
         <link rel="next" href="../first-class-functions/">
@@ -28,10 +28,11 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
-      
-        <title>❓ Interview Questions: Closures - Rajan Dangi's notes</title>
-      
-    
+  
+  
+    <title>Closure interview questions - Rajan Dangi's docs</title>
+  
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -112,6 +113,12 @@
     
     
       
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Geist:300,300i,400,400i,700,700i%7CGeist+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Geist";--md-code-font:"Geist Mono"}</style>
+      
     
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
@@ -122,6 +129,20 @@
 
     
     
+  
+  
+    
+    
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Rajan Dangi’s docs">
+    <meta property="og:title" content="Closure interview questions">
+    <meta property="og:description" content="Practice explaining nested functions, captured parameters and garbage collection.">
+    <meta property="og:url" content="https://docs.rajandangi.com.np/javascript/closure-interview-questions/">
+    <meta property="og:image" content="https://docs.rajandangi.com.np/assets/share.png">
+    <meta property="og:image:alt" content="Rajan Dangi’s programming docs">
+    <meta name="twitter:card" content="summary_large_image">
+  
+
   </head>
   
   
@@ -152,9 +173,9 @@
           <div class="md-banner__inner md-grid md-typeset">
             
             
-  <a href="https://rajandangi.com.np/" style="color: inherit">
+  <a href="https://rajandangi.com.np/">
     <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg></span>
-    <u>Back to rajandangi.com.np</u>
+    Back to rajandangi.com.np
   </a>
 
           </div>
@@ -168,9 +189,10 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="Rajan Dangi&#39;s notes" class="md-header__button md-logo" aria-label="Rajan Dangi's notes" data-md-component="logo">
+    <a href="../.." title="Docs" class="md-header__button md-logo" aria-label="Docs" data-md-component="logo">
       
-<span class="wordmark" aria-hidden="true">rd.</span>
+  <img src="../../assets/favicon.svg" alt="logo">
+
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
@@ -180,13 +202,13 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Rajan Dangi's notes
+            Docs
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              ❓ Interview Questions: Closures
+              Closure interview questions
             
           </span>
         </div>
@@ -289,7 +311,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    rajandangi/docs.rajandangi.com.np
+    GitHub
   </div>
 </a>
       </div>
@@ -395,7 +417,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11.998 24c-.321 0-.641-.084-.922-.247L8.14 22.016c-.438-.245-.224-.332-.08-.383.585-.203.703-.25 1.328-.604.065-.037.151-.023.218.017l2.256 1.339a.29.29 0 0 0 .272 0l8.795-5.076a.28.28 0 0 0 .134-.238V6.921a.28.28 0 0 0-.137-.242l-8.791-5.072a.28.28 0 0 0-.271 0L3.075 6.68a.28.28 0 0 0-.139.241v10.15a.27.27 0 0 0 .139.235l2.409 1.392c1.307.654 2.108-.116 2.108-.89V7.787c0-.142.114-.253.256-.253h1.115c.139 0 .255.112.255.253v10.021c0 1.745-.95 2.745-2.604 2.745-.508 0-.909 0-2.026-.551L2.28 18.675a1.86 1.86 0 0 1-.922-1.604V6.921c0-.659.353-1.275.922-1.603L11.075.236a1.93 1.93 0 0 1 1.848 0l8.794 5.082c.57.329.924.944.924 1.603v10.15a1.86 1.86 0 0 1-.924 1.604l-8.794 5.078c-.28.163-.599.247-.925.247m7.101-10.007c0-1.9-1.284-2.406-3.987-2.763-2.731-.361-3.009-.548-3.009-1.187 0-.528.235-1.233 2.258-1.233 1.807 0 2.473.389 2.747 1.607a.254.254 0 0 0 .247.199h1.141a.26.26 0 0 0 .186-.081.26.26 0 0 0 .067-.196c-.177-2.098-1.571-3.076-4.388-3.076-2.508 0-4.004 1.058-4.004 2.833 0 1.925 1.488 2.457 3.895 2.695 2.88.282 3.103.703 3.103 1.269 0 .983-.789 1.402-2.642 1.402-2.327 0-2.839-.584-3.011-1.742a.255.255 0 0 0-.253-.215h-1.137a.25.25 0 0 0-.254.253c0 1.482.806 3.248 4.655 3.248 2.788.001 4.386-1.096 4.386-3.013"/></svg>
     
   
-  NodeJS
+  Node.js
 
         </a>
       </li>
@@ -485,30 +507,6 @@
   
 
       
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../reference/" class="md-tabs__link">
-          
-  
-  
-    
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 1c-1.11 0-2 .89-2 2v11c0 1.11.89 2 2 2h2v-2H3V3h11v2h2V3c0-1.11-.89-2-2-2zm6 6c-1.11 0-2 .89-2 2v2h2V9h2V7zm4 0v2h1v1h2V7zm5 0v2h2v11H9v-2H7v2c0 1.11.89 2 2 2h11c1.11 0 2-.89 2-2V9c0-1.11-.89-2-2-2zm-4 5v2h-2v2h2c1.11 0 2-.89 2-2v-2zm-7 1v3h3v-2H9v-1z"/></svg>
-    
-  
-  Reference
-
-        </a>
-      </li>
-    
-  
-
-      
     </ul>
   </div>
 </nav>
@@ -531,11 +529,12 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="Rajan Dangi&#39;s notes" class="md-nav__button md-logo" aria-label="Rajan Dangi's notes" data-md-component="logo">
+    <a href="../.." title="Docs" class="md-nav__button md-logo" aria-label="Docs" data-md-component="logo">
       
-<span class="wordmark" aria-hidden="true">rd.</span>
+  <img src="../../assets/favicon.svg" alt="logo">
+
     </a>
-    Rajan Dangi's notes
+    Docs
   </label>
   
     <div class="md-nav__source">
@@ -545,7 +544,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    rajandangi/docs.rajandangi.com.np
+    GitHub
   </div>
 </a>
     </div>
@@ -594,16 +593,6 @@
       
         
           
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -681,17 +670,86 @@
   
   
   
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution and values
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Execution and values
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../how-javascript-works/" class="md-nav__link">
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    How JavaScript Works
+    JavaScript execution contexts
   
 
     
@@ -716,12 +774,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Execution Context & Call Stack
+    The JavaScript call stack
   
 
     
@@ -746,12 +802,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Hoisting
+    Hoisting in JavaScript
   
 
     
@@ -776,12 +830,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Function invocation and Variable Environment
+    Function calls and local variables
   
 
     
@@ -806,12 +858,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    this Keyword
+    How JavaScript sets this
   
 
     
@@ -836,12 +886,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    undefined vs not defined
+    Undefined values and undeclared names
   
 
     
@@ -866,165 +914,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    JavaScript: Loosely Typed Language
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-          
-          
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_9" >
-        
-          
-          <label class="md-nav__link" for="__nav_2_9" id="__nav_2_9_label" tabindex="">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    JavaScript Scopes
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_9">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    JavaScript Scopes
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../scope-chain-scope-lexical-environment/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-    Scope Chain, Scope and Lexical Environment
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../let-const-and-Temporal-Dead-Zone/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-    let, const, and the Temporal Dead Zone (TDZ)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../block-scope-function-scope-shadowing/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-    Scope in JavaScript: Block, Function, and Shadowing
+    Dynamic typing in JavaScript
   
 
     
@@ -1063,6 +956,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1079,17 +978,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_10" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" checked>
         
           
-          <label class="md-nav__link" for="__nav_2_10" id="__nav_2_10_label" tabindex="">
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="">
             
   
   
   <span class="md-ellipsis">
     
   
-    Closures in JavaScript
+    Scope and closures
   
 
     
@@ -1100,12 +999,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_2_10">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_3">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Closures in JavaScript
+    Scope and closures
   
 
           </label>
@@ -1118,16 +1017,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../closures/" class="md-nav__link">
+      <a href="../scope-chain-scope-lexical-environment/" class="md-nav__link">
         
   
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
   
   <span class="md-ellipsis">
     
   
-    Foundation
+    Lexical scope and the scope chain
   
 
     
@@ -1148,16 +1045,98 @@
   
   
     <li class="md-nav__item">
-      <a href="../setTimeout-and-closures/" class="md-nav__link">
+      <a href="../temporal-dead-zone/" class="md-nav__link">
         
   
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
   
   <span class="md-ellipsis">
     
   
-    ❓ Interview Questions: setTimeout and Closures
+    Let, const and the temporal dead zone
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../block-scope-function-scope-shadowing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Block scope and shadowing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../closures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JavaScript closures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../timers-and-closures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Closures and setTimeout in loops
   
 
     
@@ -1191,12 +1170,10 @@
           
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    ❓ Interview Questions: Closures
+    Closure interview questions
   
 
     
@@ -1211,12 +1188,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    ❓ Interview Questions: Closures
+    Closure interview questions
   
 
     
@@ -1242,10 +1217,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-are-closures-in-js" class="md-nav__link">
+  <a href="#what-is-a-javascript-closure" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What are closures In JS?
+        What is a JavaScript closure?
       
     </span>
   </a>
@@ -1253,10 +1228,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#how-youll-explain-more-about-it" class="md-nav__link">
+  <a href="#how-does-lexical-scope-affect-a-closure" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How you’ll explain more about it?
+        How does lexical scope affect a closure?
       
     </span>
   </a>
@@ -1264,10 +1239,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-about-an-example-to-explain-all-this" class="md-nav__link">
+  <a href="#can-you-show-a-closure-in-code" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What about an example to explain all this?
+        Can you show a closure in code?
       
     </span>
   </a>
@@ -1275,10 +1250,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-is-outer-why-there-are-two-parenthesis" class="md-nav__link">
+  <a href="#why-does-outer-use-two-pairs-of-parentheses" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What is outer()()? Why there are two parenthesis?
+        Why does outer()() use two pairs of parentheses?
       
     </span>
   </a>
@@ -1286,10 +1261,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-if-var-declaration-is-moved-just-before-return-will-it-still-be-a-closure" class="md-nav__link">
+  <a href="#can-we-move-the-declaration-just-before-the-return" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What if var declaration is moved just before return? Will it still be a Closure?
+        Can we move the declaration just before the return?
       
     </span>
   </a>
@@ -1297,10 +1272,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-if-var-is-replaced-by-let-what-will-happen" class="md-nav__link">
+  <a href="#what-changes-if-we-replace-var-with-let" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What if var is replaced by let? What will happen?
+        What changes if we replace var with let?
       
     </span>
   </a>
@@ -1308,10 +1283,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-if-outer-have-a-parameter-what-happens-then" class="md-nav__link">
+  <a href="#can-a-closure-capture-a-parameter" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What if outer() have a parameter? What happens then?
+        Can a closure capture a parameter?
       
     </span>
   </a>
@@ -1319,10 +1294,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-if-outer-function-is-nested-into-another-function-will-inner-have-access-to-the-outermost-functions-environment-as-well" class="md-nav__link">
+  <a href="#can-an-inner-function-read-the-outermost-scope" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What if outer() function is nested into another function? Will inner() have access to the outermost function’s environment as well?
+        Can an inner function read the outermost scope?
       
     </span>
   </a>
@@ -1330,10 +1305,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-if-we-have-global-variable-with-conflicted-name" class="md-nav__link">
+  <a href="#which-binding-wins-when-a-global-has-the-same-name" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What if we have global variable with conflicted name?
+        Which binding wins when a global has the same name?
       
     </span>
   </a>
@@ -1341,10 +1316,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-are-the-advantages-of-closure" class="md-nav__link">
+  <a href="#when-are-closures-useful" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What are the advantages of Closure?
+        When are closures useful?
       
     </span>
   </a>
@@ -1352,10 +1327,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-are-disadvantages-of-closure" class="md-nav__link">
+  <a href="#what-are-the-costs-of-closures" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What are disadvantages of Closure?
+        What are the costs of closures?
       
     </span>
   </a>
@@ -1363,10 +1338,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-is-garbage-collector" class="md-nav__link">
+  <a href="#what-does-a-garbage-collector-do" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What is Garbage Collector?
+        What does a garbage collector do?
       
     </span>
   </a>
@@ -1374,10 +1349,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#how-closures-and-garbage-collector-related-to-each-other" class="md-nav__link">
+  <a href="#how-do-closures-affect-garbage-collection" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How Closures and Garbage Collector related to each other?
+        How do closures affect garbage collection?
       
     </span>
   </a>
@@ -1385,10 +1360,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-is-smartly-garbaged-variable-examples" class="md-nav__link">
+  <a href="#can-an-engine-release-an-unused-variable" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What is Smartly garbaged variable, examples?
+        Can an engine release an unused variable?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check your understanding
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#continue-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Continue learning
       
     </span>
   </a>
@@ -1435,9 +1432,266 @@
       
         
       
-        
+    
+    
+    
+      
       
         
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functions and arrays
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Functions and arrays
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../first-class-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First-class functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../callback-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Callback functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../higher-order-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Higher-order functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-filter-reduce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Map, filter and reduce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../call-apply-bind/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call, apply and bind
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bind-polyfill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Implementing a simplified bind
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../function-currying/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Function currying
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
       
         
       
@@ -1467,17 +1721,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_11" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
         
           
-          <label class="md-nav__link" for="__nav_2_11" id="__nav_2_11_label" tabindex="">
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="">
             
   
   
   <span class="md-ellipsis">
     
   
-    Advanced JS Concepts
+    Asynchronous JavaScript
   
 
     
@@ -1488,12 +1742,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_11_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_11">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Advanced JS Concepts
+    Asynchronous JavaScript
   
 
           </label>
@@ -1506,76 +1760,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../first-class-functions/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-    First-Class Functions
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../callback-functions/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-    Callback & Anonymous Functions
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../async-js-and-event-loop/" class="md-nav__link">
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Asynchronous JavaScript &amp; The Event Loop
+    The browser event loop
   
 
     
@@ -1600,72 +1792,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    JavaScript Engine Architecture
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../higher-order-functions/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-    Higher-Order Functions in JavaScript
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../map-filter-reduce/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-    Higher-Order Functions: Filter, Map, Reduce
+    JavaScript engines and runtimes
   
 
     
@@ -1690,12 +1820,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Callback Hell in JavaScript
+    Nested callbacks and error handling
   
 
     
@@ -1719,8 +1847,6 @@
       <a href="../promises/" class="md-nav__link">
         
   
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
   
   <span class="md-ellipsis">
     
@@ -1750,12 +1876,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Promises, Async, and Await
+    Async and await in JavaScript
   
 
     
@@ -1780,12 +1904,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Promise APIs
+    Promise.all, allSettled, race and any
   
 
     
@@ -1799,31 +1921,9 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../call-apply-bind/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-    call, apply, and bind
-  
-
-    
-  </span>
-  
-  
-
-      </a>
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1835,47 +1935,40 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../bind-polyfill/" class="md-nav__link">
+    
+    
+      
         
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
-  <span class="md-ellipsis">
+      
+        
+      
     
-  
-    Polyfill for bind()
-  
-
     
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="">
             
-              
-                
   
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../function-currying/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
   
   <span class="md-ellipsis">
     
   
-    Function Currying
+    Browser events
   
 
     
@@ -1883,11 +1976,19 @@
   
   
 
-      </a>
-    </li>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Browser events
   
 
-              
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -1900,12 +2001,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Debouncing and Throttling
+    Debouncing and throttling
   
 
     
@@ -1926,16 +2025,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../event-deligation/" class="md-nav__link">
+      <a href="../event-delegation/" class="md-nav__link">
         
   
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
   
   <span class="md-ellipsis">
     
   
-    Event Delegation
+    Event delegation and propagation
   
 
     
@@ -1975,26 +2072,6 @@
       
         
           
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -2067,17 +2144,77 @@
   
   
   
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build your first components
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Build your first components
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../react/inception/" class="md-nav__link">
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Inception
+    Introduction to React and React elements
   
 
     
@@ -2102,12 +2239,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Igniting our app
+    Setting up React with Parcel
   
 
     
@@ -2132,12 +2267,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Laying the foundation
+    JSX and function components
   
 
     
@@ -2162,12 +2295,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Talk is cheap, show me the code
+    Props and lists in React
   
 
     
@@ -2181,6 +2312,78 @@
 
               
             
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State, effects and navigation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    State, effects and navigation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
               
                 
   
@@ -2192,12 +2395,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Let's Get Hooked
+    React hooks and rendering
   
 
     
@@ -2222,12 +2423,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Exploring the World
+    Fetching data with useEffect
   
 
     
@@ -2252,12 +2451,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Finding the Path
+    React Router and dynamic routes
   
 
     
@@ -2282,12 +2479,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Let's Get Classy
+    Class components and lifecycle methods
   
 
     
@@ -2312,12 +2507,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Optimizing our app
+    Custom hooks and lazy loading
   
 
     
@@ -2331,6 +2524,76 @@
 
               
             
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Styling, shared state and tests
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Styling, shared state and tests
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
               
                 
   
@@ -2342,12 +2605,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Show it to the world
+    Styling React components
   
 
     
@@ -2372,12 +2633,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Data is the new oil
+    State management and the Context API
   
 
     
@@ -2402,12 +2661,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Let's Build Our Store
+    Redux Toolkit and store management
   
 
     
@@ -2432,12 +2689,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Time for Test
+    React testing with Jest and Testing Library
   
 
     
@@ -2446,6 +2701,14 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -2477,17 +2740,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_15" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
         
           
-          <label class="md-nav__link" for="__nav_3_15" id="__nav_3_15_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Hooks
+    Hooks in practice
   
 
     
@@ -2498,12 +2761,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_15_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_15">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Hooks
+    Hooks in practice
   
 
           </label>
@@ -2516,16 +2779,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../react/useRef-hook/" class="md-nav__link">
+      <a href="../../react/use-ref/" class="md-nav__link">
         
   
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
   
   <span class="md-ellipsis">
     
   
-    useRef Hook
+    React useRef and DOM references
   
 
     
@@ -2546,16 +2807,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../react/useMemo/" class="md-nav__link">
+      <a href="../../react/use-memo/" class="md-nav__link">
         
   
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
   
   <span class="md-ellipsis">
     
   
-    useMemo
+    React useMemo and expensive calculations
   
 
     
@@ -2595,18 +2854,6 @@
       
         
           
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -2639,7 +2886,7 @@
   <span class="md-ellipsis">
     
   
-    NodeJS
+    Node.js
   
 
     
@@ -2661,7 +2908,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    NodeJS
+    Node.js
   
 
           </label>
@@ -2675,17 +2922,77 @@
   
   
   
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime and modules
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Runtime and modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../nodejs/js-on-server/" class="md-nav__link">
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    JS on Server
+    JavaScript on the server
   
 
     
@@ -2710,12 +3017,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    NodeJS REPL
+    The Node.js REPL and globals
   
 
     
@@ -2736,16 +3041,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../nodejs/module-export-%26-require/" class="md-nav__link">
+      <a href="../../nodejs/commonjs-and-es-modules/" class="md-nav__link">
         
   
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
   
   <span class="md-ellipsis">
     
   
-    Module Export & Require
+    CommonJS and ES modules
   
 
     
@@ -2770,12 +3073,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Diving into NodeJS
+    How Node.js loads modules
   
 
     
@@ -2789,6 +3090,76 @@
 
               
             
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchronous work and servers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Asynchronous work and servers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
               
                 
   
@@ -2796,16 +3167,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../nodejs/libuv-%26-async-io/" class="md-nav__link">
+      <a href="../../nodejs/libuv-and-async-io/" class="md-nav__link">
         
   
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
   
   <span class="md-ellipsis">
     
   
-    libuv & async IO
+    libuv and asynchronous I/O
   
 
     
@@ -2830,12 +3199,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    libuv & Event Loop
+    The Node.js event loop
   
 
     
@@ -2860,12 +3227,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Thread pool in libuv
+    The libuv thread pool
   
 
     
@@ -2890,12 +3255,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Creating a Server
+    Creating an HTTP server with Node.js
   
 
     
@@ -2904,6 +3267,14 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -3000,12 +3371,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Dependency Injection (DI)
+    Dependency injection in PHP
   
 
     
@@ -3030,12 +3399,10 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
   <span class="md-ellipsis">
     
   
-    Inversion of Control (IoC)
+    Inversion of control and PHP interfaces
   
 
     
@@ -3067,8 +3434,6 @@
       
         
           
-        
-      
         
       
         
@@ -3137,36 +3502,6 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../blog/tutorial/download-protected-pdf-from-google-drive/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-    Download protected pdf from google drive
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
     
     
       
@@ -3185,10 +3520,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
         
           
-          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
             
   
   
@@ -3206,8 +3541,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3283,10 +3618,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
         
           
-          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
             
   
   
@@ -3304,8 +3639,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3620,77 +3955,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../reference/" class="md-nav__link ">
-              
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 1c-1.11 0-2 .89-2 2v11c0 1.11.89 2 2 2h2v-2H3V3h11v2h2V3c0-1.11-.89-2-2-2zm6 6c-1.11 0-2 .89-2 2v2h2V9h2V7zm4 0v2h1v1h2V7zm5 0v2h2v11H9v-2H7v2c0 1.11.89 2 2 2h11c1.11 0 2-.89 2-2V9c0-1.11-.89-2-2-2zm-4 5v2h-2v2h2c1.11 0 2-.89 2-2v-2zm-7 1v3h3v-2H9v-1z"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-    Reference
-  
-
-    
-  </span>
-  
-  
-
-            </a>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Reference
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -3718,10 +3982,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-are-closures-in-js" class="md-nav__link">
+  <a href="#what-is-a-javascript-closure" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What are closures In JS?
+        What is a JavaScript closure?
       
     </span>
   </a>
@@ -3729,10 +3993,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#how-youll-explain-more-about-it" class="md-nav__link">
+  <a href="#how-does-lexical-scope-affect-a-closure" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How you’ll explain more about it?
+        How does lexical scope affect a closure?
       
     </span>
   </a>
@@ -3740,10 +4004,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-about-an-example-to-explain-all-this" class="md-nav__link">
+  <a href="#can-you-show-a-closure-in-code" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What about an example to explain all this?
+        Can you show a closure in code?
       
     </span>
   </a>
@@ -3751,10 +4015,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-is-outer-why-there-are-two-parenthesis" class="md-nav__link">
+  <a href="#why-does-outer-use-two-pairs-of-parentheses" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What is outer()()? Why there are two parenthesis?
+        Why does outer()() use two pairs of parentheses?
       
     </span>
   </a>
@@ -3762,10 +4026,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-if-var-declaration-is-moved-just-before-return-will-it-still-be-a-closure" class="md-nav__link">
+  <a href="#can-we-move-the-declaration-just-before-the-return" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What if var declaration is moved just before return? Will it still be a Closure?
+        Can we move the declaration just before the return?
       
     </span>
   </a>
@@ -3773,10 +4037,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-if-var-is-replaced-by-let-what-will-happen" class="md-nav__link">
+  <a href="#what-changes-if-we-replace-var-with-let" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What if var is replaced by let? What will happen?
+        What changes if we replace var with let?
       
     </span>
   </a>
@@ -3784,10 +4048,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-if-outer-have-a-parameter-what-happens-then" class="md-nav__link">
+  <a href="#can-a-closure-capture-a-parameter" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What if outer() have a parameter? What happens then?
+        Can a closure capture a parameter?
       
     </span>
   </a>
@@ -3795,10 +4059,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-if-outer-function-is-nested-into-another-function-will-inner-have-access-to-the-outermost-functions-environment-as-well" class="md-nav__link">
+  <a href="#can-an-inner-function-read-the-outermost-scope" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What if outer() function is nested into another function? Will inner() have access to the outermost function’s environment as well?
+        Can an inner function read the outermost scope?
       
     </span>
   </a>
@@ -3806,10 +4070,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-if-we-have-global-variable-with-conflicted-name" class="md-nav__link">
+  <a href="#which-binding-wins-when-a-global-has-the-same-name" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What if we have global variable with conflicted name?
+        Which binding wins when a global has the same name?
       
     </span>
   </a>
@@ -3817,10 +4081,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-are-the-advantages-of-closure" class="md-nav__link">
+  <a href="#when-are-closures-useful" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What are the advantages of Closure?
+        When are closures useful?
       
     </span>
   </a>
@@ -3828,10 +4092,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-are-disadvantages-of-closure" class="md-nav__link">
+  <a href="#what-are-the-costs-of-closures" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What are disadvantages of Closure?
+        What are the costs of closures?
       
     </span>
   </a>
@@ -3839,10 +4103,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-is-garbage-collector" class="md-nav__link">
+  <a href="#what-does-a-garbage-collector-do" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What is Garbage Collector?
+        What does a garbage collector do?
       
     </span>
   </a>
@@ -3850,10 +4114,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#how-closures-and-garbage-collector-related-to-each-other" class="md-nav__link">
+  <a href="#how-do-closures-affect-garbage-collection" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How Closures and Garbage Collector related to each other?
+        How do closures affect garbage collection?
       
     </span>
   </a>
@@ -3861,10 +4125,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-is-smartly-garbaged-variable-examples" class="md-nav__link">
+  <a href="#can-an-engine-release-an-unused-variable" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What is Smartly garbaged variable, examples?
+        Can an engine release an unused variable?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check your understanding
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#continue-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Continue learning
       
     </span>
   </a>
@@ -3904,14 +4190,21 @@
   
 
 
-<h1 id="interview-questions-closures"><img alt="❓" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2753.svg" title=":question:" /> Interview Questions: Closures</h1>
-<h2 id="what-are-closures-in-js"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> What are closures In <abbr title="JavaScript">JS</abbr>?</h2>
-<p>Imagine a function that carries a little backpack with it. This backpack holds all the variables that were around when the function was created. That's essentially a closure!</p>
-<p>More formally, a <strong>closure</strong> is a function that retains access to its <strong>lexical scope</strong> (the environment where it was written), even when the function is executed <em>outside</em> that original scope. It "remembers" the variables from its birthplace.</p>
-<h2 id="how-youll-explain-more-about-it"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> How you’ll explain more about it?</h2>
-<p>Every function in JavaScript automatically gets access to variables and functions defined in its parent's environment (its outer lexical scope).</p>
-<p>The key part of a closure is this: even if you take that inner function and run it somewhere else entirely (like returning it from the outer function and calling it later), it <em>still</em> remembers and can use the variables from its original parent scope.</p>
-<h2 id="what-about-an-example-to-explain-all-this"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> What about an example to explain all this?</h2>
+<h1 id="interview-questions-closures">Closure interview questions</h1><p class="lesson-info">12 min read · Updated <time datetime="2026-12-31">Dec 31, 2026</time></p>
+<p><em>Background · <a href="../closures/">JavaScript closures</a></em></p>
+<h2 id="what-is-a-javascript-closure"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> What is a JavaScript closure?</h2>
+<details class="success">
+<summary>Show answer</summary>
+<p>A closure is a function together with access to the lexical environment where it was defined. A returned function can still use a local binding from an earlier call.</p>
+</details>
+<h2 id="how-does-lexical-scope-affect-a-closure"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> How does lexical scope affect a closure?</h2>
+<details class="success">
+<summary>Show answer</summary>
+<p>Moving the call to another scope does not change where the function looks up a name. JavaScript starts with the function’s own scope and follows its enclosing scopes.</p>
+</details>
+<h2 id="can-you-show-a-closure-in-code"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> Can you show a closure in code?</h2>
+<details class="success">
+<summary>Show answer</summary>
 <p>Sure, let's look at a classic example:</p>
 <div class="language-javascript highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">function</span><span class="w"> </span><span class="nx">outer</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">10</span><span class="p">;</span><span class="w"> </span><span class="c1">// Variable defined in outer's scope</span>
@@ -3937,7 +4230,10 @@
 <li>Even though <code>outer</code> has finished, <code>inner</code> still remembers <code>a</code> (which is 10) because it formed a closure over <code>outer</code>'s scope.</li>
 </ol>
 <p>So, <code>inner()</code> <em>is</em> the closure here.</p>
-<h2 id="what-is-outer-why-there-are-two-parenthesis"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> What is <code>outer()()</code>? Why there are two parenthesis?</h2>
+</details>
+<h2 id="why-does-outer-use-two-pairs-of-parentheses"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> Why does <code>outer()()</code> use two pairs of parentheses?</h2>
+<details class="success">
+<summary>Show answer</summary>
 <p>The double parentheses <code>()</code> <code>()</code> are used because <code>outer()</code> <em>returns a function</em>, and we then immediately want to <em>call</em> that returned function.</p>
 <p>Let's break it down:</p>
 <ol>
@@ -3969,7 +4265,10 @@
 </span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="nx">close</span><span class="p">();</span><span class="w">             </span><span class="c1">// Now call the 'inner' function. Output: 10</span>
 </span></code></pre></div>
 <p>This shows clearly that <code>outer()</code> returns a function, which we store in <code>close</code>, and then we execute <code>close</code>. The <code>outer()()</code> syntax is just a shorthand for this.</p>
-<h2 id="what-if-var-declaration-is-moved-just-before-return-will-it-still-be-a-closure"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> What if <code>var</code> declaration is moved just before return? Will it still be a Closure?</h2>
+</details>
+<h2 id="can-we-move-the-declaration-just-before-the-return"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> Can we move the declaration just before the return?</h2>
+<details class="success">
+<summary>Show answer</summary>
 <p>Yes, absolutely! Let's see:</p>
 <div class="language-javascript highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kd">function</span><span class="w"> </span><span class="nx">outer</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="kd">function</span><span class="w"> </span><span class="nx">inner</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
@@ -3985,7 +4284,10 @@
 </span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="nx">close</span><span class="p">();</span><span class="w"> </span><span class="c1">// Output: 10</span>
 </span></code></pre></div>
 <p>It still works and <code>inner</code> is still a closure. Why? Because JavaScript determines the scope of variables based on where functions are <em>lexically</em> (physically) written in the code, not based on the order of execution or declaration within that scope (thanks to hoisting for <code>var</code>). The <code>inner</code> function is defined within the scope of <code>outer</code>, so it has access to all variables declared within <code>outer</code>, regardless of whether they are declared before or after <code>inner</code> itself.</p>
-<h2 id="what-if-var-is-replaced-by-let-what-will-happen"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> What if <code>var</code> is replaced by <code>let</code>? What will happen?</h2>
+</details>
+<h2 id="what-changes-if-we-replace-var-with-let"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> What changes if we replace <code>var</code> with <code>let</code>?</h2>
+<details class="success">
+<summary>Show answer</summary>
 <p>It still works perfectly fine, and <code>inner</code> remains a closure.</p>
 <div class="language-javascript highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kd">function</span><span class="w"> </span><span class="nx">outer</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="kd">function</span><span class="w"> </span><span class="nx">inner</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
@@ -3999,7 +4301,10 @@
 </span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="nx">close</span><span class="p">();</span><span class="w"> </span><span class="c1">// Output: 10</span>
 </span></code></pre></div>
 <p>Using <code>let</code> (or <code>const</code>) doesn't change the fundamental concept of lexical scoping or closures. The <code>inner</code> function is still defined within the scope where <code>a</code> exists, so it closes over <code>a</code>. The main difference <code>let</code> introduces is block scoping and the temporal dead zone, but that doesn't prevent the closure from forming here.</p>
-<h2 id="what-if-outer-have-a-parameter-what-happens-then"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> What if <code>outer()</code> have a parameter? What happens then?</h2>
+</details>
+<h2 id="can-a-closure-capture-a-parameter"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> Can a closure capture a parameter?</h2>
+<details class="success">
+<summary>Show answer</summary>
 <p>Parameters of a function are also part of its local scope. So, an inner function can close over its outer function's parameters just like it closes over its variables.</p>
 <div class="language-javascript highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kd">function</span><span class="w"> </span><span class="nx">outer</span><span class="p">(</span><span class="nx">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// 'b' is a parameter of outer</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="kd">function</span><span class="w"> </span><span class="nx">inner</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
@@ -4015,7 +4320,10 @@
 </span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="nx">close</span><span class="p">();</span><span class="w"> </span><span class="c1">// Output: 10 Hi Closures</span>
 </span></code></pre></div>
 <p>It works exactly as you'd expect. The parameter <code>b</code> is part of <code>outer</code>'s environment, and <code>inner</code> forms a closure over that environment, remembering both <code>a</code> and <code>b</code>.</p>
-<h2 id="what-if-outer-function-is-nested-into-another-function-will-inner-have-access-to-the-outermost-functions-environment-as-well"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> What if <code>outer()</code> function is nested into another function? Will <code>inner()</code> have access to the outermost function’s environment as well?</h2>
+</details>
+<h2 id="can-an-inner-function-read-the-outermost-scope"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> Can an inner function read the outermost scope?</h2>
+<details class="success">
+<summary>Show answer</summary>
 <p>Yes! This demonstrates the <strong>scope chain</strong>. An inner function has access to its own scope, its parent's scope, its grandparent's scope, and so on, all the way up to the global scope.</p>
 <div class="language-javascript highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kd">function</span><span class="w"> </span><span class="nx">outest</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">12</span><span class="p">;</span><span class="w"> </span><span class="c1">// Variable in the outermost function</span>
@@ -4040,7 +4348,10 @@
 </span><span id="__span-7-21"><a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a><span class="nx">close</span><span class="p">();</span><span class="w"> </span><span class="c1">// Output: 10 Hi Closures 12</span>
 </span></code></pre></div>
 <p>The <code>inner</code> function forms a closure that encompasses the scopes of <em>both</em> <code>outer</code> (including <code>a</code> and <code>b</code>) and <code>outest</code> (including <code>c</code>).</p>
-<h2 id="what-if-we-have-global-variable-with-conflicted-name"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> What if we have global variable with conflicted name?</h2>
+</details>
+<h2 id="which-binding-wins-when-a-global-has-the-same-name"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> Which binding wins when a global has the same name?</h2>
+<details class="success">
+<summary>Show answer</summary>
 <p>JavaScript uses lexical scoping, meaning it looks for variables starting from the innermost scope and working outwards. The first scope where it finds the variable is the one it uses.</p>
 <p><strong>Scenario 1: Local variable shadows global variable</strong></p>
 <div class="language-javascript highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">index.js</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1"> 1</a></span>
@@ -4160,7 +4471,10 @@
 </span><span id="__span-10-18"><a id="__codelineno-10-18" name="__codelineno-10-18"></a><span class="c1">// Output: ReferenceError: a is not defined</span>
 </span></code></pre></div></td></tr></table></div>
 <p>If <code>a</code> isn't found anywhere in the scope chain, trying to access it results in a <code>ReferenceError</code>.</p>
-<h2 id="what-are-the-advantages-of-closure"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> What are the advantages of Closure?</h2>
+</details>
+<h2 id="when-are-closures-useful"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> When are closures useful?</h2>
+<details class="success">
+<summary>Show answer</summary>
 <p>Closures are powerful and enable several important patterns and techniques in JavaScript:</p>
 <ul>
 <li><strong>Data Hiding and Encapsulation:</strong> Creating private variables and functions that are protected from the outside world, but accessible to privileged functions. This is fundamental to the Module Pattern.</li>
@@ -4172,19 +4486,28 @@
 <li><strong>Memoization:</strong> Caching the results of expensive function calls and returning the cached result when the same inputs occur again. Closures can hold the cache.</li>
 <li><strong>Creating Functions like <code>once</code>:</strong> Designing functions that can only be executed a single time.</li>
 </ul>
-<h2 id="what-are-disadvantages-of-closure"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> What are disadvantages of Closure?</h2>
+</details>
+<h2 id="what-are-the-costs-of-closures"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> What are the costs of closures?</h2>
+<details class="success">
+<summary>Show answer</summary>
 <p>While powerful, closures aren't without potential downsides:</p>
 <ul>
 <li><strong>Memory Consumption:</strong> Since closures retain references to their outer scope variables, those variables cannot be garbage collected as long as the closure exists. If many closures are created, or if closures hold references to large data structures that are no longer needed otherwise, it can lead to higher memory usage than expected.</li>
 <li><strong>Memory Leaks (if not careful):</strong> In older browsers or specific scenarios (like circular references involving <abbr title="Document Object Model">DOM</abbr> elements and JavaScript objects), closures could inadvertently prevent memory from being reclaimed, leading to memory leaks if the closures themselves were never released. Modern JavaScript engines and garbage collectors are much better at handling this, but it's still a theoretical possibility if closures are managed improperly.</li>
 </ul>
-<h2 id="what-is-garbage-collector"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.939.934C8.876.934 3.962 5.888 3.962 12q0 .751.097 1.477a11 11 0 0 0 1.956-1.9l-.129-.083L7.66 9.082s.28-.336.683-.336c.13 0 .264.028.387.076.123.049.99.411 1.588.66L13.7 2.297s.33-.682 1.05-.68c.168 0 .342.036.565.125.222.09.428.267.543.475s.138.424.127.598c-.02.184-.097.358-.145.537L14.2 7.47c.358-.06.577-.067.816-.067.427 0 2.571.1 4.37 2.02.108.116.214.255.318.351.168.17.444.198.62-.017l3.311-3.865c.155-.18.131-.46.01-.635a11 11 0 0 0-3.758-3.139A10.85 10.85 0 0 0 14.94.934m-.19 1.183a.65.65 0 0 0-.588.373l-3.593 7.635c.01.004-1.72-.717-2.012-.834a.6.6 0 0 0-.213-.045.34.34 0 0 0-.273.121L6.605 11.36s4.58 2.923 4.69 3.014c.108.091.224.1.224.1l2.539.484s.3-2.378.365-2.8c.066-.443-.246-.524-.246-.524l-1.865-.78 3.064-7.687s.39-.697-.283-.978a1 1 0 0 0-.344-.07M6.445 11.85c-.74.944-2.882 3.292-6.393 4.007 0 0-.08.023-.04.211.039.19.492 1.652 1.862 3.057 0 0 .33.356.754.469.422.113 1.21.085 1.654 0 0 0-.192.173-.933.656a.104.104 0 0 0-.043.117c.018.062.08.144.234.254.29.208 1.243.799 1.856 1.037 0 0 .216.15 1.103.152h.826l.637-.357-.295.358s.91.023 1.658-.125a1.7 1.7 0 0 0 .614-.254c.695-.465 2.362-1.952 3.701-6.045l-2.209-.422a1 1 0 0 1-.457-.21c.028.024-.661-.44-4.53-2.905m13.252 2.418c-1.435 2.233-4.15 2.315-4.58 2.324a5 5 0 0 1-1.32-.15c-1.308 3.51-2.843 4.912-3.58 5.406a2 2 0 0 1-.13.08c1.463.729 3.11 1.138 4.852 1.138 3.589 0 6.76-1.75 8.764-4.433.268-.374.29-.449.296-.56a.5.5 0 0 0-.132-.352l-3.444-3.512c-.37-.41-.705-.002-.726.059"/></svg></span> What is Garbage Collector?</h2>
+</details>
+<h2 id="what-does-a-garbage-collector-do"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.939.934C8.876.934 3.962 5.888 3.962 12q0 .751.097 1.477a11 11 0 0 0 1.956-1.9l-.129-.083L7.66 9.082s.28-.336.683-.336c.13 0 .264.028.387.076.123.049.99.411 1.588.66L13.7 2.297s.33-.682 1.05-.68c.168 0 .342.036.565.125.222.09.428.267.543.475s.138.424.127.598c-.02.184-.097.358-.145.537L14.2 7.47c.358-.06.577-.067.816-.067.427 0 2.571.1 4.37 2.02.108.116.214.255.318.351.168.17.444.198.62-.017l3.311-3.865c.155-.18.131-.46.01-.635a11 11 0 0 0-3.758-3.139A10.85 10.85 0 0 0 14.94.934m-.19 1.183a.65.65 0 0 0-.588.373l-3.593 7.635c.01.004-1.72-.717-2.012-.834a.6.6 0 0 0-.213-.045.34.34 0 0 0-.273.121L6.605 11.36s4.58 2.923 4.69 3.014c.108.091.224.1.224.1l2.539.484s.3-2.378.365-2.8c.066-.443-.246-.524-.246-.524l-1.865-.78 3.064-7.687s.39-.697-.283-.978a1 1 0 0 0-.344-.07M6.445 11.85c-.74.944-2.882 3.292-6.393 4.007 0 0-.08.023-.04.211.039.19.492 1.652 1.862 3.057 0 0 .33.356.754.469.422.113 1.21.085 1.654 0 0 0-.192.173-.933.656a.104.104 0 0 0-.043.117c.018.062.08.144.234.254.29.208 1.243.799 1.856 1.037 0 0 .216.15 1.103.152h.826l.637-.357-.295.358s.91.023 1.658-.125a1.7 1.7 0 0 0 .614-.254c.695-.465 2.362-1.952 3.701-6.045l-2.209-.422a1 1 0 0 1-.457-.21c.028.024-.661-.44-4.53-2.905m13.252 2.418c-1.435 2.233-4.15 2.315-4.58 2.324a5 5 0 0 1-1.32-.15c-1.308 3.51-2.843 4.912-3.58 5.406a2 2 0 0 1-.13.08c1.463.729 3.11 1.138 4.852 1.138 3.589 0 6.76-1.75 8.764-4.433.268-.374.29-.449.296-.56a.5.5 0 0 0-.132-.352l-3.444-3.512c-.37-.41-.705-.002-.726.059"/></svg></span> What does a garbage collector do?</h2>
+<details class="success">
+<summary>Show answer</summary>
 <p>A <strong>Garbage Collector (GC)</strong> is an automatic memory management feature found in many high-level programming languages like JavaScript. Its main job is to identify and free up memory that is no longer being used by the program.</p>
 <ul>
 <li><strong>How it works (simplified):</strong> The GC periodically looks at all the objects (variables, functions, etc.) the program has created. It figures out which objects are still reachable (can be accessed by the program, starting from the root, like the global object) and which are unreachable. Unreachable objects are considered "garbage" because the program can no longer use them. The GC then reclaims the memory occupied by this garbage, making it available for new objects.</li>
 <li><strong>Contrast with manual management:</strong> In languages like C or C++, the programmer is often responsible for explicitly allocating memory when needed and deallocating (freeing) it when it's no longer required. Forgetting to deallocate leads to memory leaks. JavaScript's GC automates this process, reducing the burden on the developer.</li>
 </ul>
-<h2 id="how-closures-and-garbage-collector-related-to-each-other"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> How Closures and Garbage Collector related to each other?</h2>
+</details>
+<h2 id="how-do-closures-affect-garbage-collection"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> How do closures affect garbage collection?</h2>
+<details class="success">
+<summary>Show answer</summary>
 <p>Closures directly influence how the Garbage Collector operates because they keep variables "alive".</p>
 <p>Consider this example:</p>
 <div class="language-javascript highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kd">function</span><span class="w"> </span><span class="nx">a</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
@@ -4208,7 +4531,10 @@
 <li>Because the function <code>b</code> (now referenced by the global variable <code>y</code>) <em>might</em> be called later, and it needs <code>x</code> to work correctly, the JavaScript engine ensures that <code>x</code> is <em>not</em> garbage collected. It's kept in memory specifically for the closure <code>b</code>.</li>
 </ol>
 <p>So, closures prevent the GC from reclaiming the memory of the variables they close over, for as long as the closure itself is reachable. This is essential for closures to work but is also why they can increase memory usage (as mentioned in the disadvantages).</p>
-<h2 id="what-is-smartly-garbaged-variable-examples"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> What is Smartly garbaged variable, examples?</h2>
+</details>
+<h2 id="can-an-engine-release-an-unused-variable"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> Can an engine release an unused variable?</h2>
+<details class="success">
+<summary>Show answer</summary>
 <p>Modern JavaScript engines often employ optimizations in their garbage collection related to closures. They can sometimes detect if a variable within the outer scope is <em>actually</em> used by the inner closure or not. If a variable is part of the outer scope but <em>not</em> referenced by the returned inner function(s), the engine might be smart enough to garbage collect it, even if other variables from the same scope are kept alive by the closure.</p>
 <p>Example:</p>
 <div class="language-javascript highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kd">function</span><span class="w"> </span><span class="nx">a</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
@@ -4231,6 +4557,18 @@
 <li>A smart garbage collector can recognize that <code>z</code> is no longer reachable after function <code>a</code> finishes, even though <code>x</code> from the same scope is being kept alive. Therefore, <code>z</code> <strong>can be</strong> garbage collected ("smartly garbaged"), while <code>x</code> remains in memory for the closure.</li>
 </ul>
 <p>This optimization helps mitigate the memory overhead of closures by only keeping the <em>necessary</em> parts of the outer scope alive.</p>
+</details>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<p>When can a captured object be collected?</p>
+<details class="success">
+<summary>Show answer</summary>
+<p>Once no reachable reference keeps it alive. Dropping the last reference to the closure can allow that to happen.</p>
+</details>
+<h2 id="continue-learning">Continue learning</h2>
+<ul>
+<li>Next lesson · <a href="../first-class-functions/">First-class functions</a></li>
+<li>Related · <a href="../timers-and-closures/">Closures and setTimeout in loops</a></li>
+</ul>
 
 
 
@@ -4269,7 +4607,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../setTimeout-and-closures/" class="md-footer__link md-footer__link--prev" aria-label="Previous: ❓ Interview Questions: setTimeout and Closures">
+          <a href="../timers-and-closures/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Closures and setTimeout in loops">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -4279,20 +4617,20 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                ❓ Interview Questions: setTimeout and Closures
+                Closures and setTimeout in loops
               </div>
             </div>
           </a>
         
         
           
-          <a href="../first-class-functions/" class="md-footer__link md-footer__link--next" aria-label="Next: First-Class Functions">
+          <a href="../first-class-functions/" class="md-footer__link md-footer__link--next" aria-label="Next: First-class functions">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                First-Class Functions
+                First-class functions
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -4309,7 +4647,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2025 <a href="https://rajandangi.com.np/">Rajan Dangi</a>
+      Copyright &copy; 2025–2026 <a href="https://rajandangi.com.np/">Rajan Dangi</a>
     </div>
   
   
@@ -4366,6 +4704,8 @@
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/lessons.js"></script>
       
     
   </body>
