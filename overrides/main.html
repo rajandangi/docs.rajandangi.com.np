@@ -2,7 +2,7 @@
 
 {# Browser tabs and search results don't show the logo or the bar, so the name goes here. #}
 {% block htmltitle %}
-  {% set owner = config.site_author ~ "'s notes" %}
+  {% set owner = config.site_author ~ "'s docs" %}
   {% if page and page.meta and page.meta.title %}
     <title>{{ page.meta.title }} - {{ owner }}</title>
   {% elif page and page.title and not page.is_homepage %}

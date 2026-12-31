@@ -1,9 +1,9 @@
 # Project information
-site_name: Notes
+site_name: Docs
 site_url: https://docs.rajandangi.com.np
 site_author: Rajan Dangi
 site_description: >-
-  Rajan Dangi's notes on JavaScript, React, Node.js and PHP.
+  Rajan Dangi's docs on JavaScript, React, Node.js and PHP.
 
 theme:
   name: material

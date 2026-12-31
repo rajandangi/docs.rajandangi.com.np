@@ -1,11 +1,11 @@
 ---
-description: Rajan Dangi's notes on JavaScript, React, Node.js and PHP.
+description: Rajan Dangi's docs on JavaScript, React, Node.js and PHP.
 icon: material/home
 ---
 
 # How does it work?
 
-I write these notes while I learn how a language or a tool works. Most have code you can run.
+I write these docs while I learn how a language or a tool works. Most have code you can run.
 
 My projects, articles and contact details are on my main site, [rajandangi.com.np](https://rajandangi.com.np/).
 
