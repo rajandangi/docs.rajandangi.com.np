@@ -465,3 +465,55 @@
     display: none;
   }
 }
+
+/* Homepage drawing uses the same paper, green ink and mint as the lesson diagrams. */
+.home-hero {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.md-typeset .home-hero h1 {
+  margin: 0 0 0.8rem;
+  font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+  letter-spacing: -0.04em;
+}
+
+.home-hero p:last-child {
+  margin-bottom: 0;
+}
+
+.home-art {
+  --paper: var(--md-default-bg-color);
+  --green: var(--md-accent-fg-color);
+  --wash: var(--md-accent-fg-color--transparent);
+}
+
+[data-md-color-scheme="slate"] .home-art {
+  --ink: #b8e7d3;
+  --mint: #286451;
+  --shadow: #254739;
+}
+
+.home-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 44em) {
+  /* Let the floating page actions share only the heading row. */
+  .home-hero {
+    display: block;
+  }
+
+  .md-typeset .home-hero h1 {
+    font-size: clamp(1.25rem, 8vw, 1.6rem);
+  }
+
+  .home-art {
+    width: min(100%, 16rem);
+    margin: 0.7rem auto 0;
+  }
+}

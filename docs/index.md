@@ -5,11 +5,20 @@ hide:
   - navigation
 ---
 
+<div class="home-hero" markdown>
+<div markdown>
+
 # How does it work?
 
 I write these docs while I learn how a language or a tool works. Choose a learning path or jump straight to a question. Try the editable examples in the JavaScript lessons.
 
 My projects, articles and contact details are on my main site, [rajandangi.com.np](https://rajandangi.com.np/).
+
+</div>
+<div class="home-art">
+--8<-- "includes/home.svg"
+</div>
+</div>
 
 ## Learning paths
 
