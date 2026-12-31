@@ -1,112 +1,47 @@
 ---
-title: Welcome to docs.rajandangi
+description: Rajan Dangi's notes on JavaScript, React, Node.js and PHP.
 icon: material/home
+hide:
+  - navigation
+  - toc
 ---
 
-# __Welcome to docs.rajandangi__
+# Notes
 
-Experienced full-stack web developer with over 4 years of expertise in modern technologies. Proficient in developing scalable, high-performance web applications and passionate about solving complex problems.
+I write these notes while I learn how a language or a tool works. Most have code you can run.
 
-## __Core Expertise__
+My projects, articles and contact details are on my main site, [rajandangi.com.np](https://rajandangi.com.np/).
 
-<div class="grid cards" markdown>
--   :material-language-php: __PHP Development__
+## Topics
 
-    ---
-    Laravel, WordPress, Moodle.
+<div class="grid cards" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr))" markdown>
 
--   :fontawesome-brands-js: **JavaScript Mastery**
+-   :material-language-javascript: **[JavaScript](javascript/index.md)**
 
     ---
-    React, Node.js, Vue.js, Next.js
+    The call stack, scope, closures, `this`, promises and the event loop.
 
--   :material-language-python: **Python & AI Development**
-
-    ---
-    AI applications using RAG and NLP technologies.
-
--   :material-docker: **DevOps & Server Management**
+-   :material-react: **[React](react/index.md)**
 
     ---
-    Docker, CI/CD, and server optimization.
+    Components, hooks, routing, Redux and testing.
 
--   :fontawesome-brands-css3: **CSS & Design Frameworks**
-
-    ---
-    SCSS, SASS, Bootstrap, and Tailwind CSS.
-
--   :material-google-analytics: **SEO**
+-   :simple-nodedotjs: **[Node.js](nodejs/index.md)**
 
     ---
-    GTM, GA/GA4, Matomo
-    
+    Modules, libuv, the event loop, the thread pool and HTTP servers.
+
+-   :simple-php: **[PHP](php/index.md)**
+
+    ---
+    Dependency injection and inversion of control.
+
 </div>
 
-## __Key Strengths__
+## Where to start
 
-<div class="grid cards" markdown>
-- :material-progress-clock: **Project Management**
-
-    ---
-    Agile and Scrum methodologies for efficient project delivery.
-
-- :material-brain: **Analytical Skills**
-
-    ---
-    Ensuring scalability and security in solutions.
-
-- :material-account-tie: **Customer Interaction**
-
-    ---
-    Requirement analysis, client collaboration, and technical support.
-    
-- :material-ab-testing: **Testing**
-
-    ---
-    Unit testing, integration testing, and performance testing.
-</div>
-
-## __Technical Skills__
-
-<div class="grid cards" markdown>
-- :material-language-php: **Languages**
-
-    ---
-    PHP, JavaScript, Python
-
-- :material-database: **Databases**
-
-    ---
-    MySQL, PostgreSQL
-
-- :material-react: **Frameworks**
-
-    ---
-    Laravel, React, Node, Vue, Bootstrap
-
-- :material-tools: **Tools**
-
-    ---
-    Docker, VsCode, Git, SSH, Jira, Postman, NPM, Composer
-    
-- :material-wordpress: **CMS/LMS**
-
-    ---
-    WordPress, Moodle, Moodle Workplace
-    
-- :fontawesome-brands-linux: **Operating Systems**
-
-    ---
-    Linux, Unix, Windows, macOS
-</div>
-
-## __Let's Connect__
-
-<div class="grid cards" markdown>
-- :material-email: [Email](mailto:contact.rajandangi.com.np)
-- :material-linkedin: [LinkedIn](https://www.linkedin.com/in/rajan-dangi-091783146/)
-- :material-web: [Portfolio](https://www.rajandangi.com.np/)
-- :material-github: [GitHub](https://github.com/rajandangi)
-- :simple-medium: [Medium](https://medium.com/@rajandangi649)
-- :simple-upwork: [Upwork](https://www.upwork.com/freelancers/~01c87e97175b6a0978)
-</div>
+- [Closures and `setTimeout`](javascript/setTimeout-and-closures.md): why a loop that starts five timers prints the same number five times.
+- [Promise APIs](javascript/promise-apis-all-allsettled-race-any.md): when to use `all`, `allSettled`, `race` or `any`.
+- [Libuv and the event loop](nodejs/libuv-and-event-loop.md): which callback Node.js runs first.
+- [useMemo](react/useMemo.md): how to stop React repeating a slow calculation on every render.
+- [Dependency injection](php/dependency-injection.md): why a class shouldn't create the services it needs.

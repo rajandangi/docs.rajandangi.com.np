@@ -1,14 +1,14 @@
 # Project information
-site_name: docs.rajandangi
+site_name: Rajan Dangi's notes
 site_url: https://docs.rajandangi.com.np
 site_author: Rajan Dangi
 site_description: >-
-  Development documentation for Rajan Dangi.
+  Rajan Dangi's notes on JavaScript, React, Node.js and PHP.
 
 theme:
   name: material
+  custom_dir: overrides
   features:
-    - announce.dismiss
     - content.action.edit
     - content.action.view
     - content.code.annotate
@@ -42,23 +42,21 @@ theme:
         name: Switch to light mode
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: indigo
-      accent: indigo
+      primary: custom
+      accent: custom
       toggle:
         icon: material/toggle-switch
         name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: black
-      accent: indigo
+      primary: custom
+      accent: custom
       toggle:
         icon: material/toggle-switch-off
         name: Switch to system preference
-  font:
-    text: Roboto
-    code: Roboto Mono
+  # Geist is served from docs/assets/fonts. See docs/stylesheets/extra.css.
+  font: false
   favicon: assets/favicon.svg
-  logo: assets/logo.svg
   icon:
     admonition:
       note: octicons/tag-16
@@ -119,11 +117,29 @@ plugins:
       post_date_format: long
 
 # Repository
-repo_name: squidfunk/mkdocs-material
-repo_url: https://github.com/squidfunk/mkdocs-material
+repo_name: rajandangi/docs.rajandangi.com.np
+repo_url: https://github.com/rajandangi/docs.rajandangi.com.np
+edit_uri: edit/main/docs/
+
+extra_css:
+  - stylesheets/extra.css
 
 # Copyright
-copyright: "Copyright &copy; 2025 Rajan Dangi"
+copyright: >-
+  Copyright &copy; 2025 <a href="https://rajandangi.com.np/">Rajan Dangi</a>
+
+extra:
+  main_site: https://rajandangi.com.np/
+  social:
+    - icon: material/web
+      link: https://rajandangi.com.np/
+      name: Rajan Dangi's main site
+    - icon: fontawesome/brands/github
+      link: https://github.com/rajandangi
+      name: Rajan Dangi on GitHub
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/in/rajan-dangi-091783146/
+      name: Rajan Dangi on LinkedIn
 
 # Page tree
 nav:
