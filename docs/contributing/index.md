@@ -63,4 +63,4 @@ tab of the main repo.
 
 You'll notice a big green, **New pull request** button on the top right side of the
 page. Click on that button and follow from there.
-Your pull request will be reviewed and merged by one of Khalti development staff.
+I review each pull request before I merge it.
