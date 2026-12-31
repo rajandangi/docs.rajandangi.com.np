@@ -3,7 +3,7 @@ description: Rajan Dangi's notes on JavaScript, React, Node.js and PHP.
 icon: material/home
 ---
 
-# Notes
+# How does it work?
 
 I write these notes while I learn how a language or a tool works. Most have code you can run.
 

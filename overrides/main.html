@@ -1,5 +1,17 @@
 {% extends "base.html" %}
 
+{# Browser tabs and search results don't show the logo or the bar, so the name goes here. #}
+{% block htmltitle %}
+  {% set owner = config.site_author ~ "'s notes" %}
+  {% if page and page.meta and page.meta.title %}
+    <title>{{ page.meta.title }} - {{ owner }}</title>
+  {% elif page and page.title and not page.is_homepage %}
+    <title>{{ page.title | striptags }} - {{ owner }}</title>
+  {% else %}
+    <title>{{ owner }}</title>
+  {% endif %}
+{% endblock %}
+
 {# The bar above the header on every page. It leads back to the main site. #}
 {% block announce %}
   <a href="{{ config.extra.main_site }}">
