@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # Event Delegation
 
 Event propagation is how events travel through the DOM tree. When an event occurs on an element, it doesn't just affect that element but also travels through its ancestors in the DOM hierarchy. There are two main phases of event propagation:

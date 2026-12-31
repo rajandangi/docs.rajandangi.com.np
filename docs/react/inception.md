@@ -1,6 +1,3 @@
----
-icon: material/arrow-right
----
 # 01 - React Inception
 
 ## What is a CDN ?

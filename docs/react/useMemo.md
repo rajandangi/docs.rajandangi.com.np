@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # useMemo
 
 ## The Problem: Expensive Calculations

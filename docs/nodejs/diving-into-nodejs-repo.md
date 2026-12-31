@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # Diving into Node.js Modules
 
 In this section, we'll explore how Node.js modules work behind the scenes. We'll examine how modules are loaded, how Node.js handles multiple modules, and take a deep dive into the `module.exports` and `require` functions.

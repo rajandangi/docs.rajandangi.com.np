@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # Scope Chain, Scope and Lexical Environment
 
 This article explores three fundamental concepts in JavaScript: Scope, Lexical Environment, and the Scope Chain. Understanding these is crucial for writing predictable and bug-free code.

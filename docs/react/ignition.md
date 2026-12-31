@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # 02 - Igniting our app
 
 ## Difference between NPM and NPX

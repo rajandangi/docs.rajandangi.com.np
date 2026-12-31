@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # 05 - Let's Get Hooked
 
 ## Why Use React?

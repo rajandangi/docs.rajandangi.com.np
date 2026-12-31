@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # JavaScript on Server
 
 !!! question "What is a Server?"

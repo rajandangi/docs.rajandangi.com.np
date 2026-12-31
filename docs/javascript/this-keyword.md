@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # 🪟 The `this` Keyword in JavaScript
 
 Understanding the `this` keyword is essential for mastering JavaScript, as its value changes depending on **how** and **where** it is used. Let's break down its behavior in different contexts.

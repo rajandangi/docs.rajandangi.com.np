@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # 11 - Data is the New Oil
 
 ## 🛠️ Higher-Order Components (HOC) 🛠️

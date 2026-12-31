@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # 🔁 Callback Functions
 
 Callbacks are ordinary functions with a particular job. You give a function to

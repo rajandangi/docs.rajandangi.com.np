@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # 12 - Let's Build Our Store
 
 ## 💡 What is Redux?

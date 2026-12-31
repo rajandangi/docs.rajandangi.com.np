@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # 10 - Jo Dikhta Hai, Vo Bikta Hai
 
 ## Exploring Ways to Style React Components with CSS

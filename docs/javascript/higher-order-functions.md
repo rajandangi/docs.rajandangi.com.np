@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # Higher-Order Functions in JavaScript
 
 Imagine you have a list of numbers, say, the radii of different circles: `[3, 1, 2, 4]`. Now, what if you need to calculate the area for each circle? And then the circumference? And maybe the diameter too?

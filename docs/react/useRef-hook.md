@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # 14 - useRef hook
 ----
 

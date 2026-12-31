@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # Promises in JavaScript
 
 Promises offer a cleaner, more reliable way to handle asynchronous operations in JavaScript compared to traditional callbacks. Let's explore how they work and why they're beneficial.

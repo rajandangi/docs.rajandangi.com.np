@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # Dependency Injection in PHP
 
 Ever found yourself writing a class, and inside one of its methods, you suddenly need functionality from *another* class? The quick solution is often to just create an instance of that other class right there: `$helper = new HelperClass();`. While easy, this seemingly small decision can lead to headaches down the road, making your code rigid and hard to test.

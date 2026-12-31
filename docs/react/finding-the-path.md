@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # 07 - Finding the Path
 
 ## useEffect:

@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # Hoisting in JavaScript
 
 Hoisting is a JavaScript behavior where variable and function declarations are moved to the top of their scope during the compilation phase. This means you can reference variables and functions before they are defined in the code.

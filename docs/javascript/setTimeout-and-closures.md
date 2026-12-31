@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # :question: Interview Questions: setTimeout and Closures
 
 ---

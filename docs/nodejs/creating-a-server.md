@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # Creating a Server
 
 ## What is a Server :question:

@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # Execution Contexts and the Call Stack
 
 ## What happens when you run JavaScript Code?

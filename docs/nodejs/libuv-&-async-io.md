@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # libuv and Async I/O
 The Node.js Wikipedia page mentions that **Node.js has an event-driven architecture capable of asynchronous I/O.** This is a key feature of Node.js, made possible by the underlying library called **libuv**.
 

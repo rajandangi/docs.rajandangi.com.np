@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # 13 - Time for Test
 ---
 

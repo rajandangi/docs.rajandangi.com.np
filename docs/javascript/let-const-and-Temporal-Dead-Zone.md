@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # `let`, `const`, and the Temporal Dead Zone (TDZ)
 
 !!! summary "We’ll explore"

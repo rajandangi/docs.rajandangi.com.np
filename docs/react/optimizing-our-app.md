@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # 09 - Optimizing our app
 
 

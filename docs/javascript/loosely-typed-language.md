@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # JavaScript: Loosely Typed Language
 
 JavaScript is known as a **loosely typed** (or **weakly typed**) language. This means that variables in JavaScript are **not bound to any specific data type**. You can assign any type of value to a variable, and you can even change its type at any time during the program.

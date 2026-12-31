@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # Function Currying
 
 Ever needed to create specialized versions of a function without rewriting it? Function currying offers an elegant solution!

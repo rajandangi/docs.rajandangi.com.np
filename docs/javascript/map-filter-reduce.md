@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # Higher-Order Functions: Filter, Map, Reduce
 
 JavaScript offers powerful built-in methods called **higher-order functions** that operate on arrays.

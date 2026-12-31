@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # JavaScript Engine Architecture
 
 :thinking: Ever wondered how the JavaScript code you write actually *runs*? It's not magic! It happens inside something called a **JavaScript Runtime Environment**, and at the heart of it lies the JavaScript Engine. Let's peel back the layers and see what's going on under the hood, focusing on Google's powerful V8 engine.

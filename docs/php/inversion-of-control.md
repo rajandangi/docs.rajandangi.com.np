@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 In our previous section, we discussed Dependency Injection (DI), the practice of giving an object its dependencies from the outside instead of letting it create them internally. This is a great first step towards cleaner code.
 
 However, look at this DI example again:

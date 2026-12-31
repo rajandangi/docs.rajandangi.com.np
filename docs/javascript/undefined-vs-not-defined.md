@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # `undefined` vs `not defined` in JavaScript
 
 JavaScript handles variables in a unique way compared to many other programming languages, especially regarding the concepts of `undefined` and `not defined`.

@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # 03 - Laying the foundation
 
 ## React Element Creation: Two Approaches

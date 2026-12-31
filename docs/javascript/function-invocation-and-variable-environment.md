@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # Function Invocation and Variable Environment in JavaScript
 
 This section explains how JavaScript handles function calls and manages variables using execution contexts, illustrated with an example involving two functions, `a()` and `b()`, each declaring a variable named `x` but with different values. We also include a global variable `x` to demonstrate scope differences.

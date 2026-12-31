@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # Node.js REPL: Read, Evaluate, Print, Loop
 
 Ever needed to prototype or debug JavaScript without creating files? The Node.js REPL lets you:

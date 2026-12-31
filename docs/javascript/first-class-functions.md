@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # First-Class Functions
 
 Functions are fundamental building blocks in JavaScript. But have you ever wondered why sometimes you can call a function *before* you define it, and other times you can't? This difference often boils down to how the function is created. Let's dive in!

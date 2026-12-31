@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # Callback Hell in JavaScript
 
 Callbacks help JavaScript handle asynchronous operations. But when callbacks pile up, they create a messy, hard-to-follow nest commonly known as **Callback Hell**.

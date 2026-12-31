@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # Thread pool in libuv
 
 Many developers know Node.js as {++JavaScript on the server.++} But have you ever wondered:

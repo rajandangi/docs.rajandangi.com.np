@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # Module Export & Require
 
 Splitting code into multiple files keeps a Node.js project organized and maintainable. In this chapter, we'll explore how to share functionality between files using CommonJS (CJS) and ES Modules (ESM).

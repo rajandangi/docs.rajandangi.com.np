@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # 08: Let's Get Classy
 
 ## Creating Class-Based Components

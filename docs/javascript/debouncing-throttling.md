@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # Debouncing and Throttling
 
 Debouncing and throttling are two powerful techniques used to optimize performance in JavaScript applications, especially when dealing with events that can fire rapidly (like scrolling, resizing, or input events).

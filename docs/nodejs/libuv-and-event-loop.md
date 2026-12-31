@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # Libuv and Event Loop
 
 Node.js utilizes **libuv** for its asynchronous, non-blocking operations. Understanding libuv's management of the event loop, callback queues, and thread pool is key to grasping Node.js internals.

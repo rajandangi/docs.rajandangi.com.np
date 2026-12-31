@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # Promise APIs
 
 Ever scrambled to manage several asynchronous tasks in JavaScript, such as fetching data from different APIs all at once? JavaScript’s Promise APIs give you powerful tools to coordinate these operations, regardless of whether you’re waiting for everything, just need the first result, or want to know every outcome.

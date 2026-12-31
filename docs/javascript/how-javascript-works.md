@@ -1,8 +1,3 @@
----
-icon: material/arrow-right
----
-
-
 # Execution Context in JavaScript
 
 - Everything in JavaScript happens inside an execution context.

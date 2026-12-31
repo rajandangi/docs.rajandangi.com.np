@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # Scope in JavaScript: Block, Function, and Shadowing
 
 Ever wondered how JavaScript knows which variable you're referring to, especially when names are reused in different parts of your code? This boils down to the concept of **scope**. Let's explore how `block scope`, `function scope`, and a related idea called `shadowing` work in JS.

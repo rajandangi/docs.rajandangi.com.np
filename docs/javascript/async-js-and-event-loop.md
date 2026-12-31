@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # Asynchronous JavaScript & The Event Loop
 
 Ever wondered how JavaScript, known for being single-threaded, handles tasks that take time, like fetching data or waiting for a timer, without freezing everything else? This is where the magic of the asynchronous model, powered by the browser environment and the Event Loop, comes into play.

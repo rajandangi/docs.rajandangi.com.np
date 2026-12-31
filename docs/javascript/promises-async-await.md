@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # Promises, Async, and Await
 
 Mastering asynchronous JavaScript can be tricky. This guide walks you through the problems callbacks introduce, how Promises help, and why `async`/`await` makes your code cleaner and more readable.

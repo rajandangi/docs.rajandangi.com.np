@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # :question: Interview Questions: Closures
 
 ## :material-head-question: What are closures In JS?

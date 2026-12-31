@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # 04 - Talk is cheap, show me the code
 
 ## Props in React

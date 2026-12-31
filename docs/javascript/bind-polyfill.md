@@ -1,7 +1,3 @@
----
-icon: material/arrow-right
----
-
 # Polyfill for `bind()`
 
 Sometimes, you want to use modern JavaScript features, but not all environments support them. For example, some older browsers might not have the `bind()` method. So how do you ensure your functions still work as expected?
