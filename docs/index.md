@@ -1,9 +1,6 @@
 ---
 description: Rajan Dangi's notes on JavaScript, React, Node.js and PHP.
 icon: material/home
-hide:
-  - navigation
-  - toc
 ---
 
 # Notes
@@ -14,7 +11,7 @@ My projects, articles and contact details are on my main site, [rajandangi.com.n
 
 ## Topics
 
-<div class="grid cards" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr))" markdown>
+<div class="grid cards" markdown>
 
 -   :material-language-javascript: **[JavaScript](javascript/index.md)**
 

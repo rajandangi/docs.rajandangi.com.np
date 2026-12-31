@@ -1,10 +1,9 @@
 {% extends "base.html" %}
 
-{# The bar above the header on every page. It leads back to the main site.
-   The link takes the bar's text colour, so it reads as part of the bar. #}
+{# The bar above the header on every page. It leads back to the main site. #}
 {% block announce %}
-  <a href="{{ config.extra.main_site }}" style="color: inherit">
+  <a href="{{ config.extra.main_site }}">
     <span class="twemoji">{% include ".icons/material/arrow-left.svg" %}</span>
-    <u>Back to rajandangi.com.np</u>
+    Back to rajandangi.com.np
   </a>
 {% endblock %}

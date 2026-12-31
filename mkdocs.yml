@@ -54,9 +54,11 @@ theme:
       toggle:
         icon: material/toggle-switch-off
         name: Switch to system preference
-  # Geist is served from docs/assets/fonts. See docs/stylesheets/extra.css.
-  font: false
+  font:
+    text: Geist
+    code: Geist Mono
   favicon: assets/favicon.svg
+  logo: assets/favicon.svg
   icon:
     admonition:
       note: octicons/tag-16

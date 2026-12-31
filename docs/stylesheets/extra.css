@@ -1,201 +1,74 @@
 /*
-  The colours and type of rajandangi.com.np, applied to Material for MkDocs. The values come from
-  DESIGN.md in that site's repository. Change them there first, so the two sites stay the same.
+  The colours of rajandangi.com.np, set through the theme's own variables:
+  https://squidfunk.github.io/mkdocs-material/setup/changing-the-colors/#custom-colors
+  Fonts and the logo are in mkdocs.yml. Anything not set here keeps the theme's default, including
+  the code and admonition colours, which the theme tunes for reading.
 */
 
-@font-face {
-  font-family: 'Geist';
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('../assets/fonts/geist-latin-wght-normal.woff2') format('woff2');
-}
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #fafaf7;
+  --md-primary-fg-color--light: #fafaf7;
+  --md-primary-fg-color--dark: #eaede9;
+  --md-primary-bg-color: #202522;
+  --md-primary-bg-color--light: #57615a;
 
-@font-face {
-  font-family: 'Geist';
-  font-style: italic;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('../assets/fonts/geist-latin-wght-italic.woff2') format('woff2');
-}
+  --md-accent-fg-color: #16624f;
+  --md-accent-fg-color--transparent: #16624f1a;
+  --md-accent-bg-color: #fafaf7;
+  --md-typeset-a-color: #16624f;
+  --md-typeset-mark-color: #16624f24;
 
-:root {
-  --md-text-font: 'Geist', system-ui;
-  --md-code-font: 'Geist Mono', ui-monospace;
-}
+  --md-default-bg-color: #fafaf7;
+  --md-default-fg-color: #202522;
+  --md-default-fg-color--light: #57615a;
+  --md-default-fg-color--lighter: #57615ab3;
+  --md-default-fg-color--lightest: #2025221f;
 
-/* 1. The colour roles. The theme puts the scheme on <body>. */
-:root,
-[data-md-color-scheme='default'] {
-  --canvas: #fafaf7;
-  --surface: #eaede9;
-  --ink: #202522;
-  --muted: #57615a;
-  --primary: #16624f;
-  --on-primary: #fafaf7;
-  --graphite: #293b34;
-  --shade: #b6c9be;
-}
+  /* Any darker and the theme's code colours fall below 4.5:1. */
+  --md-code-bg-color: #f4f5f1;
+  --md-code-fg-color: #202522;
 
-[data-md-color-scheme='slate'] {
-  --canvas: #151917;
-  --surface: #202923;
-  --ink: #f0f3ed;
-  --muted: #b8c3bb;
-  --primary: #85d7b7;
-  --on-primary: #151917;
-  --graphite: #d6e3da;
-  --shade: #465f54;
-}
-
-/* 2. The theme's own variables, set from those roles. */
-[data-md-color-scheme] {
-  --md-primary-fg-color: var(--primary);
-  --md-primary-fg-color--light: var(--primary);
-  --md-primary-fg-color--dark: var(--primary);
-  --md-primary-bg-color: var(--on-primary);
-  --md-primary-bg-color--light: var(--on-primary);
-  --md-accent-fg-color: var(--primary);
-  --md-accent-fg-color--transparent: color-mix(in srgb, var(--primary) 10%, transparent);
-  --md-accent-bg-color: var(--on-primary);
-  --md-accent-bg-color--light: var(--on-primary);
-
-  --md-default-fg-color: var(--ink);
-  --md-default-fg-color--light: var(--muted);
-  --md-default-fg-color--lighter: var(--shade);
-  --md-default-fg-color--lightest: color-mix(in srgb, var(--shade) 45%, transparent);
-  --md-default-bg-color: var(--canvas);
-  --md-default-bg-color--light: color-mix(in srgb, var(--canvas) 70%, transparent);
-  --md-default-bg-color--lighter: color-mix(in srgb, var(--canvas) 30%, transparent);
-  --md-default-bg-color--lightest: color-mix(in srgb, var(--canvas) 12%, transparent);
-
-  --md-typeset-a-color: var(--primary);
-  --md-typeset-mark-color: color-mix(in srgb, var(--primary) 18%, transparent);
-  --md-typeset-ins-color: color-mix(in srgb, var(--primary) 18%, transparent);
-  --md-typeset-table-color: var(--shade);
-  --md-typeset-table-color--light: color-mix(in srgb, var(--surface) 50%, transparent);
-
-  /* Code is ink on surface. Only keywords are green, and comments are muted. */
-  --md-code-fg-color: var(--ink);
-  --md-code-bg-color: var(--surface);
-  --md-code-bg-color--light: color-mix(in srgb, var(--surface) 70%, transparent);
-  --md-code-bg-color--lighter: color-mix(in srgb, var(--surface) 30%, transparent);
-  --md-code-hl-color: var(--primary);
-  --md-code-hl-color--light: color-mix(in srgb, var(--primary) 14%, transparent);
-  --md-code-hl-keyword-color: var(--primary);
-  --md-code-hl-number-color: var(--ink);
-  --md-code-hl-special-color: var(--ink);
-  --md-code-hl-function-color: var(--ink);
-  --md-code-hl-constant-color: var(--ink);
-  --md-code-hl-string-color: var(--ink);
-  --md-code-hl-name-color: var(--ink);
-  --md-code-hl-operator-color: var(--ink);
-  --md-code-hl-punctuation-color: var(--ink);
-  --md-code-hl-variable-color: var(--ink);
-  --md-code-hl-generic-color: var(--muted);
-  --md-code-hl-comment-color: var(--muted);
-
-  /* The footer uses the dark values in both schemes, like the end of a page on the main site. */
-  --md-footer-fg-color: #f0f3ed;
-  --md-footer-fg-color--light: #b8c3bb;
-  --md-footer-fg-color--lighter: #b8c3bb;
   --md-footer-bg-color: #202923;
-  --md-footer-bg-color--dark: #202923;
+  --md-footer-bg-color--dark: #151917;
 }
 
-/* 3. The header, tabs and menu title are ink on canvas instead of a coloured bar. */
-.md-header,
-.md-tabs,
-.md-nav--primary .md-nav__title,
-.md-nav__source {
-  --md-primary-fg-color: var(--canvas);
-  --md-primary-fg-color--dark: var(--canvas);
-  --md-primary-bg-color: var(--ink);
-  --md-primary-bg-color--light: var(--muted);
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #151917;
+  --md-primary-fg-color--light: #151917;
+  --md-primary-fg-color--dark: #202923;
+  --md-primary-bg-color: #f0f3ed;
+  --md-primary-bg-color--light: #b8c3bb;
+
+  --md-accent-fg-color: #85d7b7;
+  --md-accent-fg-color--transparent: #85d7b71a;
+  --md-accent-bg-color: #151917;
+  --md-typeset-a-color: #85d7b7;
+  --md-typeset-mark-color: #85d7b72e;
+
+  --md-default-bg-color: #151917;
+  --md-default-fg-color: #f0f3ed;
+  --md-default-fg-color--light: #b8c3bb;
+  --md-default-fg-color--lighter: #b8c3bb99;
+  --md-default-fg-color--lightest: #f0f3ed1f;
+
+  --md-code-bg-color: #202923;
+  --md-code-fg-color: #f0f3ed;
+
+  --md-footer-bg-color: #202923;
+  --md-footer-bg-color--dark: #151917;
 }
 
-.md-search__form,
-.md-search__form:hover {
-  background-color: var(--surface);
+/* The theme's search box expects a dark header. */
+[data-md-color-scheme="default"] .md-search__form {
+  background-color: #eaede9;
 }
 
-[data-md-toggle='search']:checked ~ .md-header .md-search__form {
-  background-color: var(--canvas);
+/* Green alone doesn't set a link apart from the text around it. */
+.md-typeset p a,
+.md-typeset li > a {
+  text-decoration: underline;
 }
 
-.md-tabs__link {
-  opacity: 1;
-}
-
-.md-tabs__item--active .md-tabs__link {
-  color: var(--primary);
-  text-decoration: underline 2px;
-  text-underline-offset: 6px;
-}
-
-.md-banner {
-  color: var(--ink);
-  background-color: var(--surface);
-}
-
-.wordmark {
-  display: block;
-  color: var(--graphite);
-  font-size: 1.4rem;
-  font-weight: 800;
-  line-height: 1.2rem;
-  letter-spacing: -0.075em;
-}
-
-/* The edit, view and copy icons. The theme's own shade is too faint on these colours. */
-.md-typeset .md-content__button,
-.md-code__button:not(:hover, :focus) {
-  color: var(--muted);
-}
-
-/* 4. Type. */
-body {
-  font-size-adjust: from-font;
-}
-
-.md-header__topic:first-child,
-.md-typeset :is(h1, h2, h3, h4) {
-  font-weight: 650;
-  letter-spacing: -0.035em;
-}
-
-.md-typeset :is(h1, h2, h3, h4) {
-  color: var(--ink);
-}
-
-.md-typeset h1 {
-  font-weight: 680;
-  letter-spacing: -0.05em;
-}
-
-.md-content .md-typeset :is(p, li, td) a:not(.md-button, .headerlink, .highlighttable *) {
-  text-decoration: underline 1px;
-  text-underline-offset: 0.2em;
-}
-
-:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 3px;
-}
-
-/* 5. Notes and tips share the green. Warnings, bugs and dangers keep the theme's colours. */
-.md-typeset :is(.admonition, details):not(.warning, .danger, .bug, .failure) {
-  border-color: var(--shade);
-
-  > :is(.admonition-title, summary) {
-    background-color: var(--surface);
-
-    &::before {
-      background-color: var(--primary);
-    }
-
-    &::after {
-      color: var(--primary);
-    }
-  }
+.md-banner a {
+  color: inherit;
 }
